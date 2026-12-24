@@ -9,6 +9,17 @@ Dua mode punya progres sendiri. Keduanya bisa main bareng lewat beberapa HP.
 
 Main di: https://fikrihaddad198-sys.github.io/pulau-ngebut/
 
+## Balapan di mode Anak
+
+Pencet **Balapan** di layar awal. Petanya bergambar: 12 balapan, dan tiap tiga balapan ada piala. Semuanya bisa dimainkan tanpa baca.
+
+- Jalur warna di aspal: hijau ngebut, kuning pelan sedikit, merah pelan.
+- Di atas layar: medali posisi, bendera putaran, dan waktu.
+- Setir dan remnya dibantu, jadi pencet GAS saja sudah bisa sampai finis. Banyaknya bantuan diatur di pengaturan orang tua.
+- Selesai balapan mobilnya naik podium. Bintang, misi, stiker, dan balapan menaikkan level.
+- Gambar mobil di bawah peta kecil menunjukkan ban dan bodi. Mobilnya tidak jadi lambat. Dibetulkan lewat servis di bengkel.
+- Batas waktu main tetap berlaku.
+
 ## Mode Dewasa
 
 Pencet **Dewasa** di layar awal, lalu jawab soal hitungannya. Balik ke mode Anak: pencet **Mode Anak**, tanpa soal.
