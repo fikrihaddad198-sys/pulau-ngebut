@@ -30,7 +30,7 @@ let padaLetus=null;export const dengarLetus=f=>{padaLetus=f};
 function letus(v){padaLetus?.(v);const t=now();desis(t,.09,v*1.6,900,.7,'lowpass');nada(130,t,.09,v,'square',efek,55)}
 // ceklek dan dorongan waktu gigi baru masuk
 export const masukGigi=()=>{if(!C||!E)return;const t=now();desis(t,.035,.16,2400,1.2);nada(95,t,.13,.16,'sine',efek,48)};
-export const operGigi=()=>{if(!C||!E)return;const t=now();desis(t,.07,.09,1600,1);if(E.turbo)desis(t,.16,.07,2200,.5,'bandpass',efek,1200);if(E.turbo||E.level>=4&&Math.random()<.7)letus(E.turbo?.13+.012*E.level:.16)};
+export const operGigi=(tr=0)=>{if(!C||!E)return;const t=now();desis(t,.07,.09,1600,1);if(E.turbo)desis(t,.16,.07,2200,.5,'bandpass',efek,1200);if(tr>1)letus(.15+.03*tr);else if(E.turbo||E.level>=4&&Math.random()<.7)letus(E.turbo?.13+.012*E.level:.16)};
 // ---------- suara terus menerus ----------
 function siapkanLoop(){const mk=(f,q,t='bandpass')=>{const s=C.createBufferSource(),g=G(0),b=F(t,f,q,g);s.buffer=noise;s.loop=true;s.connect(b);s.start(0,Math.random());return{g,b}};L={ban:mk(1150,5),kasar:mk(240,.8,'lowpass'),nitro:mk(500,.5,'lowpass'),hujan:mk(5200,.3,'highpass')}}
 export function suasana(v,slip,jenis,nitro,hujan,o={}){if(!C)return;const t=now(),a=o.senyap?0:1,s=(k,x,f)=>{L[k].g.gain.setTargetAtTime(x,t,.08);if(f&&L[k].b)L[k].b.frequency.setTargetAtTime(f,t,.08)};s('ban',a*(jenis=='aspal'?Math.min(o.lc?.34:.22,Math.max(0,slip-2.2)*.045):0),950+slip*40);if(L.ban.s)L.ban.s.playbackRate.setTargetAtTime(.85+Math.min(.35,slip*.02),t,.1);s('kasar',a*(jenis!='aspal'?Math.min(.5,v*.022):Math.min(.022,v*.0009)),jenis=='laut'?1100:jenis=='es'?1500:jenis=='pasir'?520:jenis=='salju'?800:260);s('nitro',nitro===true?.30:nitro?.13:0,420+v*6);s('hujan',hujan*.07)}

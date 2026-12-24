@@ -6,7 +6,7 @@ Main di: https://fikrihaddad198-sys.github.io/pulau-ngebut/
 
 ## Garasi dan drift
 
-Bintang dipakai di garasi untuk mesin (top speed), turbo (akselerasi), kaki-kaki (handling), bodykit, sayap, ban, velg, gambar, lampu, dan klakson. Tiga batang di atas mobil menunjukkan kemampuannya.
+Bintang dipakai di garasi untuk mesin (top speed), turbo (akselerasi), transmisi (gigi lebih banyak, opernya lebih cepat), kaki-kaki (handling), bodykit, sayap, ban, velg, gambar, lampu, dan klakson. Tiga batang di atas mobil menunjukkan kemampuannya.
 
 Cara drift: pencet panah belok, lalu pencet **DRIFT** sekali. Mobil terus drift selama gasnya ditahan, walau panahnya sudah dilepas. Berhenti drift: lepas gas, atau pencet panah lawannya sebentar. Panah lawan ditahan = ekornya dilempar ke sisi lain. Selama DRIFT ditahan, mobil melambat. DRIFT ditahan waktu pelan sambil belok = putar balik.
 
