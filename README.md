@@ -3,7 +3,7 @@
 Game mobil dunia terbuka dengan dua mode.
 
 - **Mode Anak:** bebas jalan-jalan, kumpulkan bintang, misi, hias mobil, dan balapan ringan. Semua petunjuk penting dibacakan.
-- **Mode Dewasa:** karier, kejuaraan, kejar waktu, garis balap, ban aus, kerusakan, kredit, XP, papan waktu, dan pencapaian.
+- **Mode Dewasa:** karier, kejuaraan, kejar waktu, sekolah balap, garis balap, hujan, pit stop, penalti, setelan mobil, ban aus, kerusakan, kredit, XP, papan waktu, dan pencapaian.
 
 Dua mode punya progres sendiri. Keduanya bisa main bareng lewat beberapa HP.
 
@@ -16,6 +16,10 @@ Pencet **Balapan** di layar awal. Petanya bergambar: 12 balapan, dan tiap tiga b
 - Jalur warna di aspal: hijau ngebut, kuning pelan sedikit, merah pelan.
 - Di atas layar: medali posisi, bendera putaran, dan waktu.
 - Setir dan remnya dibantu, jadi pencet GAS saja sudah bisa sampai finis. Banyaknya bantuan diatur di pengaturan orang tua.
+- Di lintasan ada kerucut yang boleh ditabrak, papan ngebut di aspal, gerbang pelangi, dan papan panah di tikungan. Di Rumah Pohon balapannya hujan.
+- Nempel di belakang mobil lawan = kebawa anginnya, jadi lebih kencang.
+- Balapan 2 putaran atau lebih punya **pit**: pencet tombol gambar kunci inggris, mobilnya masuk, dilayani, dan keluar sendiri.
+- Tidak ada penalti, dan tidak ada setelan yang harus dibaca.
 - Selesai balapan mobilnya naik podium. Bintang, misi, stiker, dan balapan menaikkan level.
 - Gambar mobil di bawah peta kecil menunjukkan ban dan bodi. Mobilnya tidak jadi lambat. Dibetulkan lewat servis di bengkel.
 - Batas waktu main tetap berlaku.
@@ -28,12 +32,21 @@ Pencet **Dewasa** di layar awal, lalu jawab soal hitungannya. Balik ke mode Anak
 - **12 sirkuit**, 1,2 sampai 8,9 km, masing-masing bisa dua arah.
 - **Karier** 5 seri, 20 balapan. Emas 3 poin, perak 2, perunggu 1. Butuh 6 poin untuk membuka seri berikutnya.
 - **Kejuaraan** 5 piala, tiap piala 3 atau 4 balapan dengan poin 10, 7, 5, 3, 2, 1.
+- **Cuaca:** cerah, hujan, atau hujan turun di tengah balapan. Aspal basah bikin rem lebih jauh, dan genangan bikin mobil melayang sebentar.
+- **Ban:** Lunak paling nempel tapi cepat habis, Sedang seimbang, Keras awet, Hujan untuk aspal basah. Halaman persiapan menyarankan ban yang cocok.
+- **Pit stop:** pencet **PIT**, pilih bannya, lalu mobil masuk sendiri. Ban diganti dan bodi dibetulkan. Beberapa balapan mewajibkan masuk pit sekali.
+- **Penalti:** motong chicane 5 detik, keluar batas 3 kali 3 detik, nyeruduk lawan 2 detik, tidak masuk pit wajib 20 detik. Bisa dimatikan.
+- **Rintangan** (chicane dari kerucut, tumpahan oli) dan **lalu lintas** ada di sebagian balapan, dan bisa dinyalakan di Balapan bebas.
+- **Sekolah balap:** 8 pelajaran, yaitu garis balap, titik rem, apex, trail braking, kontrol gas, setir balas, heel-and-toe, dan nebeng angin. Tekniknya juga dihitung di balapan biasa, dan hasil balapan memberi satu saran perbaikan.
+- **Bantuan nyetir** bisa dimatikan satu-satu: garis balap, gigi otomatis, kontrol traksi, rem ABS. Tiap yang dimatikan menambah hadiah: garis balap 10%, lainnya 5%.
 - **Kejar waktu** sendirian, lap sepuasnya. **Papan waktu** membandingkan rekor dengan 8 lawan buatan game, dan disimpan di HP masing-masing.
 - Ban aus dan bodi rusak mengurangi cengkeraman dan tenaga sedikit. Servis di halaman persiapan balapan atau di bengkel.
 
 ## Garasi dan drift
 
-Bintang dipakai di garasi untuk mesin (top speed), turbo (akselerasi), transmisi (gigi lebih banyak, opernya lebih cepat), kaki-kaki (handling), bodykit, sayap, ban, velg, gambar, lampu, dan klakson. Tiga batang di atas mobil menunjukkan kemampuannya.
+Bintang dipakai di garasi untuk mesin (top speed), turbo (akselerasi), transmisi (gigi lebih banyak, opernya lebih cepat), kaki-kaki (handling), bodykit, rem, sayap, ban, velg, gambar, lampu, dan klakson. Tiga batang di atas mobil menunjukkan kemampuannya.
+
+Di mode Dewasa ada halaman **Setelan** untuk sayap, sebaran berat, suspensi, gigi, dan pembagian rem.
 
 Cara drift: pencet panah belok, lalu pencet **DRIFT** sekali. Mobil terus drift selama gasnya ditahan, walau panahnya sudah dilepas. Berhenti drift: lepas gas, atau pencet panah lawannya sebentar. Panah lawan ditahan = ekornya dilempar ke sisi lain. Selama DRIFT ditahan, mobil melambat. DRIFT ditahan waktu pelan sambil belok = putar balik.
 

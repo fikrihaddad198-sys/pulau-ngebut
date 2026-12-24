@@ -6,14 +6,24 @@ const clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;let D=null;const TK=new Map;
 export async function muat(){return D||=await(await fetch('data/sirkuit.json?v=3bc9f3db')).json()}
 export const ada=()=>!!D,daftar=()=>D;
 // ---------- lintasan ----------
-export function buka(id,balik=false){const kn=id+(balik?'<':'');if(TK.has(kn))return TK.get(kn);const d=D[id],n=d.lo.length,A=()=>new Float32Array(n),J={id,balik,nama:d.nama,n,x:A(),y:A(),z:A(),lo:A(),hi:A(),kur:A(),S:new Float32Array(n+1),tol:new Uint8Array(n)};let X=0,Z=0;
+// ck = pakai chicane: garis balapnya ikut berkelok lewat celah tembok, jadi lawan, pita penunjuk, dan kecepatan idealnya ikut menyesuaikan
+export function buka(id,balik=false,ck=false){const kn=id+(balik?'<':'')+(ck?'#':'');if(TK.has(kn))return TK.get(kn);const d=D[id],n=d.lo.length,A=()=>new Float32Array(n),J={id,balik,nama:d.nama,n,x:A(),y:A(),z:A(),lo:A(),hi:A(),kur:A(),S:new Float32Array(n+1),tol:new Uint8Array(n),ck:[]};let X=0,Z=0;
  for(let i=0;i<n;i++){X+=d.p[i*2];Z+=d.p[i*2+1];const k=balik?(n-i)%n:i;J.x[k]=X/100;J.z[k]=Z/100;J.lo[k]=balik?-d.hi[i]/10:d.lo[i]/10;J.hi[k]=balik?-d.lo[i]/10:d.hi[i]/10}
+ if(ck)pasangChicane(J);
  for(let i=0;i<n;i++){const q=W.jalanDekat(J.x[i],J.z[i],{maks:20});J.y[i]=(q?q.y:W.tanah(J.x[i],J.z[i]))+.05;J.tol[i]=q&&W.roads[q.r].tol==2?1:0;const k=(i+1)%n;J.S[i+1]=J.S[i]+Math.hypot(J.x[k]-J.x[i],J.z[k]-J.z[i])}
  J.L=J.S[n];J.ds=J.L/n;
  // lengkungan (1 / jari-jari), + = belok kanan
  const K=A();for(let i=0;i<n;i++){const a=(i+n-2)%n,b=(i+2)%n,x1=J.x[i]-J.x[a],z1=J.z[i]-J.z[a],x2=J.x[b]-J.x[i],z2=J.z[b]-J.z[i],l1=Math.hypot(x1,z1),l2=Math.hypot(x2,z2),l3=Math.hypot(x1+x2,z1+z2);K[i]=2*(z1*x2-x1*z2)/(l1*l2*l3||1)}
- for(let i=0;i<n;i++)J.kur[i]=(K[(i+n-1)%n]+2*K[i]+K[(i+1)%n])/4;
+ for(let i=0;i<n;i++)J.kur[i]=(K[(i+n-1)%n]+2*K[i]+K[(i+1)%n])/4;/* di celah chicane dikasih jarak aman: kecepatan idealnya sedikit diturunkan */for(const c of J.ck)for(let i=0;i<n;i++){const u=((J.S[i]-c.s+J.L*1.5)%J.L)-J.L/2;if(Math.abs(u)<46)J.kur[i]*=1.32}
  TK.set(kn,J);return J}
+const lengkung=(J,i,m=2)=>{const n=J.n,a=(i+n-m)%n,b=(i+m)%n,x1=J.x[i]-J.x[a],z1=J.z[i]-J.z[a],x2=J.x[b]-J.x[i],z2=J.z[b]-J.z[i],l1=Math.hypot(x1,z1),l2=Math.hypot(x2,z2),l3=Math.hypot(x1+x2,z1+z2);return 2*(z1*x2-x1*z2)/(l1*l2*l3||1)};
+// Chicane: dua tembok berselang-seling di lurusan paling panjang. Mobil harus lewat celah kanan lalu kiri, atau sebaliknya
+function pasangChicane(J){const n=J.n,S=[0];for(let i=0;i<n;i++){const k=(i+1)%n;S.push(S[i]+Math.hypot(J.x[k]-J.x[i],J.z[k]-J.z[i]))}const L=S[n],lurus=i=>Math.abs(lengkung(J,i,3))<1/330&&S[i]>150&&S[i]<L-150&&J.hi[i]-J.lo[i]>9.5,R=[];for(let i=0;i<n;){if(!lurus(i)){i++;continue}let j=i;while(j<n&&lurus(j))j++;const p=S[Math.min(j,n-1)]-S[i];if(p>=105)R.push([p,(S[i]+S[Math.min(j,n-1)])/2]);i=j}
+ R.sort((a,b)=>b[0]-a[0]);/* tidak ada lurusan panjang: pilih bagian yang lengkungannya paling tipis */if(!R.length){const m=Math.round(45/(L/n));let b=1/80,bi=-1;for(let i=0;i<n;i++){if(S[i]<190||S[i]>L-190||J.hi[i]-J.lo[i]<9.5)continue;let k=0;for(let q=-m;q<=m;q+=2)k=Math.max(k,Math.abs(lengkung(J,(i+q+n)%n,3)));if(k<b){b=k;bi=i}}if(bi>=0)R.push([0,S[bi]])}const cs=(a,b,t)=>a+(b-a)*(.5-.5*Math.cos(Math.PI*clamp(t,0,1)));for(const[,sc]of R.slice(0,L>3300?2:1)){let i0=0;while(S[i0]<sc)i0++;const c=(J.lo[i0]+J.hi[i0])/2,A=Math.min(2.4,(J.hi[i0]-J.lo[i0])/2-1.5),kn=Math.abs(c+A)<=Math.abs(c-A),o1=kn?c+A:c-A,o2=kn?c-A:c+A,G=2.5,d1=kn?-1:1;
+  J.ck.push({s:sc,kn,t:[{u:-17,sisi:d1,dalam:o1+d1*G,luar:d1<0?J.lo[i0]-1.3:J.hi[i0]+1.3},{u:17,sisi:-d1,dalam:o2-d1*G,luar:d1<0?J.hi[i0]+1.3:J.lo[i0]-1.3}]});
+  for(let i=0;i<n;i++){const u=S[i]-sc;if(Math.abs(u)>62)continue;const o=clamp(u<-17?cs(0,o1,(u+60)/43):u<17?cs(o1,o2,(u+17)/34):cs(o2,0,(u-17)/43),J.lo[i]+1.25,J.hi[i]-1.25);J.gs??=[];J.gs.push([i,o]);let lo=J.lo[i]-o,hi=J.hi[i]-o;for(const[w,sd]of[[-17,d1],[17,-d1]]){const f=1-clamp((Math.abs(u-w)-6)/11,0,1);if(f>0){if(sd<0)lo=Math.max(lo,lerp(lo,-.8,f));else hi=Math.min(hi,lerp(hi,.8,f))}}J.lo[i]=lo;J.hi[i]=hi}}
+ // semua titik digeser sekaligus, arah jalannya diambil dari garis yang belum berubah
+ const G=(J.gs||[]).map(([i,o])=>{const a=(i+n-1)%n,b=(i+1)%n,x=J.x[b]-J.x[a],z=J.z[b]-J.z[a],l=Math.hypot(x,z)||1;return[i,J.x[i]+z/l*o,J.z[i]-x/l*o]});for(const c of J.ck){let i=0;while(S[i]<c.s)i++;const a=(i+n-1)%n,b=(i+1)%n,l=Math.hypot(J.x[b]-J.x[a],J.z[b]-J.z[a])||1;c.x=J.x[i];c.z=J.z[i];c.dx=(J.x[b]-J.x[a])/l;c.dz=(J.z[b]-J.z[a])/l}for(const[i,x,z]of G){J.x[i]=x;J.z[i]=z}delete J.gs}
 export const lipat=(J,s)=>{s%=J.L;return s<0?s+J.L:s};
 const cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t),cd=(a,b,c,d,t)=>.5*((c-a)+2*(2*a-5*b+4*c-d)*t+3*(3*b-a-3*c+d)*t*t);
 // titik di jarak s dari garis start, digeser o meter ke kanan dari garis balap
@@ -40,6 +50,8 @@ export function pasangPita(S,J,v){lepasPita();const n=J.n,m=n+1,p=new Float32Arr
  pm||=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-7,polygonOffsetUnits:-7,toneMapped:false,uniforms:{s0:{value:0},v0:{value:0},L:{value:1},tk:{value:0},jauh:{value:140}},vertexShader:'attribute vec4 a;uniform float s0,v0,L,tk,jauh;varying vec2 u;varying vec4 w;void main(){float d=mod(a.x-s0+L,L);float o=smoothstep(1.5,7.,d)*(1.-smoothstep(jauh*.62,jauh,d))*mix(1.,a.z,tk);float r=max(v0,9.)/max(a.y,1.);vec3 h=vec3(.10,.86,.35),k=vec3(1.,.80,.06),m=vec3(1.,.13,.10);vec3 c=mix(h,k,smoothstep(.90,1.,r));c=mix(c,m,smoothstep(1.02,1.12,r));u=vec2(a.w,a.x);w=vec4(c,o);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;varying vec4 w;void main(){float f=fract((u.y+abs(u.x)*1.7)/4.6);float t=smoothstep(0.,.05,f)*(1.-smoothstep(.58,.63,f))*(1.-smoothstep(.88,1.,abs(u.x)));float o=w.a*t*.9;if(o<.02)discard;gl_FragColor=vec4(w.rgb,o);}'});
  pita=new T.Mesh(g,pm);pita.frustumCulled=false;pita.renderOrder=-1;pm.uniforms.L.value=J.L;S.add(pita);return pita}
 export function lepasPita(){if(!pita)return;pita.removeFromParent();pita.geometry.dispose();pita=null}
+// cengkraman berubah (hujan, ganti ban): warna pitanya dihitung ulang tanpa membuat pita baru
+export function ubahPita(J,v){if(!pita)return;const a=pita.geometry.attributes.a;for(let i=0;i<=J.n;i++)for(const q of[0,1])a.setY(i*2+q,v[i%J.n]);a.needsUpdate=true}
 export function aturPita(mode,s,v){if(!pita)return;pita.visible=mode>0;if(!mode)return;const u=pm.uniforms;u.s0.value=s;u.v0.value=v;u.tk.value=mode==1?1:0;u.jauh.value=clamp(95+v*2.1,110,210)}
 // ---------- nilai mobil: rata-rata laju di lintasan patokan, dijadikan angka 100 sampai 999 ----------
 const NL=new Map;export const KELAS=[['S',850,'#ff3bd0'],['A',700,'#ff5a1f'],['B',550,'#ffc21a'],['C',400,'#35c46a'],['D',250,'#19a7ff'],['E',0,'#9fb0c2']],kelas=n=>KELAS.find(k=>n>=k[1]);
