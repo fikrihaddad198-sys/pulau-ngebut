@@ -45,6 +45,14 @@ Tiga kereta keliling pulau: kereta penumpang, kereta kebun binatang, dan kereta 
 
 Buka link di atas di semua HP, pencet **Bareng**, lalu pencet 3 gambar yang sama di tiap HP. Urutannya bebas. Maksimal 4 HP. HP saling terhubung langsung (WebRTC). Kalau jaringannya tidak mengizinkan, misalnya lewat hotspot, datanya dititipkan lewat papan pesan umum (MQTT). Yang dikirim cuma gerak mobil dan klakson, tidak ada nama dan tidak ada obrolan.
 
+## Kalau gambarnya patah-patah
+
+Buka pengaturan orang tua, lalu cek baris **Gambar**.
+
+- **Otomatis** (bawaan): game mengukur kelancaran di HP itu, lalu menurunkan atau menaikkan mutu gambarnya sendiri. Waktu balapan mutunya cuma bisa turun, tidak naik.
+- **Paling ringan** sampai **Bagus**: mutunya dikunci di pilihan itu.
+- **Angka kelancaran**: menampilkan jumlah gambar per detik di bawah layar. Berguna untuk mencari penyebab kalau masih berat.
+
 ## Kredit
 
 - Model mobil dasar: Car Concept, Khronos Group (CC BY 4.0), diubah
