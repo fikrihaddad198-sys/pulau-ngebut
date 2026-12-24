@@ -10,6 +10,10 @@ Bintang dipakai di garasi untuk mesin (top speed), turbo (akselerasi), transmisi
 
 Cara drift: pencet panah belok, lalu pencet **DRIFT** sekali. Mobil terus drift selama gasnya ditahan, walau panahnya sudah dilepas. Berhenti drift: lepas gas, atau pencet panah lawannya sebentar. Panah lawan ditahan = ekornya dilempar ke sisi lain. Selama DRIFT ditahan, mobil melambat. DRIFT ditahan waktu pelan sambil belok = putar balik.
 
+## Kereta dan palang pintu
+
+Tiga kereta keliling pulau: kereta penumpang, kereta kebun binatang, dan kereta barang. Di 11 perlintasan ada lampu, bel, dan palang. Mobil ngerem sendiri di depan palang yang tutup. Yang mau nunggu dapat 10 bintang. Kereta selalu berhenti kalau ada mobil di rel.
+
 ## Main bareng
 
 Buka link di atas di semua HP, pencet **Bareng**, lalu pencet 3 gambar yang sama di tiap HP. Urutannya bebas. Maksimal 4 HP. HP saling terhubung langsung (WebRTC). Kalau jaringannya tidak mengizinkan, misalnya lewat hotspot, datanya dititipkan lewat papan pesan umum (MQTT). Yang dikirim cuma gerak mobil dan klakson, tidak ada nama dan tidak ada obrolan.

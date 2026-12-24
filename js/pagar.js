@@ -1,6 +1,7 @@
 // Pagar pinggir jalan: sambung terus di sisi luar belokan, putus-putus di jalan lurus, penuh di jalan tol.
 import * as T from 'three';
 import * as W from './dunia.js';
+import * as RL from './rel.js';
 const TINGGI=.86;export const ruas=[];// untuk tes: jalan, sisi, simpul awal dan akhir
 export function pasangPagar(S){const mat=W.M.pagar=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),D=W.D,k3=c=>{const k=new T.Color(c);return[k.r,k.g,k.b]},AB=k3('#c4ccd5'),AG=k3('#8d98a6'),MR=k3('#e2333b'),PT=k3('#f6f7f9'),TG=k3('#6f7a88'),KU=k3('#ffb400'),nr=a=>Math.atan2(Math.sin(a),Math.cos(a));
  const mulut=[];for(const d of W.decks)for(const e of[0,d.n-1])mulut.push([d.a[e*6],d.a[e*6+2]]);const G=D.gunung;mulut.push([G.lift[0],G.lift[1]],[G.akhir[0],G.akhir[1]]);const pin=G.pin.reduce((a,p)=>[a[0]+p[0]/G.pin.length,a[1]+p[1]/G.pin.length],[0,0]);
@@ -13,7 +14,7 @@ export function pasangPagar(S){const mat=W.M.pagar=new T.MeshLambertMaterial({ve
    for(let i=0;i<n;i++){if(!mau[i])continue;const w=W.lebar(ri,i)+.9,x=X(i)+Math.cos(H[i])*sd*w,z=Z(i)-Math.sin(H[i])*sd*w;let k=i<8||i>n-9;
     if(!k)for(const s of W.simpang){const d=Math.hypot(s.x-x,s.z-z),b=W.roads[s.b[0]].tol==2;if(d<(b?W.lebar(...s.a)+16:34)){if(r.tol==2&&b){const o=W.roads[s.a[0]].p,m=s.a[1]?s.a[1]-4:4,ox=o[m*3]-s.x,oz=o[m*3+2]-s.z;if(ox*Math.cos(H[i])*sd-oz*Math.sin(H[i])*sd<0)continue}k=1;break}}
     if(!k)for(const m of mulut)if(Math.hypot(m[0]-x,m[1]-z)<42){k=1;break}
-    if(!k&&Math.hypot(pin[0]-x,pin[1]-z)<60)k=1;
+    if(!k&&(Math.hypot(pin[0]-x,pin[1]-z)<60||RL.dekat(x,z,12)))k=1;
     if(!k)for(const l of W.LM)if(Math.hypot(l.x-x,l.z-z)<l.r+24){k=1;break}
     if(!k)for(const q of D.pom){const ax=X(i)-q[0],az=Z(i)-q[2];if(Math.abs(ax*q[4]-az*q[3])<37&&Math.abs(ax*q[3]+az*q[4])<14&&Math.cos(H[i])*sd*q[3]-Math.sin(H[i])*sd*q[4]>0){k=1;break}}
     if(!k){const j=W.jalanDekat(x,z,{maks:26});if(j&&(j.r!=ri&&j.d<j.w+2.5||j.r==ri&&Math.abs(j.k-i)>12&&j.d<j.w+2))k=1}
