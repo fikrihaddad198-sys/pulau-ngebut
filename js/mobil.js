@@ -202,7 +202,7 @@ export class Setir{constructor(){this.p=V();this.v=V();this.arah=0;this.yaw=0;th
   this.arah-=this.yaw*dt;const f2=this.maju(),r2=V(f2.z,0,-f2.x);const vx=f.x*vf+r.x*vl,vz=f.z*vf+r.z*vl;this.v.set(vx,0,vz);
   this.p.x+=vx*dt;this.p.z+=vz*dt;if(this.air)this.batas(dt,ev);
   // tabrakan
-  const lama=this.v.clone();for(const o of[this.pj,-this.pj]){const f=this.maju();W.tabrak(this.p.x+f.x*o,this.p.y+.8,this.p.z+f.z*o,this.R*.92,(nx,nz,d,o2)=>{if(o2.pg){this.kenaPagar(nx,nz,d,o2,dt,ev);return}this.p.x+=nx*d;this.p.z+=nz*d;const vn=this.v.x*nx+this.v.z*nz;if(vn<0){this.v.x-=nx*vn*1.32;this.v.z-=nz*vn*1.32;const kr=(f.x*nz-f.z*nx);this.yaw+=clamp(-kr*Math.sign(o)*vn*.035,-1.2,1.2);if(vn<-3)ev('tabrak',-vn);if(vn<-5)this.dS=0}})}
+  const lama=this.v.clone();for(const o of[this.pj,-this.pj]){const f=this.maju();W.tabrak(this.p.x+f.x*o,this.p.y+.8,this.p.z+f.z*o,this.R*.92,(nx,nz,d,o2)=>{if(o2.pg){this.kenaPagar(nx,nz,d,o2,dt,ev);return}this.p.x+=nx*d;this.p.z+=nz*d;const vn=this.v.x*nx+this.v.z*nz;if(vn<0){this.v.x-=nx*vn*1.32;this.v.z-=nz*vn*1.32;const kr=(f.x*nz-f.z*nx);this.yaw+=clamp(-kr*Math.sign(o)*vn*.035,-1.2,1.2);if(vn<-3)ev('tabrak',-vn,{nx,nz});if(vn<-5)this.dS=0}})}
   // tanah
   const g=this.injak(this.p.x,this.p.y,this.p.z,this.udara>0?.5:1.4);let gy=g.y;const dk=g.dek;{const j=g.j;this.jl=j&&!dk&&j.d<j.w+2?j:null;this.tol=!!(j&&!dk&&j.d<j.w+1&&W.roads[j.r].tol==2)}
   if(dk&&!dk.ujung&&Math.abs(dk.lat)>6.9){const s=Math.sign(dk.lat),o=Math.abs(dk.lat)-6.9,nx=dk.dz*s,nz=-dk.dx*s;this.p.x+=nx*o;this.p.z+=nz*o;const vn=this.v.x*nx+this.v.z*nz;if(vn<0){this.v.x-=nx*vn*1.15;this.v.z-=nz*vn*1.15;if(vn<-4)ev('gesek',-vn)}}

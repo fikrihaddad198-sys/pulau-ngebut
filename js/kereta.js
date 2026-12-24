@@ -57,12 +57,12 @@ function hewan(n){const p=datar(),c={gajah:'#2fb457',jerapah:'#ff8a2f',panda:'#3
  return{p,k:[],h:n=='jerapah'?7.4:5.2,l:13}}
 const SET=[()=>[lok('#e2333b','#ffffff','#ffc21a'),penumpang('#1f7fe0','#ffc21a'),penumpang('#ffb81a','#e2333b'),penumpang('#2fb457','#ffffff'),penumpang('#ff7a2f','#1f7fe0')],()=>[lok('#1f8fe8','#ffffff','#ff7a2f'),hewan('gajah'),hewan('jerapah'),hewan('panda')],()=>[lok('#2a9d57','#ffe9b0','#ffc21a'),peti('#e2453c','#2f7fd0'),tangki('#e6ebf0'),kayu(),peti('#ff9a2e','#2a9d8f')]];
 function bangunKereta(S){kcM=new T.MeshBasicMaterial({vertexColors:true});SET.forEach((f,i)=>{const G=new T.Group,gb=[];let c=0;f().forEach((o,j)=>{const g=new T.Group,m=new T.Mesh(mergeGeometries(o.p),W.M.polos);m.castShadow=true;g.add(m);if(o.k.length)g.add(new T.Mesh(mergeGeometries(o.k),kcM));g.rotation.order='YXZ';G.add(g);c+=o.l/2;gb.push({g,c,h:4.35,l:o.l,t:o.h,q:{}});c+=o.l/2+.55});G.visible=false;S.add(G);kereta.push({i,G,gb,pj:c,s:RL.L*(i+.4)/SET.length,v:LAJU,vt:LAJU,tk:0,hr:0,bl:0,lihat:false,p:{}})})}
-export function siap(S,k){X=k;if(!RL.P)return;bangunRel(S);bangunPalang(S);bangunKereta(S)}
+export function siap(S,k){X=k;if(!RL.P)return;bangunRel(S);bangunPalang(S);bangunKereta(S);/* dua palang yang berdekatan: kereta tidak boleh nunggu di antaranya, nanti ekornya nutup jalan di palang sebelumnya */for(const c of silang)c.sbl=silang.find(o=>{const d=RL.selisih(c.s,o.s);return d>0&&d<150})||null}
 // ---------- palang yang sedang dihadapi mobil ----------
 const A1={},A2={};let ngalah=0,H=null,cT=0,terakhir=-60,inc=null,tung=0,hT=0,hX='',lmp='',sudah=0,relT=0,vr=8;
 function hadap(p,f){const j=W.jalanDekat(p.x,p.z,{maks:14});if(!j||j.d>j.w+1.2||!silang.some(c=>c.r==j.r))return null;const c0=j.dx*f.x+j.dz*f.z;if(Math.abs(c0)<.3)return null;const o=c0>0?1:-1,s=di(j.r,j.k+j.t);let h=null;for(const c of silang){if(c.r!=j.r)continue;const d=(di(c.r,c.k)-s)*o-GD;if(d>-2.4&&(!h||d<h.d))h={c,d,o}}return h}
 // laju terbesar yang boleh, dihitung dari jarak ke garis berhenti. Mobil berhenti sendiri dengan halus di depan palang
-export function rem(){const s=X.setir;if(!H||!H.c.on||s.terbang||s.loop||!X.bebas())return 999;const c=H.c,d=H.d-1.5-s.pj*1.55,v=Math.max(0,s.v.dot(s.maju()));if(!c.tangkap){if(d<v*v/38-.5)return 999;c.tangkap=true}return d<.03?0:Math.sqrt(19*d)}
+export function rem(){const s=X.setir;if(!H||!H.c.on||s.terbang||s.loop||!X.bebas()||X.dw())return 999;const c=H.c,d=H.d-1.5-s.pj*1.55,v=Math.max(0,s.v.dot(s.maju()));if(!c.tangkap){if(d<v*v/38-.5)return 999;c.tangkap=true}return d<.03?0:Math.sqrt(19*d)}
 const jr=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 // benda di atas rel di depan kereta: mobil pemain, mobil teman, mobil lain
 function halangan(k){let b=1e9,h=null;const cek=(p,R,o)=>{if(Math.abs(p.x-k.p.x)>170||Math.abs(p.z-k.p.z)>170)return;const q=RL.dekat(p.x,p.z,R+1.75);if(!q||p.y>q.y+4||p.y<q.y-3)return;const d=RL.selisih(q.s,k.s);if(d>-3&&d<150&&d<b){b=d;h=o}};const s=X.setir;if(X.hidup())cek(s.p,s.R*.8,'aku');for(const o of X.teman())cek(o.p,1.2,'teman');for(const l of X.lain())if(l.G.visible)cek(l.p,1.1,l);return h&&{d:b,o:h}}
@@ -77,14 +77,14 @@ function atur(t,p,v){if(inc){const h=H&&H.c===inc.c?H:null,D=RL.selisih(inc.c.s,
 const tampil=(c,q)=>{if(lmp!=c+q){lmp=c+q;const e=$('krt');if(!e)return;e.className=c;if(c)e.lastElementChild.textContent=q}};
 // ---------- tiap bingkai ----------
 export function maju(dt,t,o={}){if(!kereta.length)return;const s=X.setir,p=s.p,v=Math.hypot(s.v.x,s.v.z),main=X.hidup(),bebas=X.bebas(),br=X.bareng(),jam=X.jam();vr+=(Math.max(4,v)-vr)*(1-Math.exp(-dt*.6));
- cT-=dt;if(main&&cT<0){cT=.12;H=s.loop?null:hadap(p,s.maju());if(!br&&bebas&&!s.terbang)atur(t,p,v);else if(inc){inc.k.vt=LAJU;inc=null}}else if(!main)H=null;else if(H)H.d-=v*dt;
+ cT-=dt;if(main&&cT<0){cT=.12;H=s.loop?null:hadap(p,s.maju());if(!br&&bebas&&!s.terbang&&!X.dw())atur(t,p,v);else if(inc){inc.k.vt=LAJU;inc=null}}else if(!main)H=null;else if(H)H.d-=v*dt;
  W.GR.length=0;/* th = kereta yang nunggu, bukan mobil: waktu balapan, dan kalau pemain baru saja habis nunggu di palang lain */for(const c of silang)c.th=main&&(!bebas||!br&&!c.on&&t<ngalah&&H?.c===c&&H.d<330);
  for(const k of kereta){RL.di(k.s,k.p);let ms=k.vt;
   // main bareng: letak kereta dihitung dari jam bersama, jadi sama di semua HP
   if(br){const e=RL.selisih(RL.L*(k.i+.4)/kereta.length+LAJU*jam,k.s);if(Math.abs(e)>70&&jr(k.p,p)>420&&jr(RL.di(k.s+e),p)>420)k.s=RL.putar(k.s+e);else ms=LAJU+clamp(e*.22,-9,8)}
   const h=jr(k.p,p)<700?halangan(k):null;let bt=ms;if(h){bt=Math.min(ms,Math.sqrt(16*Math.max(0,h.d-6.5)));if(h.d<6.6)bt=0;k.bl=k.v<2?k.bl+dt:0;if(k.v<LAJU*.8&&t>k.hr&&jr(k.p,p)<130){k.hr=t+2.7;X.A.klaksonJauh(3,.55)}if(k.bl>9&&typeof h.o=='object'){h.o.G.visible=false;h.o.T=2.5}}else k.bl=0;
   // waktu balapan, kereta menunggu jauh sebelum palang supaya jalannya tidak ketutup
-  for(const c of silang){if(!c.th)continue;const D=RL.selisih(c.s,k.s);if(D>48&&D<150&&!(c.on&&D<70))bt=Math.min(bt,Math.sqrt(11*Math.max(0,D-56)))}
+  for(const c of silang){if(!c.th||c.sbl&&RL.selisih(c.sbl.s,k.s)<48)continue;const D=RL.selisih(c.s,k.s);if(D>48&&D<150&&!(c.on&&D<70))bt=Math.min(bt,Math.sqrt(11*Math.max(0,D-56)))}
   k.v=bt<k.v?Math.max(bt,k.v-(h?27:9)*dt):Math.min(bt,k.v+3.2*dt);k.s=RL.putar(k.s+k.v*dt);
   const D=jr(k.p,X.cam.position),D2=jr(RL.di(k.s-k.pj,A2),X.cam.position),ada=Math.min(D,D2)<X.jauh();if(k.G.visible!=ada)k.G.visible=ada;if(ada)for(const g of k.gb){const q=tempat(k,g);g.g.position.set(q.x,q.y,q.z);g.g.rotation.set(q.rx,q.ry,0);if(jr(q,p)<g.l/2+22)W.GR.push({x:q.x,z:q.z,w:1.46,d:g.l/2+.1,s:Math.sin(q.ry),c:Math.cos(q.ry),y:q.y+4.2,y0:q.y-2.5})}
   // jeg-jeg roda melewati sambungan rel, makin pelan kalau jauh
@@ -103,12 +103,14 @@ export function maju(dt,t,o={}){if(!kereta.length)return;const s=X.setir,p=s.p,v
  // tanda di layar, suara, dan hadiah buat yang sabar
  let kls='',tx='';const c=H&&H.c;if(t<hT){kls='on hj';tx=hX}
  if(c&&c.on&&bebas&&!s.terbang&&H.d<Math.max(75,v*4.2)&&H.d>-2.4){if(!c.sb){c.sb=1;X.A.bicara('k_tunggu');X.getar(50)}kls='on';tx=tung>.5?'Tunggu dulu':'Ada kereta!';if(v<1.3&&H.d<26)tung+=dt;W1=c}
- else if(W1){const q=W1;if(!q.on){/* habis nunggu, kereta berikutnya yang ngalah dulu */ngalah=t+80;if(tung>1.2&&jr(q,p)<60){hT=t+3.2;hX='Lewat! +10';X.A.S.hijau();X.getar(60);setTimeout(()=>X.A.bicara('k_lewat'),230);X.hadiah(10)}W1=null;tung=0}else if(jr(q,p)>120){W1=null;tung=0}}
+ else if(W1){const q=W1;if(!q.on){/* habis nunggu, kereta berikutnya yang ngalah dulu */ngalah=t+80;if(tung>1.2&&jr(q,p)<60&&!X.dw()){hT=t+3.2;hX='Lewat! +10';X.A.S.hijau();X.getar(60);setTimeout(()=>X.A.bicara('k_lewat'),230);X.hadiah(10)}W1=null;tung=0}else if(jr(q,p)>120){W1=null;tung=0}}
  for(const q of silang)if(!q.on)q.sb=0;
  // berhenti di atas rel padahal kereta mau lewat
  {const q=!s.terbang&&s.udara<=0&&RL.dekat(p.x,p.z,3.2);if(q&&t>relT&&kereta.some(k=>{const D=RL.selisih(q.s,k.s);return D>0&&D<130})&&v<6){relT=t+9;X.A.bicara('k_rel')}}
  tampil(kls,tx)}
 let W1=null;
+// balapan mau mulai: kereta yang lagi dekat palang dimajukan sampai lewat, jadi tidak ada palang yang ketutup
+export function minggir(){if(X.bareng())return;for(const k of kereta)for(let i=0;i<8;i++){const c=silang.find(c=>{const D=RL.selisih(c.s,k.s);return D>-(k.pj+8)&&D<150});if(!c)break;k.s=RL.putar(c.s+k.pj+9)}for(const c of silang){c.on=false;c.u=0;c.tn=9}inc=null}
 export const malam=m=>{if(kcM)kcM.color.setRGB(lerp(.95,2.1,m),lerp(.95,1.35,m),lerp(1,.62,m))};
 // ---------- peta ----------
 export function gambarRel(x,pk){if(!RL.P)return;const J=()=>{x.beginPath();for(let i=0;i<=RL.n;i+=3){const a=(i%RL.n)*3;x[i?'lineTo':'moveTo'](...pk(RL.P[a],RL.P[a+2]))}x.closePath();x.stroke()};x.save();x.lineCap='butt';x.strokeStyle='#4a2f22';x.lineWidth=5;J();x.strokeStyle='#ffe9c9';x.lineWidth=2.8;x.setLineDash([5,5]);J();x.restore();for(const c of RL.sl){const q=RL.di(c[0]),[a,b]=pk(q.x,q.z);x.fillStyle='#fff';x.strokeStyle='#e2333b';x.lineWidth=2;x.beginPath();x.arc(a,b,4.4,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(a-2,b-2);x.lineTo(a+2,b+2);x.moveTo(a+2,b-2);x.lineTo(a-2,b+2);x.stroke()}}

@@ -1,8 +1,24 @@
 # Pulau Ngebut · elevenlabs.io
 
-Game mobil dunia terbuka untuk anak kecil. Bebas jalan-jalan, kumpulkan bintang, hias mobil, balapan, dan main bareng teman lewat beberapa HP.
+Game mobil dunia terbuka dengan dua mode.
+
+- **Mode Anak:** bebas jalan-jalan, kumpulkan bintang, misi, hias mobil, dan balapan ringan. Semua petunjuk penting dibacakan.
+- **Mode Dewasa:** karier, kejuaraan, kejar waktu, garis balap, ban aus, kerusakan, kredit, XP, papan waktu, dan pencapaian.
+
+Dua mode punya progres sendiri. Keduanya bisa main bareng lewat beberapa HP.
 
 Main di: https://fikrihaddad198-sys.github.io/pulau-ngebut/
+
+## Mode Dewasa
+
+Pencet **Dewasa** di layar awal, lalu jawab soal hitungannya. Balik ke mode Anak: pencet **Mode Anak**, tanpa soal.
+
+- **Garis balap** di aspal: hijau gas, kuning pelan sedikit, merah rem. Bisa dibuat penuh, di tikungan saja, atau mati. Garisnya dihitung dari lengkungan jalan, kecepatan idealnya dari kemampuan mobil yang dipakai.
+- **12 sirkuit**, 1,2 sampai 8,9 km, masing-masing bisa dua arah.
+- **Karier** 5 seri, 20 balapan. Emas 3 poin, perak 2, perunggu 1. Butuh 6 poin untuk membuka seri berikutnya.
+- **Kejuaraan** 5 piala, tiap piala 3 atau 4 balapan dengan poin 10, 7, 5, 3, 2, 1.
+- **Kejar waktu** sendirian, lap sepuasnya. **Papan waktu** membandingkan rekor dengan 8 lawan buatan game, dan disimpan di HP masing-masing.
+- Ban aus dan bodi rusak mengurangi cengkeraman dan tenaga sedikit. Servis di halaman persiapan balapan atau di bengkel.
 
 ## Garasi dan drift
 
