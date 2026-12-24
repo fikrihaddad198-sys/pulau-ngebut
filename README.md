@@ -1,4 +1,4 @@
-# Pulau Ngebut
+# Pulau Ngebut · elevenlabs.io
 
 Game mobil dunia terbuka untuk anak kecil. Bebas jalan-jalan, kumpulkan bintang, hias mobil, balapan, dan main bareng teman lewat beberapa HP.
 
@@ -17,6 +17,7 @@ Buka link di atas di semua HP, pencet **Bareng**, lalu pencet 3 gambar yang sama
 ## Kredit
 
 - Model mobil dasar: Car Concept, Khronos Group (CC BY 4.0), diubah
+- Suara pemandu: ElevenLabs (elevenlabs.io), suara "Lia", dibuat dengan akun gratis. Tidak untuk dipakai komersial
 - Suara ban selip: Kenney (CC0)
 - three.js (MIT)
 - Server untuk saling menemukan: PeerServer Cloud milik PeerJS

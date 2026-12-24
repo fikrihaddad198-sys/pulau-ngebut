@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><title>Pulau Ngebut</title><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png"><meta name="theme-color" content="#0d2036"><meta property="og:title" content="Pulau Ngebut"><meta property="og:description" content="Game mobil buat anak kecil. Bisa main bareng dua HP."><meta property="og:image" content="https://fikrihaddad198-sys.github.io/pulau-ngebut/ikon-512.png">
+<html lang="id"><head><meta charset="utf-8"><title>Pulau Ngebut · elevenlabs.io</title><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png"><meta name="theme-color" content="#0d2036"><meta property="og:title" content="Pulau Ngebut · elevenlabs.io"><meta property="og:description" content="Game mobil buat anak kecil. Bisa main bareng dua HP."><meta property="og:image" content="https://fikrihaddad198-sys.github.io/pulau-ngebut/ikon-512.png">
 <meta name="claude:search" content="Game mobil dunia terbuka untuk anak kecil. Pemain bebas menyetir di sebuah pulau 3D dengan kota, pantai, salju, gurun, musim semi, dan hutan hujan, mengumpulkan bintang, balapan, dan menghias mobil di garasi. Tampilannya kartun cerah dengan tombol besar. Open world driving game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","./js/bangunan.js":"./js/bangunan.js?v=062123f1","./js/bareng.js":"./js/bareng.js?v=15e60cc9","./js/dunia.js":"./js/dunia.js?v=0d643bbf","./js/kit.js":"./js/kit.js?v=22225300","./js/lalin.js":"./js/lalin.js?v=e8f3e8fc","./js/laut.js":"./js/laut.js?v=b197ed4c","./js/main.js":"./js/main.js?v=f23e8eea","./js/misi.js":"./js/misi.js?v=9f4094b4","./js/misi2.js":"./js/misi2.js?v=3396e03d","./js/mobil.js":"./js/mobil.js?v=a48786a9","./js/pagar.js":"./js/pagar.js?v=207e1936","./js/pom.js":"./js/pom.js?v=418cab4a","./js/salju.js":"./js/salju.js?v=604173f2","./js/sambung.js":"./js/sambung.js?v=9c228ce5","./js/suara.js":"./js/suara.js?v=35beaea5","./js/tol.js":"./js/tol.js?v=80ffe2d9","./js/upgrade.js":"./js/upgrade.js?v=785d8fb9"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","./js/bangunan.js":"./js/bangunan.js?v=062123f1","./js/bareng.js":"./js/bareng.js?v=15e60cc9","./js/dunia.js":"./js/dunia.js?v=0d643bbf","./js/kit.js":"./js/kit.js?v=22225300","./js/lalin.js":"./js/lalin.js?v=e8f3e8fc","./js/laut.js":"./js/laut.js?v=b197ed4c","./js/main.js":"./js/main.js?v=f23e8eea","./js/misi.js":"./js/misi.js?v=9f4094b4","./js/misi2.js":"./js/misi2.js?v=3396e03d","./js/mobil.js":"./js/mobil.js?v=a48786a9","./js/pagar.js":"./js/pagar.js?v=207e1936","./js/pom.js":"./js/pom.js?v=418cab4a","./js/salju.js":"./js/salju.js?v=604173f2","./js/sambung.js":"./js/sambung.js?v=9c228ce5","./js/suara.js":"./js/suara.js?v=778773d8","./js/tol.js":"./js/tol.js?v=80ffe2d9","./js/upgrade.js":"./js/upgrade.js?v=785d8fb9"}}</script>
 <style>
 :root{--tinta:#0d2036;--kuning:#ffc21a;--hijau:#1fae55;--merah:#e2404b;--biru:#1f7fe0;--krem:#fffdf7;--u:1px}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -23,11 +23,11 @@ svg{display:block;width:100%;height:100%}
 #muat{background:#1f7fe0;display:none;place-items:center;align-content:center;gap:calc(var(--u)*16);text-align:center;z-index:9}#muat.on{display:grid}
 h1{font:400 calc(var(--u)*64)/.95 'Lilita One','Baloo 2',sans-serif;color:#fff;text-shadow:0 calc(var(--u)*4) 0 #0d2036,0 calc(var(--u)*9) calc(var(--u)*18) #0005}
 .bar{width:calc(var(--u)*300);height:calc(var(--u)*22);border-radius:99px;background:#0d203666;padding:calc(var(--u)*4)}.bar i{display:block;height:100%;width:4%;border-radius:99px;background:var(--kuning);transition:width .3s}
-#galat{max-width:calc(var(--u)*460);font-size:calc(var(--u)*17)}
+#galat{max-width:calc(var(--u)*460);font-size:calc(var(--u)*17)}.kre{font-size:calc(var(--u)*14);color:#fff;text-shadow:0 0 calc(var(--u)*4) #0d2036,0 calc(var(--u)*1) calc(var(--u)*2) #0d2036}
 </style>
-<div class="lay on" id="muat"><h1>Pulau Ngebut</h1><div class="bar"><i id="mb"></i></div><p id="galat">Menyiapkan pulau</p></div>
+<div class="lay on" id="muat"><h1>Pulau Ngebut</h1><p class="kre">Suara: elevenlabs.io</p><div class="bar"><i id="mb"></i></div><p id="galat">Menyiapkan pulau</p></div>
 <style>
-#awal h1{position:absolute;left:calc(var(--u)*34);top:calc(var(--u)*24)}
+#awal h1{position:absolute;left:calc(var(--u)*34);top:calc(var(--u)*24)}#awal .kre{position:absolute;left:calc(var(--u)*37);top:calc(var(--u)*156)}
 #menu{position:absolute;left:calc(var(--u)*34);bottom:calc(var(--u)*28);display:flex;gap:calc(var(--u)*14);align-items:flex-end}
 .mb{width:calc(var(--u)*118);height:calc(var(--u)*118);border-radius:calc(var(--u)*26);display:grid;grid-template-rows:1fr auto;padding:calc(var(--u)*12) calc(var(--u)*10) calc(var(--u)*6);box-shadow:0 calc(var(--u)*7) 0 #0d203699,inset 0 0 0 calc(var(--u)*4) #ffffffd0;font-size:calc(var(--u)*19);text-align:center}
 .mb:active,.tb:active{transform:translateY(calc(var(--u)*4))}.mb svg{height:calc(var(--u)*66)}
@@ -36,7 +36,7 @@ h1{font:400 calc(var(--u)*64)/.95 'Lilita One','Baloo 2',sans-serif;color:#fff;t
 #bAyah,#bAyah2{padding:calc(var(--u)*15)}#bAyah{width:calc(var(--u)*58);height:calc(var(--u)*58);background:#0d2036cc;--p:0}#bAyah::after,#bAyah2::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--kuning) calc(var(--p)*360deg),#0000 0);-webkit-mask:radial-gradient(closest-side,#0000 82%,#000 84%);mask:radial-gradient(closest-side,#0000 82%,#000 84%)}
 #tAyah{position:absolute;right:calc(var(--u)*88);top:calc(var(--u)*32);display:none}
 </style>
-<div class="lay" id="awal"><h1>Pulau<br>Ngebut</h1><div class="pil" style="position:absolute;left:50%;top:calc(var(--u)*22);transform:translateX(-50%)"><span class="btg i-bintang"></span><span class="nB"></span></div>
+<div class="lay" id="awal"><h1>Pulau<br>Ngebut</h1><p class="kre">Suara: elevenlabs.io</p><div class="pil" style="position:absolute;left:50%;top:calc(var(--u)*22);transform:translateX(-50%)"><span class="btg i-bintang"></span><span class="nB"></span></div>
 <div id="menu"><button class="mb" id="bMain"></button><button class="mb" id="bBrg" style="background:#7a4fd0;display:none"></button><button class="mb" id="bGar" style="background:#ff7a2f"></button><button class="mb" id="bPet" style="background:var(--biru)"></button><button class="mb" id="bSti" style="background:#d9489b"></button></div>
 <div class="pil" id="tAyah">Tahan 2 detik</div><button class="kn bulat" id="bAyah" aria-label="Pengaturan, tahan dua detik"></button></div>
 <style>
