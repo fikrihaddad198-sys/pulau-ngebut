@@ -4,6 +4,12 @@ Game mobil dunia terbuka untuk anak kecil. Bebas jalan-jalan, kumpulkan bintang,
 
 Main di: https://fikrihaddad198-sys.github.io/pulau-ngebut/
 
+## Garasi dan drift
+
+Bintang dipakai di garasi untuk mesin (top speed), turbo (akselerasi), kaki-kaki (handling), bodykit, sayap, ban, velg, gambar, lampu, dan klakson. Tiga batang di atas mobil menunjukkan kemampuannya.
+
+Cara drift: pencet panah belok, lalu pencet **DRIFT** sekali. Mobil terus drift selama panahnya ditahan.
+
 ## Main bareng
 
 Buka link di atas di semua HP, pencet **Bareng**, lalu pencet 3 gambar yang sama di tiap HP. Urutannya bebas. Maksimal 4 HP. HP saling terhubung langsung (WebRTC). Kalau jaringannya tidak mengizinkan, misalnya lewat hotspot, datanya dititipkan lewat papan pesan umum (MQTT). Yang dikirim cuma gerak mobil dan klakson, tidak ada nama dan tidak ada obrolan.

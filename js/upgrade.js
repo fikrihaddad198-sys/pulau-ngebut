@@ -4,7 +4,7 @@ import {mergeGeometries} from './../lib/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from './../lib/RoundedBoxGeometry.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),std=(c,r,m,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o}),HP=Math.PI/2;
 // kumpulkan potongan, lalu gabung per bahan supaya gambarnya tetap ringan
-function rakit(){const M=new Map,tb=(m,g,o={})=>{if(g.index)g=g.toNonIndexed();for(const k in g.attributes)if(k!='position'&&k!='normal'&&k!='uv')g.deleteAttribute(k);if(o.rx)g.rotateX(o.rx);if(o.ry)g.rotateY(o.ry);if(o.rz)g.rotateZ(o.rz);if(o.p)g.translate(...o.p);M.has(m)?M.get(m).push(g):M.set(m,[g])},K={
+export function rakit(){const M=new Map,tb=(m,g,o={})=>{if(g.index)g=g.toNonIndexed();for(const k in g.attributes)if(k!='position'&&k!='normal'&&k!='uv')g.deleteAttribute(k);if(o.rx)g.rotateX(o.rx);if(o.ry)g.rotateY(o.ry);if(o.rz)g.rotateZ(o.rz);if(o.p)g.translate(...o.p);M.has(m)?M.get(m).push(g):M.set(m,[g])},K={M,tambah:tb,satu:L=>L.length>1?mergeGeometries(L):L[0],
  kotak:(m,a,b,c,p,o={})=>tb(m,(o.q??.025)<=.01||Math.min(a,b,c)<.035?new T.BoxGeometry(a,b,c):new RoundedBoxGeometry(a,b,c,1,Math.min(o.q??.025,a/2.1,b/2.1,c/2.1)),{...o,p}),
  tabung:(m,r1,r2,h,p,o={})=>tb(m,new T.CylinderGeometry(r1,r2,h,o.n||16,1,!!o.buka),{...o,p}),
  cincin:(m,R,r,p,o={})=>tb(m,new T.TorusGeometry(R,r,o.k||8,o.n||20,o.a||6.2832),{...o,p}),
@@ -31,7 +31,7 @@ function klakson(K,U,n,x,y,z,k){const p=(q,w,e)=>[x+q*k,y+w*k,z+e*k];
  if(n==4){K.kerucut(U.kn,.2*k,.3*k,p(0,.26,.34),{rx:-HP,n:20});K.tabung(U.ht,.16*k,.16*k,.015,p(0,.26,.492),{rx:HP,n:20});K.tabung(U.kn,.04*k,.04*k,.72*k,p(0,.26,-.1),{rx:HP,n:12});K.cincin(U.kn,.12*k,.032*k,p(0,.17,-.08),{ry:HP});for(let i=0;i<3;i++)K.tabung(U.kn,.024*k,.024*k,.12*k,p(0,.35,-.18+i*.1),{n:8});K.tabung(U.kn,.03*k,.05*k,.08*k,p(0,.04,-.05))}
  if(n==5){K.kerucut(U.biru,.17*k,.42*k,p(0,.33,0),{n:20});K.cincin(U.ku,.17*k,.045*k,p(0,.12,0),{rx:HP});K.bola(U.pk,.07*k,.07*k,.07*k,p(0,.57,0));for(let i=0;i<5;i++){const a=i*2.4;K.bola(U.ku,.035*k,.035*k,.035*k,p(Math.sin(a)*(.13-i*.018),.2+i*.06,Math.cos(a)*(.13-i*.018)))}for(const s of[-1,1])K.bola(U.api,.11*k,.1*k,.11*k,p(s*.2,.08,0))}}
 // ---------- mobil biasa ----------
-function mobil(o){const{D,md,H,pc,rd,tipe,atap}=o,U=bahanU(H),K=rakit(),l=md.mesin||1,f=(x,y,z)=>D.f(x,y,z),dp=!!(D.dino||D.hiu||D.roket||D.laut||D.rak||tipe=='otot'),kw=Math.min(1.18,Math.max(.92,Math.abs(f(1,0.6,-1)[0]))),ek=(x,y)=>f(x,y,-1.93);
+function mobil(o){const{D,md,H,pc,rd,tipe,atap}=o,kt=md.kit&&!D.sayap&&!D.laut?md.kit:0,U=bahanU(H),K=rakit(),l=md.mesin||1,f=(x,y,z)=>D.f(x,y,z),dp=!!(D.dino||D.hiu||D.roket||D.laut||D.rak||tipe=='otot'),kw=Math.min(1.18,Math.max(.92,Math.abs(f(1,0.6,-1)[0]))),ek=(x,y)=>f(x,y,-1.93);
  // knalpot
  const r=[0,.07,.085,.08,.1,.115][l],X=l>=3?[.36,.62]:[.5];if(l>1||md.turbo)for(const x of X)for(const s of[-1,1]){const p=ek(s*x,l>=4?.41:.33);knalpot(K,U,p[0],p[1],p[2]-.07,r*kw,.26,l)}
  // kisi-kisi di kaca belakang (atau di moncong)
@@ -41,8 +41,8 @@ function mobil(o){const{D,md,H,pc,rd,tipe,atap}=o,U=bahanU(H),K=rakit(),l=md.mes
  // mesin menyembul
  if(l>=4){const p=dp?f(0,.9,1.28):f(0,1.07,-1.12);mesinV8(K,U,0,p[1]+(dp?.04:.0),p[2],(l>=5?.98:.92)*kw,l)}
  // sayap bawah belakang, bibir depan, pelebar roda, dan rok samping
- if(l>=4){const p=ek(0,.2);K.kotak(U.ht,1.34*kw,.04,.42,[0,p[1]-.04,p[2]+.06]);for(let i=-3;i<=3;i++)K.kotak(i%3?U.ht:AKSEN(U,l),.035,.12,.4,[i*.2*kw,p[1]-.01,p[2]-.02],{q:.01});for(const w of rd){const q=w.q.position;K.cincin(l>=5?U.em:U.ht,w.r*1.2,.05,[q.x+w.s*.13*D.w,q.y,q.z],{ry:HP,a:Math.PI,n:22})}for(const s of[-1,1]){const a=f(s*1.1,.17,.1);K.kotak(AKSEN(U,l),.07,.07,1.55*Math.abs(f(0,.2,1)[2]-f(0,.2,0)[2]),[a[0],a[1],a[2]],{q:.02})}}
- if(l>=3){const p=f(0,.15,2.3);K.kotak(U.ht,1.75*kw,.04,.36,[0,p[1],p[2]],{q:.015});K.kotak(AKSEN(U,l),1.77*kw,.025,.05,[0,p[1]+.02,p[2]+.17],{q:.01})}
+ if(l>=4&&!kt){const p=ek(0,.2);K.kotak(U.ht,1.34*kw,.04,.42,[0,p[1]-.04,p[2]+.06]);for(let i=-3;i<=3;i++)K.kotak(i%3?U.ht:AKSEN(U,l),.035,.12,.4,[i*.2*kw,p[1]-.01,p[2]-.02],{q:.01});for(const w of rd){const q=w.q.position;K.cincin(l>=5?U.em:U.ht,w.r*1.2,.05,[q.x+w.s*.13*D.w,q.y,q.z],{ry:HP,a:Math.PI,n:22})}for(const s of[-1,1]){const a=f(s*1.1,.17,.1);K.kotak(AKSEN(U,l),.07,.07,1.55*Math.abs(f(0,.2,1)[2]-f(0,.2,0)[2]),[a[0],a[1],a[2]],{q:.02})}}
+ if(l>=3&&!kt){const p=f(0,.15,2.3);K.kotak(U.ht,1.75*kw,.04,.36,[0,p[1],p[2]],{q:.015});K.kotak(AKSEN(U,l),1.77*kw,.025,.05,[0,p[1]+.02,p[2]+.17],{q:.01})}
  // turbo: dua keong di pundak belakang dan pendingin udara di depan
  if(md.turbo){const c=D.sayap?.42:.74;for(const s of[-1,1]){const p=f(s*c,1.03,-1.22);keong(K,U,p[0]*(D.sayap?1:.98),p[1]+.15,p[2],1.05*kw,s)}const p=f(0,.36,2.42);K.kotak(U.ht,1.06*kw,.26,.07,[0,p[1],p[2]-.02]);for(let i=0;i<9;i++)K.kotak(U.pr,.03,.22,.09,[(i-4)*.115*kw,p[1],p[2]-.005],{q:.005});K.kotak(U.biru,.92*kw,.03,.1,[0,p[1],p[2]],{q:.005})}
  if(md.klakson){const n=md.klakson;if(n==5){const p=f(0,.52,2.42);K.bola(U.mr,.17,.17,.17,[0,p[1],p[2]+.05])}if(D.roket){const p=f(0,.8,1.75);klakson(K,U,n,0,p[1],p[2],.8)}else if(D.buka){const p=f(0,.98,-1.45);klakson(K,U,n,D.laut?.62:0,p[1],p[2]+(D.laut?.75:0),.95)}else klakson(K,U,n,D.dino||D.hiu?.42:0,atap-.01+(D.rak?.3:0)+(D.taksi||D.pol?0:0),D.rak?-.55:D.taksi||D.pol||D.reli||D.sumbu?-.42:l==3&&!dp?.16:-.12,1.05)}
