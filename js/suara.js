@@ -10,7 +10,7 @@ function desis(t,d,v,f,q=1,tp='bandpass',out=efek,f2){const s=C.createBufferSour
 // ---------- mesin ----------
 let E=null,menunggu=null,L={};
 // Rekaman ban selip (Kenney, CC0). Bagian 0,4 s/d akhir-0,4 bisa diputar berulang tanpa putus.
-const REK={};async function ambilRekaman(){await Promise.all([['selip','selip',2.4],['nos1','nos1',0],['nos2','nos2',1.35],['psst','psst',0],['pop1','pop1',0],['pop2','pop2',0],['pop3','pop3',0]].map(async([k,f,l])=>{try{const b=await C.decodeAudioData(await(await fetch('suara/'+f+'.mp3?v=3dd3959f')).arrayBuffer());REK[k]={b,l}}catch(e){}}));if(REK.selip&&L.ban){L.ban.b.disconnect();L.ban={g:L.ban.g,b:null,s:putar('selip',L.ban.g)}}if(REK.nos2&&L.nitro){L.nitro.b.disconnect();L.nitro={g:L.nitro.g,b:null,s:putar('nos2',L.nitro.g)}}}
+const REK={};async function ambilRekaman(){await Promise.all([['selip','selip',2.4],['nos1','nos1',0],['nos2','nos2',1.35],['psst','psst',0],['pop1','pop1',0],['pop2','pop2',0],['pop3','pop3',0]].map(async([k,f,l])=>{try{const b=await C.decodeAudioData(await(await fetch('suara/'+f+'.mp3?v=55570dfd')).arrayBuffer());REK[k]={b,l}}catch(e){}}));if(REK.selip&&L.ban){L.ban.b.disconnect();L.ban={g:L.ban.g,b:null,s:putar('selip',L.ban.g)}}if(REK.nos2&&L.nitro){L.nitro.b.disconnect();L.nitro={g:L.nitro.g,b:null,s:putar('nos2',L.nitro.g)}}}
 // satu bunyi rekaman, sekali putar. Hasilnya false kalau rekamannya belum siap
 function bunyi(k,v,r=1,out=kend,t=now()){const q=REK[k];if(!q)return false;const s=C.createBufferSource();s.buffer=q.b;s.playbackRate.value=r;s.connect(G(v,out));s.start(t);return true}
 const letupan=(v,t=now())=>bunyi('pop'+(1+Math.floor(Math.random()*3)),v,.8+Math.random()*.4,kend,t);
@@ -50,6 +50,8 @@ export const S={
  // penonton: sorak dan 'huuu'
  sorak(k=1){if(!C)return;const t=now();desis(t,1.7,.15*k,880,.7,'bandpass',efek,1350);desis(t+.06,1.35,.09*k,2300,1.1,'bandpass',efek,1700);for(let i=0;i<3;i++){const a=t+.1+Math.random()*.9,f=1850+Math.random()*700;nada(f,a,.2,.026*k,'sine',efek,f*1.32)}},
  huu(k=1){if(!C)return;const t=now();desis(t,.95,.14*k,560,1.2,'bandpass',efek,360);nada(230,t,.8,.03*k,'triangle',efek,160)},
+ // sabuk pengaman: talinya ditarik, lalu 'klik'
+ sabuk(){if(!C)return;const t=now();desis(t,.26,.12,1500,1.4,'bandpass',efek,3400);desis(t+.3,.012,.5,3800,1.2);nada(2350,t+.3,.03,.16,'square',efek,1500);nada(880,t+.312,.05,.2,'triangle',efek,520);desis(t+.335,.02,.3,2200,1)},
  // jawaban belum tepat: bunyi lembut, bukan bunyi marah
  salah(){if(!C)return;const t=now();nada(392,t,.16,.12,'sine',efek,330);nada(330,t+.15,.22,.1,'sine',efek,294)},
  kerucut(){if(!C)return;const t=now();nada(330,t,.09,.2,'triangle',efek,170);desis(t,.07,.2,1100,.8);nada(520,t+.09,.06,.09,'triangle',efek,300)},
@@ -77,6 +79,11 @@ export function alam(dt,o){if(!C||C.state!='running'||!noise)return;if(!AL)siapA
  if(p<.12)return;const mlm=o.malam>.5,hj=o.hujan>.4;alB-=dt;if(alB<0){alB=1.4+Math.random()*4.6;if(!mlm&&!hj&&o.d!=1&&o.d!=2){if(o.d==5&&Math.random()<.6){for(let i=0;i<3;i++)nada(1500+Math.random()*200,t+i*.24,.2,.020*p,'triangle',kend,880)}else kicau(t,(o.d==0?.014:.026)*p)}}
  alK-=dt;if(alK<0){alK=.55+Math.random()*.3;if(mlm&&!hj&&o.d!=1)for(let i=0;i<3;i++)nada(4350,t+i*.05,.032,(o.d==0?.007:.013)*p,'triangle',kend)}
  alG-=dt;if(alG<0){alG=1+Math.random()*2.6;if(o.d==4&&(mlm||hj))for(let i=0;i<2;i++)nada(190+Math.random()*60,t+i*.17,.12,.032*p,'square',lpT(),130)}}
+// ---------- sirine ambulans: dua nada bergantian, makin dekat makin jelas. v 0 = berhenti ----------
+let sir=null,sirB=null;export function sirine(v,r=1){if(!C)return;const t=now();if(v<=0){if(sir){const q=sir;sir=null;q.g.gain.cancelScheduledValues(t);q.g.gain.setTargetAtTime(0,t,.16);try{q.s.stop(t+1)}catch(e){}}return}
+ if(!sir){if(!sirB){const n=C.sampleRate,M=Math.round(n*.62),b=sirB=C.createBuffer(1,M*2,n),x=b.getChannelData(0);let p=0;for(let i=0;i<M*2;i++){const w=i>=M,z=(w?i-M:i)/n,f=(w?466:622)*(1+.012*Math.exp(-z*30));p+=6.28318*f/n;x[i]=.42*(Math.sin(p)+.4*Math.sin(2*p)+.2*Math.sin(3*p)+.08*Math.sin(5*p))*Math.min(1,z/.014,(.62-z)/.03)}}
+  const g=G(0,kend),s=C.createBufferSource();s.buffer=sirB;s.loop=true;s.connect(F('lowpass',2300,.6,g));s.start();sir={g,s}}
+ sir.g.gain.setTargetAtTime(v*.17,t,.12);sir.s.playbackRate.setTargetAtTime(r,t,.12)}
 // ---------- klakson ----------
 export const KLAKSON=['Tin tin','Bebek','Sapi','Kereta','Terompet','Badut'];
 // ---------- mobil teman: mesinnya terdengar kalau dekat, klaksonnya makin pelan kalau jauh ----------
@@ -108,7 +115,7 @@ function jadwal(){if(!C||C.state!='running')return;const t0=now();if(mau!=kini||
 // mode Dewasa: pemandunya diam
 /* kalimat masih diucapkan: pemandu jalan menunggu sampai habis. adg = lagi adegan perasaan, pengumuman jalanan diam dulu */let habis=0,adg=false;export const sibuk=()=>!!C&&C.state=='running'&&now()<habis,khusus=b=>{adg=b;if(kend)kend.gain.setTargetAtTime(b?0:1,now(),b?.06:.35)},sediakan=s=>{if(C)habis=Math.max(habis,now()+s)};
 let bis=false;export const bisu=b=>{bis=b;if(b&&vn)try{vn.stop()}catch(e){}};
-const VB={},VT={};let vn=null,vq=0;const ambilSuara=async k=>{if(VT[k])throw 0;try{return VB[k]||=await(await fetch('suara/'+k+'.mp3?v=3dd3959f')).arrayBuffer().then(a=>C.decodeAudioData(a))}catch(e){VT[k]=1;throw e}};
+const VB={},VT={};let vn=null,vq=0;const ambilSuara=async k=>{if(VT[k])throw 0;try{return VB[k]||=await(await fetch('suara/'+k+'.mp3?v=55570dfd')).arrayBuffer().then(a=>C.decodeAudioData(a))}catch(e){VT[k]=1;throw e}};
 // kalimat yang tidak buru-buru: menunggu kalimat lain selesai, paling lama maks detik (lagi adegan tidak dihitung)
 export function nanti(k,maks=4){if(!C||bis)return;let m=now()+maks;const f=()=>{if(adg)m+=.15;else if(!sibuk()){bicara(k);return}if(now()<m)setTimeout(f,150)};f()}
 // dimuat duluan supaya waktu berhitung suaranya tidak telat

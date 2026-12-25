@@ -18,29 +18,39 @@ Main di: https://fikrihaddad198-sys.github.io/pulau-ngebut/
 - Balapan yang sedang jalan tidak dipotong. Kuncinya baru muncul sesudah selesai.
 - Batas main, lama istirahat, pindahkan progres, dan hapus progres ada di **Pengaturan**, bagian **Orang tua**. Bagian itu juga harus jawab soal.
 
-## Jalan Pelangi: belajar warna dan berhitung
+## Jalan Pelangi: belajar sambil nyetir
 
-Khusus mode Anak. Tiap 1 menit main, mobilnya masuk sendiri ke jalan di atas awan. Isinya 11 sampai 13 soal, sekitar satu menit, lalu balik ke tempat semula. Suara mesin dan jalanan mati selama belajar.
+Khusus mode Anak. Tiap 1 menit main, mobilnya masuk sendiri ke jalan di atas awan. Isinya 8 sampai 13 soal, sekitar satu menit, lalu balik ke tempat semula. Suara mesin dan jalanan mati selama belajar.
 
 - **Warna:** satu warna dikenalkan dulu, misalnya "Ini merah, kayak apel". Lalu ada dua gerbang, dan suaranya minta lewat salah satunya. Mobil berhenti sampai anaknya memilih, jadi tidak perlu buru-buru.
 - **Berhitung:** deretan apel, jeruk, atau bola di jalan. Tiap kena satu, suaranya menghitung. Nanti ditanya lagi lewat gerbang bergambar.
+- **Bentuk:** gerbangnya sendiri berbentuk lingkaran, kotak, segitiga, bintang, atau hati. Mobilnya melompat lewat lubangnya. Dua gerbangnya sewarna, jadi yang beda cuma bentuknya.
+- **Ukuran:** besar dan kecil, banyak dan sedikit.
+- **Perasaan:** selang satu sesi ada cerita, lihat di bawah.
 - **Beruntun:** jawaban benar berturut-turut menyalakan api, dan bintangnya naik dari 2 sampai 5.
-- **Babak kilat:** empat soal terakhir lebih cepat, langitnya ganti warna, musiknya ngebut.
-- **Kalau salah** tidak ada hukuman. Suaranya menyebut warna yang dilewati, lalu ditanya lagi dengan bantuan.
-- **Naik sendiri:** warna baru masuk kalau yang lama sudah nempel. Warna dianggap hafal kalau 5 dari 6 jawaban terakhir benar tanpa bantuan.
+- **Babak kilat:** soal-soal terakhir lebih cepat, langitnya ganti warna, musiknya ngebut.
+- **Kalau salah** tidak ada hukuman. Suaranya menyebut apa yang dilewati, lalu ditanya lagi dengan bantuan.
+- **Naik sendiri:** hal baru cuma satu tiap sesi, dan baru masuk kalau yang lama sudah nempel. Dianggap hafal kalau 5 dari 6 jawaban terakhir benar tanpa bantuan.
 - **Tidak bisa dilewati:** pulang ke beranda atau menutup game tidak menghapus gilirannya. Balapan dan misi yang sedang jalan tidak dipotong, kuisnya menunggu sampai selesai.
-- **Rapor:** Pengaturan, bagian **Belajar**. Isinya warna yang sudah hafal, sampai berapa bisa berhitung, warna yang sering ketukar, dan perasaan yang sudah dikenal. Waktunya bisa diganti 1, 2, 3, 5, atau 10 menit, atau dimatikan. Bagian ini dikunci soal hitungan.
+- **Rapor:** Pengaturan, bagian **Belajar**. Isinya warna, berhitung, bentuk, ukuran, dan perasaan yang sudah dikenal. Waktunya bisa diganti 1, 2, 3, 5, atau 10 menit, atau dimatikan. Bagian ini dikunci soal hitungan.
 
-## Misi perasaan
+### Cerita perasaan
 
-Khusus mode Anak, ditawarkan waktu keliling seperti misi lain. Ada anak di pinggir jalan yang sedih, senang, marah, atau takut. Mukanya ditebak dulu dari dua gambar, lalu ditolong sampai dia senang lagi.
+Ada anak di pinggir jalan yang sedih, senang, marah, atau takut. Mobilnya berhenti sendiri. Mukanya ditebak dulu dari dua gambar, lalu ditolong sampai dia senang lagi.
 
 - **Sedih:** balonnya lepas atau es krimnya jatuh. Ambilkan, lalu kasih ke dia.
 - **Takut:** dia nyari mamanya. Antarkan.
-- **Marah:** mainannya rusak. Tarik napas bareng tiga kali, ikut lingkaran yang mengembang dan mengempis.
-- **Senang:** dia ulang tahun. Pencet klakson buat ikut merayakan.
+- **Marah:** mainannya rusak. Tarik napas bareng dua kali, ikut lingkaran yang mengembang dan mengempis.
+- **Senang:** dia ulang tahun. Pencet klakson tiga kali buat ikut merayakan.
 
-Salah tebak tidak dihukum. Suaranya menyebut muka yang dipencet, lalu diajak lihat lagi. Hasilnya ada di rapor, bagian **Belajar**. Di situ juga ada tombol buat mencoba tanpa masuk rapor.
+Salah tebak tidak dihukum. Suaranya menyebut muka yang dipencet, lalu diajak lihat lagi. Di rapor ada tombol buat mencoba ceritanya tanpa dicatat.
+
+## Aman di jalan
+
+Khusus mode Anak, waktu main bebas.
+
+- **Sabuk pengaman:** mobilnya baru mau jalan kalau sabuknya sudah dipencet. Ditanya lagi waktu ganti mobil atau mulai dari beranda. Motor tidak ditanya.
+- **Ambulans lewat:** kira-kira tiap 3 menit ada sirine dari belakang. Pencet panah kiri, mobilnya dibantu minggir ke jalur hijau, lalu ambulansnya lewat. Yang minggir dapat 10 bintang. Kalau tidak minggir, ambulansnya tetap bisa lewat dan tidak ada hukuman.
 
 ## Balapan di mode Anak
 
