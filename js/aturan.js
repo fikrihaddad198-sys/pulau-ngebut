@@ -18,7 +18,7 @@ export function mulai(b,o){const a=b.a,an=a.anak,J=b.J;b.pen=0;b.dendaL=[];b.lan
  W.aturCuaca(a.c?b.basah:null);segarLaju(b);
  // giliran pit lawan: dibagi ke lap yang berbeda dan ke dua kotak, supaya tidak menumpuk
  if(b.wajib)b.L.forEach((l,i)=>{const n=Math.max(1,b.laps-1);l.pit={lap:1+i%n,bx:PB(Math.floor(i/n)),t:acak(2.9,4.2)}});for(const l of b.L)l.ban=a.c==1?3:1;
- const g=[];b.L.forEach((l,i)=>g.push([l.m,l.lane]));if(!b.wk)g.push([b.m,b.of,1]);b.ar=AR.pasang(X.S,J,{anak:an?1:0,slot:g,pit:b.pitAda,rt:a.r,basah:a.c?1:0,TK:TK.daftar(J),tanda:an?1:o.tanda,cp:b.sekolah?.cp??1});AR.aturBasah(b.basah);
+ const g=[];b.L.forEach((l,i)=>g.push([l.m,l.lane]));if(!b.wk)g.push([b.m,b.of,1]);b.ar=AR.pasang(X.S,J,{anak:an?1:0,slot:g,pit:b.pitAda,rt:a.r,basah:a.c?1:0,TK:TK.daftar(J),tanda:an?1:o.tanda,cp:b.sekolah?.cp??1,sedikit:X.x().set.gambar<1?1:0,penonton:X.x().set.gambar<0?0:1});AR.aturBasah(b.basah);
  if(a.l&&!an)pasangLintas(b)}
 const PB=i=>AR.PIT.kotak+11+11*(i%3);
 export function selesai(b){W.aturCuaca(null);AR.lepas();angkat=0;for(const l of b.lintas||[])l.G.removeFromParent();const s=X.setir;s.gv=1;s.sel=s.kn=s.lcn=0}

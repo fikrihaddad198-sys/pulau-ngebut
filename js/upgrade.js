@@ -13,6 +13,7 @@ export function rakit(){const M=new Map,tb=(m,g,o={})=>{if(g.index)g=g.toNonInde
  pipa:(m,P,r,n=12)=>tb(m,new T.TubeGeometry(new T.CatmullRomCurve3(P.map(q=>V(...q))),n,r,8)),
  jadi:P=>{const o=[];for(const[m,L]of M){const e=new T.Mesh(mergeGeometries(L),m);e.castShadow=true;P.add(e);o.push(e)}return o}};K.uj=[];return K}
 const BR={};const bahanU=H=>BR.cr?BR:Object.assign(BR,{cr:H.chrome,d:H.d,em:H.gold,pr:std('#aeb7c2',.32,.75),ab:std('#4a515c',.5,.5),api:std('#ff8a2a',.4,0,{emissive:'#ff5a00',emissiveIntensity:2.2}),biru:std('#38b6ff',.3,.2,{emissive:'#1590ff',emissiveIntensity:1.3}),mr:std('#e2262e',.35,.25),ku:std('#ffc21a',.35,.2),pt:std('#f7f8fa',.4,0),ht:std('#15171b',.5,.1),pk:std('#ff8fb4',.5,0),hj:std('#2f9e44',.45,.1),kr:std('#f6ead2',.5,0),kn:std('#d8b04a',.25,.85)});
+const lerpN=(a,b,t)=>a+(b-a)*t;
 const AKSEN=(U,l)=>[U.pr,U.pr,U.pr,U.mr,U.biru,U.em][l];
 // ujung knalpot: pipa, bibir, dan lubangnya (menyala di level tinggi)
 function knalpot(K,U,x,y,z,r,pj,l){K.uj.push([x,y,z-pj/2-.01,r,0]);K.tabung(l>=5?U.em:U.cr,r*1.08,r,pj,[x,y,z],{rx:HP});K.cincin(l>=5?U.em:U.cr,r*1.02,r*.2,[x,y,z-pj/2]);K.tabung(l>=4?U.api:U.ht,r*.84,r*.84,.02,[x,y,z-pj/2-.004],{rx:HP})}
@@ -33,7 +34,12 @@ function klakson(K,U,n,x,y,z,k){const p=(q,w,e)=>[x+q*k,y+w*k,z+e*k];
 // ---------- mobil biasa ----------
 function mobil(o){const{D,md,H,pc,rd,tipe,atap}=o,kt=md.kit&&!D.sayap&&!D.laut?md.kit:0,U=bahanU(H),K=rakit(),l=md.mesin||1,f=(x,y,z)=>D.f(x,y,z),dp=!!(D.dino||D.hiu||D.roket||D.laut||D.rak||tipe=='otot'),kw=Math.min(1.18,Math.max(.92,Math.abs(f(1,0.6,-1)[0]))),ek=(x,y)=>f(x,y,-1.93);
  // knalpot
- const r=[0,.07,.085,.08,.1,.115][l],X=l>=3?[.36,.62]:[.5];if(l>1||md.turbo)for(const x of X)for(const s of[-1,1]){const p=ek(s*x,l>=4?.41:.33);knalpot(K,U,p[0],p[1],p[2]-.07,r*kw,.26,l)}
+ const r=[0,.07,.085,.08,.1,.115][l],X=l>=3?[.36,.62]:[.5];const kn=md.knal||0,L2=Math.max(2,l);if(!kn){if(l>1||md.turbo)for(const x of X)for(const s of[-1,1]){const p=ek(s*x,l>=4?.41:.33);knalpot(K,U,p[0],p[1],p[2]-.07,r*kw,.26,l)}}
+ else if(kn==1)for(const s of[-1,1]){const p=ek(s*.52,.34);knalpot(K,U,p[0],p[1],p[2]-.10,.125*kw,.36,L2);K.cincin(AKSEN(U,L2),.125*kw,.016,[p[0],p[1],p[2]-.17])}
+ else if(kn==2)for(const x of[.36,.62])for(const s of[-1,1]){const p=ek(s*x,.34);knalpot(K,U,p[0],p[1],p[2]-.09,.092*kw,.32,L2)}
+ else if(kn==3){const p=ek(0,.38);K.kotak(U.ht,.62*kw,.32,.12,[0,p[1],p[2]-.03],{q:.05});for(const s of[-1,1])knalpot(K,U,s*.14*kw,p[1],p[2]-.13,.115*kw,.26,L2);K.kotak(AKSEN(U,L2),.66*kw,.03,.1,[0,p[1]+.17,p[2]-.04],{q:.01})}
+ else if(kn==4)for(const s of[-1,1]){const a=f(s*1.08,.2,.1),x=a[0]+s*.03,y=Math.max(.17,a[1]-.02),z0=f(0,.2,.72)[2],z1=f(0,.2,-.62)[2];for(const d of[0,.105])K.tabung(l>=5?U.em:U.cr,.05,.05,z0-z1,[x,y+d,(z0+z1)/2],{rx:HP,n:12});K.kotak(U.ht,.05,.15,(z0-z1)*.72,[x+s*.035,y+.05,(z0+z1)/2],{q:.012});for(let i=0;i<6;i++)K.kotak(AKSEN(U,L2),.056,.09,.035,[x+s*.037,y+.05,lerpN(z1+.2,z0-.2,i/5)],{q:.005});K.tabung(U.ht,.042,.042,.012,[x,y,z1-.006],{rx:HP,n:12});K.tabung(U.ht,.042,.042,.012,[x,y+.105,z1-.006],{rx:HP,n:12});K.uj.push([x,y+.05,z1-.02,.075,0])}
+ else{const p=ek(-.50,.42);knalpot(K,U,p[0],p[1],p[2]-.16,.20*kw,.52,Math.max(4,l));for(const d of[-.05,-.2,-.36])K.cincin(U.em,.205*kw,.020,[p[0],p[1],p[2]+d]);K.kotak(U.ht,.1,.16,.2,[p[0],p[1]+.2*kw,p[2]+.02],{q:.02})}
  // kisi-kisi di kaca belakang (atau di moncong)
  if(l==2||l==3){if(dp)for(let i=0;i<4;i++){const p=f(0,.83-i*.028,1.72+i*.12);K.kotak(i%2?AKSEN(U,l):U.ht,.62*kw,.03,.07,[p[0],p[1]+.02,p[2]],{rx:.42})}else for(let i=0;i<5;i++){const z=-.66-i*.2,y=1.135-Math.max(0,-z-.5)*.115,p=f(0,y,z);K.kotak(i%2?AKSEN(U,l):U.ht,(1.16-i*.03)*kw,.045,.12,[0,p[1]+.045,p[2]],{rx:-.28})}}
  // corong udara di atap
@@ -78,4 +84,4 @@ export function tapak(g,r,w,ban,H){const U=bahanU(H),K=rakit();if(ban==1){for(le
 // geser = roda ikut keluar sedikit dari badan supaya durinya kelihatan dari belakang (meter)
 export function pasangDuri(rd,H,geser=0){const x0=rd.map(w=>w.q.position.x),y0=rd.map(w=>w.q.position.y);const U=bahanU(H),L=[];for(const w of rd){const t=w.tap;if(!t)continue;const K=rakit(),[r,h]=t,k=Math.max(.75,Math.min(1.5,r/.38)),n=h>.1?14:18,br=h>.1?[-.86,0,.86]:[-.3,.3];br.forEach((b,j)=>{for(let i=0;i<n;i++){const a=(i+(j%2)*.5)/n*6.2832,l=.21*k*(h>.1?1:.55);K.kerucut(U.pr,.047*k*(h>.1?1:.62),l,[b*h,Math.cos(a)*(r+l*.36),Math.sin(a)*(r+l*.36)],{rx:a,rz:0,n:6})}});const g=new T.Group;K.jadi(g);g.visible=false;w.sp.add(g);L.push(g)}
  let u=0;return v=>{u=v;for(const g of L){g.visible=v>.04;const s=.66+.34*v;g.scale.set(1,s,s)}if(geser)rd.forEach((w,i)=>{w.q.position.x=x0[i]+Math.sign(x0[i])*geser*v;w.q.position.y=y0[i]+.05*v})}}
-export function pasangUpgrade(o){const m=o.md;if((m.mesin||1)<2&&!m.turbo&&!m.klakson)return;return(o.D.motor?motor:o.D.kotak?besar:mobil)(o)}
+export function pasangUpgrade(o){const m=o.md;if((m.mesin||1)<2&&!m.turbo&&!m.klakson&&!m.knal)return;return(o.D.motor?motor:o.D.kotak?besar:mobil)(o)}

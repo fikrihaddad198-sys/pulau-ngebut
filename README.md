@@ -42,9 +42,22 @@ Pencet **Dewasa** di layar awal, lalu jawab soal hitungannya. Balik ke mode Anak
 - **Kejar waktu** sendirian, lap sepuasnya. **Papan waktu** membandingkan rekor dengan 8 lawan buatan game, dan disimpan di HP masing-masing.
 - Ban aus dan bodi rusak mengurangi cengkeraman dan tenaga sedikit. Servis di halaman persiapan balapan atau di bengkel.
 
+## Kamera
+
+Pencet tombol kamera di kiri atas untuk ganti pandangan: dari belakang, kap mesin, kokpit, lalu bemper depan. Di pandangan dalam ada kaca spion. Di kokpit setirnya ikut belok, jarumnya jalan, dan wipernya nyala waktu hujan.
+
+## Mobil kotor, penyok, dan suasana
+
+- Lumpur, pasir, dan salju nempel di mobil kalau keluar aspal. Bersih lagi kalau kena hujan, masuk air, masuk garasi, atau diservis.
+- Bodi yang rusak kelihatan penyok. Di mode Anak penyoknya setengah dari mode Dewasa.
+- Tiap balapan ada penonton di dekat garis start dan di beberapa tikungan. Mereka loncat dan sorak waktu ada mobil lewat.
+- Makin banyak putaran, garis balapnya makin gelap oleh karet ban. Di mode Dewasa jalurnya jadi sedikit lebih nempel.
+- Waktu pelan kedengaran burung, jangkrik, kodok, dan ombak, tergantung tempat dan jamnya.
+- HP bergetar pelan di jalan kasar dan waktu ban terkunci. Getar, kaca spion, dan suara angin diatur di pengaturan orang tua. Suara angin bawaannya mati.
+
 ## Garasi dan drift
 
-Bintang dipakai di garasi untuk mesin (top speed), turbo (akselerasi), transmisi (gigi lebih banyak, opernya lebih cepat), kaki-kaki (handling), bodykit, rem, sayap, ban, velg, gambar, lampu, dan klakson. Tiga batang di atas mobil menunjukkan kemampuannya.
+Bintang dipakai di garasi untuk mesin (top speed), turbo (akselerasi), transmisi (gigi lebih banyak, opernya lebih cepat), kaki-kaki (handling), bodykit, rem, sayap, tinggi mobil, ban, velg, gambar, lampu, kaca film, klakson, dan knalpot. Tiap knalpot punya bentuk dan suara sendiri. Tiga batang di atas mobil menunjukkan kemampuannya.
 
 Di mode Dewasa ada halaman **Setelan** untuk sayap, sebaran berat, suspensi, gigi, dan pembagian rem.
 
