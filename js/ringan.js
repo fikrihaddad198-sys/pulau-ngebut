@@ -79,7 +79,7 @@ const adaBayangan=o=>{let a=false;o.traverse(e=>{if(e.isMesh&&e.castShadow)a=tru
 let sembunyi=[];
 export function pasangBayangan(R){const asli=R.shadowMap.render,tetap=new Set;
  R.shadowMap.render=function(l,sc,c){if(!l.length)return asli.call(this,l,sc,c);if(kotor&&sc===S){kotor=false;/* mobil yang sudah dibuang ikut keluar dari daftar */sembunyi=sembunyi.filter(m=>{let q=m;while(q.parent)q=q.parent;return q.isScene});akar.children=[...akar.tetap,...S.children.filter(o=>!(o.isMesh&&!o.isInstancedMesh&&!o.children.length&&(tetap.has(o)||W.inst.some(e=>e.o===o)||o.userData.diam&&!o.userData.utuh))&&(o.isInstancedMesh?o.castShadow:adaBayangan(o)))]}
-  for(const m of sembunyi)m.visible=!m.isInstancedMesh||m.count>0;const segar=this.autoUpdate||this.needsUpdate;asli.call(this,l,sc===S?akar:sc,c);for(const m of sembunyi)m.visible=false;if(sc===S&&segar&&JH.nyala)gambarJauh(this,asli,c)}}
+  for(const m of sembunyi)m.visible=!m.isInstancedMesh||m.count>0;const segar=this.autoUpdate||this.needsUpdate;if(segar)JH.seg?.('bayangan');asli.call(this,l,sc===S?akar:sc,c);for(const m of sembunyi)m.visible=false;if(sc===S&&segar&&JH.nyala)gambarJauh(this,asli,c);if(segar)JH.seg?.('dunia')}}
 // bayangan bertingkat: peta kedua selebar 460 m di sekeliling mobil. Isinya benda diam, jadi cukup diperbarui kalau mobil sudah jauh bergeser atau mataharinya sudah pindah
 export const JH={nyala:false,ukur:230,isi:null,PU:null,peta:null,n:0};let lJ=null,jx=1e9,jz=1e9;const jd=new T.Vector3,aJ={visible:true,layers:null,children:[]};
 function gambarJauh(sm,asli,c){const p=JH.isi.pusat(),d=JH.isi.arah();if(d.y<.06){JH.PU[44]=Math.max(0,JH.PU[44]-.05);return}if(Math.hypot(p.x-jx,p.z-jz)<45&&jd.dot(d)>.99985){JH.PU[44]=Math.min(1,JH.PU[44]+.05);return}

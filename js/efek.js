@@ -9,51 +9,65 @@ const V2=()=>new T.Vector2,kam=new T.OrthographicCamera(-1,1,1,-1,0,1),sc=new T.
 const VS='varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',bh=(f,un,df={})=>new T.ShaderMaterial({vertexShader:VS,fragmentShader:'varying vec2 u;\n'+f,uniforms:un,defines:df,depthTest:false,depthWrite:false,blending:T.NoBlending,toneMapped:false,fog:false});
 const kertas=(w,h,o={})=>{const r=new T.WebGLRenderTarget(Math.max(2,Math.round(w)),Math.max(2,Math.round(h)),{depthBuffer:false,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter,...o});return r};
 // ---------- langkah-langkah ----------
-const JB=5/* kotak benda bergerak buat blur per benda */,M={
+const JB=3/* kotak benda bergerak buat blur per benda */,M={
  // yang menyala diambil dari saluran alfa, ditambah kilau yang sudah mentok putih
  ambil:bh(`uniform sampler2D m;uniform vec2 px;uniform float kl;vec4 a(vec2 p){vec4 c=texture2D(m,p);vec3 l=c.rgb*c.rgb;float y=max(l.r,max(l.g,l.b));l*=(1.-c.a)*1.5+smoothstep(.94,1.,y)*kl;return vec4(l,1.)/(1.+max(l.r,max(l.g,l.b))*1.5);}
 void main(){vec4 s=a(u+px*vec2(-1.,-1.))+a(u+px*vec2(1.,-1.))+a(u+px*vec2(-1.,1.))+a(u+px)+a(u)*2.;gl_FragColor=vec4(sqrt(s.rgb/s.a),1.);}`,{m:{value:null},px:{value:V2()},kl:{value:.12}}),
  turun:bh('uniform sampler2D m;uniform vec2 px;vec3 a(vec2 p){vec3 c=texture2D(m,p).rgb;return c*c;}void main(){vec3 s=a(u)*.25+(a(u+px*vec2(-1.,-1.))+a(u+px*vec2(1.,-1.))+a(u+px*vec2(-1.,1.))+a(u+px))*.125+(a(u+px*vec2(-1.8,0.))+a(u+px*vec2(1.8,0.))+a(u+px*vec2(0.,-1.8))+a(u+px*vec2(0.,1.8)))*.0625;gl_FragColor=vec4(sqrt(s),1.);}',{m:{value:null},px:{value:V2()}}),
  naik:bh('uniform sampler2D m,n;uniform vec2 px;uniform float k;vec3 a(vec2 p){vec3 c=texture2D(m,p).rgb;return c*c;}void main(){vec3 s=a(u)*.25+(a(u+px*vec2(-1.,0.))+a(u+px*vec2(1.,0.))+a(u+px*vec2(0.,-1.))+a(u+px*vec2(0.,1.)))*.125+(a(u+px*vec2(-1.,-1.))+a(u+px*vec2(1.,-1.))+a(u+px*vec2(-1.,1.))+a(u+px))*.0625;vec3 c=texture2D(n,u).rgb;gl_FragColor=vec4(sqrt(mix(c*c,s,k)),1.);}',{m:{value:null},n:{value:null},px:{value:V2()},k:{value:.6}}),
  // ambient occlusion dari kedalaman, dan sinar matahari di dalam kabut dari peta bayangan
+ // jarak dihitung langsung dari kedalamannya (pa), posisi layar dikali jarak (pb), jadi tidak perlu perkalian matriks tiap contoh
  celah:bh(`#include <packing>
-uniform sampler2D dt,sm;uniform mat4 ip,cw,smx;uniform vec4 pj;uniform vec2 px;uniform vec4 kb;
-/* titiknya dipaskan ke tengah piksel, supaya bidang miring tidak menggelapkan dirinya sendiri */vec3 P(vec2 q){q=(floor(q/px)+.5)*px;vec4 c=ip*vec4(q*2.-1.,texture2D(dt,q).r*2.-1.,1.);return c.xyz/c.w;}
-void main(){float d0=texture2D(dt,(floor(u/px)+.5)*px).r;vec3 p=P(u);float z=-p.z,/* putarannya berpola 4 x 4, sama dengan lebar perataannya, jadi bekas polanya hilang */a=6.2832*fract(dot(mod(floor(gl_FragCoord.xy),4.),vec2(.25,.0625))+.03),o=1.;
-if(z<140.&&d0<1.){vec3 a1=P(u+vec2(px.x,0.))-p,a2=p-P(u-vec2(px.x,0.)),b1=P(u+vec2(0.,px.y))-p,b2=p-P(u-vec2(0.,px.y));vec3 n=normalize(cross(abs(a1.z)<abs(a2.z)?a1:a2,abs(b1.z)<abs(b2.z)?b1:b2));
-float r=.55+min(z*.055,2.2),rs=min(r*pj.x/z*.5,.12),s=0.;for(int i=0;i<10;i++){float f=(float(i)+.6)/10.,t=float(i)*2.39996+a;vec3 v=P(u+vec2(cos(t),sin(t)*pj.y)*rs*f)-p;float l=dot(v,v);s+=max(0.,dot(v,n)-.018-z*.0012)/(l+.012*r)*max(0.,1.-l/(r*r));}
-o=1.-smoothstep(140.,70.,z)*clamp(s*r*.24,0.,.88);}
-float w=0.;if(kb.w>0.){vec3 c=cw[3].xyz,e=(cw*vec4(p,1.)).xyz-c;float l=min(length(e),95.);e=normalize(e);float j=a/6.2832;for(int i=0;i<12;i++){float t=(float(i)+j)/12.*l;vec3 q=c+e*t;vec4 h=smx*vec4(q,1.);float v=1.;if(h.x>0.&&h.x<1.&&h.y>0.&&h.y<1.)v=step(h.z-.0006,unpackRGBAToDepth(texture2D(sm,h.xy)));w+=v*exp(-max(q.y-kb.x,0.)*kb.y);}w*=l/95./12.;}
-float zn=clamp(z/300.,0.,1.)*255.;gl_FragColor=vec4(o,floor(zn)/255.,fract(zn),w);}`,{dt:{value:null},sm:{value:null},ip:{value:null},cw:{value:null},smx:{value:null},pj:{value:new T.Vector4},px:{value:V2()},kb:{value:new T.Vector4}}),
- // diratakan, tapi tidak melewati tepi benda
- rata:bh('uniform sampler2D m;uniform vec2 px;void main(){vec4 c=texture2D(m,u);float z=c.g+c.b/255.,s=0.,b=0.,v=0.,n=0.;for(int y=-2;y<=1;y++)for(int x=-2;x<=1;x++){vec4 e=texture2D(m,u+(vec2(float(x),float(y))+.5)*px);float k=max(.0004,1.-abs(e.g+e.b/255.-z)*(90./(.25+z*7.)));s+=e.r*k;b+=k;v+=e.a;n+=1.;}gl_FragColor=vec4(s/b,c.g,c.b,v/n);}',{m:{value:null},px:{value:V2()}}),
- gabung:bh(`uniform sampler2D m,b,c,nz;uniform float kb,tw,as;uniform vec4 sn,hz;uniform vec3 pz[2];uniform vec2 px;
+uniform sampler2D dt,sm;uniform mat4 cw,smx;uniform vec4 pa,pb;uniform vec2 pj,px;uniform vec4 kb;
+/* titiknya dipaskan ke tengah piksel, supaya bidang miring tidak menggelapkan dirinya sendiri. Ditambah seperempat piksel: tanpa itu titiknya persis di batas dua piksel, dan sebagian GPU memilih kiri atau kanan bergantian, jadi garis-garis */vec3 P(vec2 q){q=(floor(q/px+.25)+.5)*px;float z=pa.x/(texture2D(dt,q).r+pa.y);return vec3((q*2.-1.+pb.zw)*pb.xy*z,-z);}
+void main(){vec3 p=P(u);float z=-p.z,/* putarannya berpola 4 x 4, sama dengan lebar perataannya, jadi bekas polanya hilang */n1=fract(dot(mod(floor(gl_FragCoord.xy),4.),vec2(.25,.0625))+.03),a=6.2832*n1,o=1.;
+if(z<120.){vec3 a1=P(u+vec2(px.x,0.))-p,a2=p-P(u-vec2(px.x,0.)),b1=P(u+vec2(0.,px.y))-p,b2=p-P(u-vec2(0.,px.y));vec3 n=normalize(cross(abs(a1.z)<abs(a2.z)?a1:a2,abs(b1.z)<abs(b2.z)?b1:b2));
+float r=.55+min(z*.055,2.2),rs=min(r*pj.x/z*.5,.12),s=0.;for(int i=0;i<6;i++){float f=(float(i)+.6)/6.,t=float(i)*2.39996+a;vec3 v=P(u+vec2(cos(t),sin(t)*pj.y)*rs*f)-p;float l=dot(v,v);s+=max(0.,dot(v,n)-.018-z*.0012)/(l+.012*r)*max(0.,1.-l/(r*r));}
+o=1.-(1.-smoothstep(60.,120.,z))*clamp(s*r*.40,0.,.88);}
+float w=0.;if(kb.w>0.){vec3 e=(cw*vec4(p,1.)).xyz-cw[3].xyz;float l=length(e),q=min(1.,95./l);vec3 h=(smx*vec4(cw[3].xyz,1.)).xyz,dh=(smx*vec4(cw[3].xyz+e*q,1.)).xyz-h;for(int i=0;i<7;i++){float t=(float(i)+n1)/7.;vec3 g=h+dh*t;float v=1.;if(g.x>0.&&g.x<1.&&g.y>0.&&g.y<1.)v=step(g.z-.0006,unpackRGBAToDepth(texture2D(sm,g.xy)));w+=v*exp(-max(cw[3].y+e.y*q*t-kb.x,0.)*kb.y);}w*=l*q/95./7.;}
+float zn=clamp(z/300.,0.,1.)*255.;gl_FragColor=vec4(o,floor(zn)/255.,fract(zn),w);}`,{dt:{value:null},sm:{value:null},cw:{value:null},smx:{value:null},pa:{value:new T.Vector4},pb:{value:new T.Vector4},pj:{value:V2()},px:{value:V2()},kb:{value:new T.Vector4}}),
+ // diratakan, tapi tidak melewati tepi benda. Yang dibaca tepat di tengah piksel tetangganya
+ rata:bh('uniform sampler2D m;uniform vec2 px;void main(){vec4 c=texture2D(m,u);float z=c.g+c.b/255.,s=0.,b=0.,v=0.;for(int y=-2;y<=1;y++)for(int x=-2;x<=1;x++){vec4 e=texture2D(m,u+vec2(float(x),float(y))*px);float k=max(.0004,1.-abs(e.g+e.b/255.-z)*(90./(.25+z*7.)));s+=e.r*k;b+=k;v+=e.a;}gl_FragColor=vec4(s/b,c.g,c.b,v*.0625);}',{m:{value:null},px:{value:V2()}}),
+ // langkah terakhir, ke layar: tepi dihaluskan (FXAA) dan sisanya ditajamkan sedikit. Jadi dunianya boleh digambar lebih kecil dari layar, dan tidak butuh MSAA yang boros memori di HP
+ gabung:bh(`uniform sampler2D m,b,c,nz;uniform float kb,tw,as,tj;uniform vec4 sn,hz;uniform vec3 pz[2];uniform vec2 px;
 #ifdef CELAH
-uniform sampler2D dt;uniform mat4 pw,ip,vl,oi[JB],om[JB];uniform vec4 gk;
+uniform sampler2D dt;uniform mat4 pw,ip,vl,oi[JB],om[JB];uniform vec4 gk,kt;
+#else
+uniform float rk;
 #endif
-float acak(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float pola(vec2 p){return fract(52.9829*fract(dot(p,vec2(.06711,.00584))));}
+float tr(vec3 c){return dot(c,vec3(.3,.6,.1));}
 /* udara panas: gambar di belakangnya digoyang pelan oleh noise yang naik */
-vec2 panas(vec2 v){float k=0.;for(int i=0;i<2;i++){vec2 d=(v-pz[i].xy)*vec2(as,1.);d.y*=d.y>0.?.42:1.5;if(pz[i].z>0.)k+=exp(-dot(d,d)/(pz[i].z*pz[i].z));}k*=hz.z;
-if(hz.y>0.){float e=(v.y-hz.x-.004)/.040;float h=hz.y*exp(-e*e);
+vec2 panas(vec2 v){if(hz.y<=0.&&hz.z<=0.)return v;float k=0.;if(hz.z>0.){for(int i=0;i<2;i++){vec2 d=(v-pz[i].xy)*vec2(as,1.);d.y*=d.y>0.?.42:1.5;if(pz[i].z>0.)k+=exp(-dot(d,d)/(pz[i].z*pz[i].z));}k*=hz.z;}
+if(hz.y>0.){float e=(v.y-hz.x-.004)/.040;if(abs(e)<2.2){float h=hz.y*exp(-e*e);
 #ifdef CELAH
 vec4 zc=texture2D(c,v);h*=smoothstep(45.,150.,(zc.g+zc.b/255.)*300.);
 #else
 vec2 mb=(v-vec2(.5,hz.x-.12))*vec2(as,1.);h*=smoothstep(.10,.24,length(mb*vec2(.8,1.)));
 #endif
-k+=h;}
+k+=h;}}
 if(k<.02)return v;vec2 q=v*vec2(as,1.);vec2 n=(textureLod(nz,q*1.1+vec2(0.,-tw*.17),2.).ba+textureLod(nz,q*2.1+vec2(.37,-tw*.29),2.).ba-1.);return clamp(v+n*min(k,1.3)*vec2(.020/as,.022),0.,1.);}
-void main(){vec2 u2=panas(u);
-#define u u2
-vec3 w=texture2D(m,u).rgb;w*=w;
+void main(){vec2 v=panas(u);vec3 c0=texture2D(m,v).rgb,w=c0*c0;float bl=0.;
 #ifdef CELAH
 /* blur gerak per benda: tiap piksel dicari dulu posisinya di bingkai sebelumnya. Piksel mobil memakai gerak mobil itu sendiri, jadi mobil sendiri tetap tajam sementara jalannya kabur */
-if(gk.x>0.){float d0=texture2D(dt,u).r;vec4 nd=vec4(u*2.-1.,d0*2.-1.,1.),q=pw*nd;if(d0<1.){vec4 h=ip*nd;h/=h.w;for(int i=0;i<JB;i++){vec3 lo=abs((oi[i]*h).xyz);if(max(lo.x,max(lo.y,lo.z))<1.){q=vl*(om[i]*h);break;}}}
-vec2 vg=(u-(q.xy/q.w*.5+.5))*gk.x;float pj=length(vg*vec2(as,1.));if(q.w>0.&&pj>.0012){vg*=min(1.,gk.y/pj);vec4 zc=texture2D(c,u);float z0=(zc.g+zc.b/255.)*300.,j=acak(gl_FragCoord.xy+fract(tw)*37.),n=1.;for(int i=0;i<8;i++){vec2 s=u+vg*((float(i)+j)/8.-.5);if(s.x<0.||s.y<0.||s.x>1.||s.y>1.)continue;vec4 e=texture2D(c,s);float ze=(e.g+e.b/255.)*300.,b1=smoothstep(-z0*.10-.5,-z0*.04,ze-z0);vec3 t=texture2D(m,s).rgb;w+=t*t*b1;n+=b1;}w/=n;}}
+if(gk.x>0.){float d0=texture2D(dt,v).r;vec4 nd=vec4(v*2.-1.,d0*2.-1.,1.),q=pw*nd;if(d0<1.){vec4 h=ip*nd;h/=h.w;for(int i=0;i<JB;i++){vec3 lo=abs((oi[i]*h).xyz);if(max(lo.x,max(lo.y,lo.z))<1.){q=vl*(om[i]*h);break;}}}
+vec2 vg=(v-(q.xy/q.w*.5+.5))*gk.x;float pj=length(vg*vec2(as,1.));if(q.w>0.&&pj>.0022){bl=1.;vg*=min(1.,gk.y/pj);vec4 zc=texture2D(c,v);float z0=(zc.g+zc.b/255.)*300.,j=pola(gl_FragCoord.xy),n=1.;for(int i=0;i<5;i++){vec2 s=clamp(v+vg*((float(i)+j)/5.-.5),.001,.999);float b1=1.;/* cuma di sekitar mobil sendiri yang perlu dicek jaraknya, supaya warna mobil tidak ikut terseret */if(s.x>kt.x&&s.y>kt.y&&s.x<kt.z&&s.y<kt.w){vec4 e=texture2D(c,s);b1=smoothstep(-z0*.10-.5,-z0*.04,(e.g+e.b/255.)*300.-z0);}vec3 t=texture2D(m,s).rgb;w+=t*t*b1;n+=b1;}w/=n;}}
+#else
+/* tepi layar kabur waktu ngebut */if(rk>.05){vec2 d=v-vec2(.5,.55);float s=smoothstep(.22,.66,length(d*vec2(min(as,2.)*.62,1.)))*min(1.,rk*1.7);if(s>.03){vec2 e=d*rk*.30*s;float j=pola(gl_FragCoord.xy),n=1.;for(int i=0;i<5;i++){float f=(float(i)+j)/5.,q=1.-f*.45;vec3 t=texture2D(m,v-e*f).rgb;w+=t*t*q;n+=q;}w/=n;bl=smoothstep(.03,.30,s);}}
 #endif
+if(bl<.99){vec3 a1=texture2D(m,v+px*vec2(-.5,-.5)).rgb,a2=texture2D(m,v+px*vec2(.5,-.5)).rgb,a3=texture2D(m,v+px*vec2(-.5,.5)).rgb,a4=texture2D(m,v+px*.5).rgb;float l0=tr(c0),l1=tr(a1),l2=tr(a2),l3=tr(a3),l4=tr(a4),mn=min(l0,min(min(l1,l2),min(l3,l4))),mx=max(l0,max(max(l1,l2),max(l3,l4)));vec3 r;
+if(mx-mn>max(.045,mx*.12)){vec2 d=vec2((l3+l4)-(l1+l2),(l1+l3)-(l2+l4));d*=1./(min(abs(d.x),abs(d.y))+max((l1+l2+l3+l4)*.03125,.0078));d=clamp(d,-7.,7.)*px;vec3 A=.5*(texture2D(m,v-d/6.).rgb+texture2D(m,v+d/6.).rgb),B=A*.5+.25*(texture2D(m,v-d*.5).rgb+texture2D(m,v+d*.5).rgb);float lb=tr(B);r=lb<mn||lb>mx?A:B;}
+else{vec3 e=(a1+a2+a3+a4)*.25;r=clamp(c0+(c0-e)*tj,min(min(a1,a2),min(a3,a4))-.02,max(max(a1,a2),max(a3,a4))+.02);}
+w=mix(r*r,w,bl);}
 #ifdef CELAH
-vec4 k=texture2D(c,u);w*=mix(vec3(k.r),vec3(1.),w*w*.35);w+=sn.rgb*k.a*sn.w*(1.-w*.7);
+vec4 k=texture2D(c,v);w*=mix(vec3(k.r),vec3(1.),w*w*.35);w+=sn.rgb*k.a*sn.w*(1.-w*.7);
 #endif
-vec3 g=texture2D(b,u).rgb;g*=g;w+=g*kb*(1.-w*.55);gl_FragColor=vec4(sqrt(min(w,1.))+(acak(gl_FragCoord.xy)-.5)/255.,1.);}`,{m:{value:null},b:{value:null},c:{value:null},kb:{value:.9},sn:{value:new T.Vector4},px:{value:V2()},nz:{value:CH.NOISE},tw:{value:0},as:{value:2},hz:{value:new T.Vector4},pz:{value:[new T.Vector3,new T.Vector3]},dt:{value:null},pw:{value:new T.Matrix4},ip:{value:new T.Matrix4},vl:{value:new T.Matrix4},oi:{value:Array.from({length:JB},()=>new T.Matrix4)},om:{value:Array.from({length:JB},()=>new T.Matrix4)},gk:{value:new T.Vector4}},{JB})};
+vec3 g=texture2D(b,v).rgb;g*=g;w+=g*kb*(1.-w*.55);gl_FragColor=vec4(sqrt(min(w,1.))+(pola(gl_FragCoord.xy+7.)-.5)/255.,1.);}`,{m:{value:null},b:{value:null},c:{value:null},kb:{value:.9},sn:{value:new T.Vector4},px:{value:V2()},tj:{value:.8},nz:{value:CH.NOISE},tw:{value:0},as:{value:2},hz:{value:new T.Vector4},pz:{value:[new T.Vector3,new T.Vector3]},dt:{value:null},pw:{value:new T.Matrix4},ip:{value:new T.Matrix4},vl:{value:new T.Matrix4},oi:{value:Array.from({length:JB},()=>new T.Matrix4)},om:{value:Array.from({length:JB},()=>new T.Matrix4)},gk:{value:new T.Vector4},kt:{value:new T.Vector4},rk:{value:0}},{JB})};
+// ---------- pengukur GPU ----------
+// cuma jalan kalau 'Angka kelancaran' dinyalakan. Tiap bagian gambar diukur langsung di GPU, supaya ketahuan mana yang berat di HP itu
+let qx=null,qA=null,qL=[],qR=new Map,qF=0,qN=false;export const ukurGpu=b=>{qN=b;if(!b){qR.clear();qF=0}};
+export function seg(n){if(!qN&&!qA)return;const g=R.getContext();if(qx===null)qx=g.getExtension('EXT_disjoint_timer_query_webgl2')||false;if(!qx)return;if(qA){g.endQuery(qx.TIME_ELAPSED_EXT);qL.push(qA);qA=null}if(n&&qN&&qL.length<90){const q=g.createQuery();g.beginQuery(qx.TIME_ELAPSED_EXT,q);qA={n,q}}if(!n){qF++;while(qL.length){const a=qL[0];if(!g.getQueryParameter(a.q,g.QUERY_RESULT_AVAILABLE))break;if(!g.getParameter(qx.GPU_DISJOINT_EXT))qR.set(a.n,(qR.get(a.n)||0)+g.getQueryParameter(a.q,g.QUERY_RESULT)/1e6);g.deleteQuery(a.q);qL.shift()}}}
+export function laporGpu(){if(!qF)return'';const f=qF,L=[...qR].map(([n,v])=>[n,v/f]).filter(q=>q[1]>.05).sort((a,b)=>b[1]-a[1]),s=L.reduce((a,b)=>a+b[1],0);qR.clear();qF=0;return qx===false?'GPU-nya tidak bisa diukur':s?`GPU ${s.toFixed(0)} ms: `+L.map(([n,v])=>n+' '+v.toFixed(1)).join(', '):''}
 let gbK=null;
 // ---------- riak air (ripple simulation) ----------
 // permukaan air di sekeliling mobil dihitung sungguhan di petak 160 x 160 (tiap petak 25 cm). Tingginya disimpan 16 bit di dua saluran, jadi jalan di semua HP
@@ -75,28 +89,30 @@ function riak(o){const P=CH.PU,r=o.riak,t=P[3];if(!r||!r.ada()){if(P[51]>0)P[51]
    langkah(RK.hitung,RK.b);const s=RK.a;RK.a=RK.b;RK.b=s}RK.px=p.x;RK.pz=p.z;RK.arah.uniforms.m.value=RK.a.texture;langkah(RK.arah,RK.n)}
  P[48]=RK.cx-RL/2;P[49]=RK.cz-RL/2;P[50]=1/RL;if(!baru)P[51]=Math.min(1,P[51]+.08)}
 const isi0=bh('void main(){gl_FragColor=vec4(127./255.,.5,127./255.,.5);}',{});function kosong(k){langkah(isi0,k)}
-function langkah(m,ke){kv.material=m;R.setRenderTarget(ke);R.render(sc,kam)}
+function langkah(m,ke){kv.material=m;R.setRenderTarget(ke);const a=R.autoClear;R.autoClear=true;R.render(sc,kam);R.autoClear=a}
 function buang(){for(const k in L)L[k].dispose();L={};if(rt){rt.depthTexture?.dispose();rt.dispose();rt=null}W0=0}
 export function siap(r){R=r}
 // program efeknya disusun waktu memuat, supaya tidak tersendat waktu pertama kali nyala
 export function hangat(){try{for(const k in M){kv.material=M[k];R.compile(sc,kam)}}catch(e){console.warn(e)}}
 // n: 0 mati, 1 bloom saja, 2 semuanya
-let pilih=0;export const atur=n=>{pilih=n};export const aktif=()=>!!R&&!gagal&&pilih>0&&CH.tingkat()>1;
-function siapkan(w,h,e){if(rt&&w==W0&&h==H0&&e==E0)return;buang();W0=w;H0=h;E0=e;const dalam=e>3;rt=kertas(w,h,{depthBuffer:true,samples:Math.min(4,R.capabilities.maxSamples||0)});rt.texture.colorSpace=T.SRGBColorSpace;rt.texture.internalFormat='RGBA8';/* diperlakukan seperti layar: warna diolah di bahan, sama persis */rt.isXRRenderTarget=true;if(dalam){rt.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType);rt.depthTexture.minFilter=rt.depthTexture.magFilter=T.NearestFilter}
+let pilih=0,skl=1;export const atur=n=>{pilih=n};
+// dunia boleh digambar lebih kecil dari layar, lalu dibesarkan dan ditajamkan di langkah terakhir. Diatur sendiri oleh lancar.js menurut kelancaran HP
+export const skala=v=>{if(v!==undefined)skl=v;return skl};export const aktif=()=>!!R&&!gagal&&pilih>0&&CH.tingkat()>1;
+function siapkan(w,h,e){if(rt&&w==W0&&h==H0&&e==E0)return;buang();W0=w;H0=h;E0=e;const dalam=e>3;rt=kertas(w,h,{depthBuffer:true});rt.texture.colorSpace=T.SRGBColorSpace;rt.texture.internalFormat='RGBA8';/* diperlakukan seperti layar: warna diolah di bahan, sama persis */rt.isXRRenderTarget=true;if(dalam){rt.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType);rt.depthTexture.minFilter=rt.depthTexture.magFilter=T.NearestFilter}
  for(let i=0,k=4;i<4;i++,k*=2){L['b'+i]=kertas(w/k,h/k);if(i<3)L['n'+i]=kertas(w/k,h/k)}if(dalam){const n={minFilter:T.NearestFilter,magFilter:T.NearestFilter};L.c0=kertas(w/2,h/2,n);L.c1=kertas(w/2,h/2)}
  M.gabung.defines=dalam?{CELAH:'',JB}:{JB};M.gabung.needsUpdate=true}
 const pxl=(m,r)=>m.uniforms.px.value.set(1/r.width,1/r.height);
 // gambar satu bingkai. Hasilnya di layar
-export function gambar(S,cam,o={}){if(!aktif()){R.render(S,cam);return}
- const e=pilih>1&&CH.tingkat()>3?4:3,ac=R.autoClear,P=CH.PU;R.getDrawingBufferSize(uk);siapkan(uk.x,uk.y,e);riak(o);if(e>3){pantulLaut(S,cam,o);pantulKubus(S,cam,o)}else P[46]=0;R.setRenderTarget(rt);R.autoClear=true;P[29]=1;R.render(S,cam);P[29]=0;R.autoClear=false;const sa=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;
+export function gambar(S,cam,o={}){if(!aktif()){seg('dunia');R.render(S,cam);seg();return}
+ const e=pilih>1&&CH.tingkat()>3?4:3,ac=R.autoClear,P=CH.PU;R.getDrawingBufferSize(uk);siapkan(Math.round(uk.x*skl),Math.round(uk.y*skl),e);seg('riak');riak(o);if(e>3){seg('cermin');pantulLaut(S,cam,o);seg('kubus');pantulKubus(S,cam,o)}else P[46]=0;seg('dunia');R.setRenderTarget(rt);R.autoClear=true;P[29]=1;R.render(S,cam);P[29]=0;R.autoClear=false;const sa=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;
  // bloom: diperkecil bertahap, lalu dibesarkan lagi sambil dicampur, jadi cahayanya menyebar halus
- let m=M.ambil;m.uniforms.m.value=rt.texture;pxl(m,rt);m.uniforms.kl.value=.10+.05*P[22];langkah(m,L.b0);for(let i=0;i<3;i++){m=M.turun;m.uniforms.m.value=L['b'+i].texture;pxl(m,L['b'+i]);langkah(m,L['b'+(i+1)])}
+ seg('bloom');let m=M.ambil;m.uniforms.m.value=rt.texture;pxl(m,rt);m.uniforms.kl.value=.10+.05*P[22];langkah(m,L.b0);for(let i=0;i<3;i++){m=M.turun;m.uniforms.m.value=L['b'+i].texture;pxl(m,L['b'+i]);langkah(m,L['b'+(i+1)])}
  for(let i=2;i>=0;i--){m=M.naik;const s=i==2?L.b3:L['n'+(i+1)];m.uniforms.m.value=s.texture;m.uniforms.n.value=L['b'+i].texture;pxl(m,s);m.uniforms.k.value=.62;langkah(m,L['n'+i])}
- const g=M.gabung.uniforms;if(e>3){m=M.celah;const q=m.uniforms,s=o.surya?.shadow;q.dt.value=rt.depthTexture;q.ip.value=cam.projectionMatrixInverse;q.cw.value=cam.matrixWorld;const pe=cam.projectionMatrix.elements;q.pj.value.set(pe[0],pe[5]/pe[0],0,0);pxl(m,rt);const ad=!!s?.map&&o.surya.castShadow&&P[14]>0;q.sm.value=ad?s.map.texture:null;if(ad)q.smx.value=s.matrix;else q.smx.value=cam.matrixWorld;q.kb.value.set(P[12]+1,P[13]*.6,0,ad?1:0);langkah(m,L.c0);m=M.rata;m.uniforms.m.value=L.c0.texture;pxl(m,L.c0);langkah(m,L.c1);g.c.value=L.c1.texture;
+ const g=M.gabung.uniforms;if(e>3){seg('celah');m=M.celah;const q=m.uniforms,s=o.surya?.shadow;q.dt.value=rt.depthTexture;q.cw.value=cam.matrixWorld;const pe=cam.projectionMatrix.elements;q.pa.value.set(pe[14]*.5,(pe[10]-1)*.5,0,0);q.pb.value.set(1/pe[0],1/pe[5],pe[8],pe[9]);q.pj.value.set(pe[0],pe[5]/pe[0]);pxl(m,rt);const ad=!!s?.map&&o.surya.castShadow&&P[14]>0;q.sm.value=ad?s.map.texture:null;if(ad)q.smx.value=s.matrix;else q.smx.value=cam.matrixWorld;q.kb.value.set(P[12]+1,P[13]*.6,0,ad?1:0);langkah(m,L.c0);m=M.rata;m.uniforms.m.value=L.c0.texture;pxl(m,L.c0);langkah(m,L.c1);g.c.value=L.c1.texture;
   // sinarnya paling kelihatan kalau menghadap matahari, pagi, dan sore
   v3.set(0,0,-1).transformDirection(cam.matrixWorld);const d=clamp(v3.x*P[0]+v3.y*P[1]+v3.z*P[2],0,1);g.sn.value.set(P[16]*P[16],P[17]*P[17],P[18]*P[18],ad?(.05+.30*d*d)*clamp(P[14]*260,.25,1.25)*(1-.6*P[22]):0)}
  udaraPanas(g,cam,o);if(e>3)gerak(g,cam,o);
- g.m.value=rt.texture;g.b.value=L.n0.texture;g.kb.value=.55+.25*P[22];langkah(M.gabung,null);R.setRenderTarget(null);R.autoClear=ac;R.shadowMap.autoUpdate=sa;if(!teruji){teruji=1;uji1(S,cam)}else if(teruji<120&&++teruji==120){/* setelah semua efek sempat jalan: kalau GPU-nya mengeluh, balik ke gambar biasa */const e=R.getContext().getError();if(e)matiEfek()}}
+ g.rk.value=rkN;pxl(M.gabung,rt);g.tj.value=.75+1.5*(1-skl);g.m.value=rt.texture;g.b.value=L.n0.texture;g.kb.value=.55+.25*P[22];seg('akhir');langkah(M.gabung,null);seg();R.setRenderTarget(null);R.autoClear=ac;R.shadowMap.autoUpdate=sa;if(!teruji){teruji=1;uji1(S,cam)}else if(teruji<120&&++teruji==120){/* setelah semua efek sempat jalan: kalau GPU-nya mengeluh, balik ke gambar biasa */const e=R.getContext().getError();if(e)matiEfek()}}
 const v3=new T.Vector3;let teruji=0;
 const pL=[new T.Vector3,new T.Vector3];
 function udaraPanas(g,cam,o){g.tw.value=CH.PU[3]%64;g.as.value=uk.x/uk.y;const h=g.hz.value;h.set(0,0,0,0);for(const p of g.pz.value)p.z=0;const a=o.panas;if(!a)return;const k=a.sumber(pL);if(k>.03){h.z=k;const e=cam.projectionMatrix.elements[5];pL.forEach((p,i)=>{const d=p.distanceTo(cam.position);v3.copy(p).project(cam);if(v3.z<1&&d>.6)g.pz.value[i].set(v3.x*.5+.5,v3.y*.5+.5,Math.min(.2,(.42+i*.22)*e*.5/d))})}
@@ -104,10 +120,13 @@ function udaraPanas(g,cam,o){g.tw.value=CH.PU[3]%64;g.as.value=uk.x/uk.y;const h
 // posisi kamera dan benda di bingkai sebelumnya
 const kl=new T.Matrix4,ks=new T.Matrix4,kiv=new T.Matrix4,mt1=new T.Matrix4,mt2=new T.Matrix4,sk=new T.Vector3,pk0=new T.Vector3;let adaL=false,gerakMati=false,gAktif=false;const lama=new WeakMap;
 try{gerakMati=localStorage.getItem('pn-gerak')=='0'}catch(e){}
+let rkN=0;export const tepi=v=>{rkN=v};
 export const gerakNyala=()=>gAktif&&aktif()&&pilih>1&&CH.tingkat()>3;
 function gerak(g,cam,o){ks.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);kiv.copy(ks).invert();const lompat=pk0.distanceTo(cam.position)>9||!adaL,dt=o.dt||1/60;gAktif=!gerakMati;g.dt.value=rt.depthTexture;
  if(lompat||gerakMati||!(dt>.0005))g.gk.value.x=0;else{g.vl.value.copy(kl);g.pw.value.multiplyMatrices(kl,kiv);g.ip.value.copy(kiv);/* rana terbuka 55% dari satu bingkai, paling lama setara 1/75 detik */g.gk.value.set(Math.min(.55,.0133/dt),.045,0,0)}
  const Lb=o.gerak?.dekat(JB)||[];for(let i=0;i<JB;i++){const b=Lb[i],I=g.oi.value[i],Q=g.om.value[i];if(!b){I.makeScale(0,0,0);I.elements[12]=9;continue}const m=b[0].matrixWorld;let w=lama.get(b[0]);mt1.copy(m).invert();mt2.makeScale(1/b[1],1/b[2],1/b[3]);I.multiplyMatrices(mt2,mt1);I.elements[13]-=.55;if(!w)lama.set(b[0],w=m.clone());const e=w.elements,f=m.elements;if((e[12]-f[12])**2+(e[13]-f[13])**2+(e[14]-f[14])**2>30)w.copy(m);Q.multiplyMatrices(w,mt1);w.copy(m)}
+ // kotak mobil sendiri di layar: cuma di situ contoh blurnya perlu dicek jaraknya
+ {const b=Lb[0],q=g.kt.value;q.set(2,2,-1,-1);if(b&&b[0]===o.mobil){let lu=false;for(let i=0;i<8;i++){sk.set(i&1?b[1]:-b[1],(i&2?1:-1)*b[2]+.55*b[2],i&4?b[3]:-b[3]).applyMatrix4(b[0].matrixWorld).applyMatrix4(cam.matrixWorldInverse);if(sk.z>-.3){lu=true;break}sk.applyMatrix4(cam.projectionMatrix);const x=sk.x*.5+.5,y=sk.y*.5+.5;q.x=Math.min(q.x,x);q.y=Math.min(q.y,y);q.z=Math.max(q.z,x);q.w=Math.max(q.w,y)}if(lu)q.set(-1,-1,2,2)}}
  kl.copy(ks);pk0.copy(cam.position);adaL=true}
 // sekali saja: hasilnya dibandingkan dengan gambar biasa. Kalau jauh beda, berarti HP ini tidak sanggup, dan efeknya dimatikan selamanya
 function uji1(S,cam){try{const g=R.getContext(),w=uk.x,h=uk.y,n=16,a=new Uint8Array(n*n*4),b=new Uint8Array(n*n*4),T4=[[.25,.3],[.5,.45],[.75,.3],[.5,.8]],rt2=c=>{let s=0;for(let i=0;i<c.length;i+=4)s+=c[i]+c[i+1]+c[i+2];return s/(n*n*3)},A=T4.map(([x,y])=>{g.readPixels(x*w|0,y*h|0,n,n,g.RGBA,g.UNSIGNED_BYTE,a);return rt2(a)});R.render(S,cam);let bd=0;T4.forEach(([x,y],i)=>{g.readPixels(x*w|0,y*h|0,n,n,g.RGBA,g.UNSIGNED_BYTE,b);bd=Math.max(bd,Math.abs(rt2(b)-A[i]))});selisih=bd;const er=g.getError();if(bd>95||er&&er!=g.NO_ERROR)matiEfek()}catch(e){console.warn(e)}}
@@ -131,10 +150,16 @@ if(gK>0.){vec4 q=gM*vec4(vGw,1.);vec2 p=q.xy/q.w;vec3 c=vec3(0.);for(int i=0;i<5
 export function garasi(GS,cam,lantai){if(CH.tingkat()<2){PG.pnK.value=0;return}R.getDrawingBufferSize(uk);const w=Math.round(uk.x*.5),h=Math.round(uk.y*.5);if(!PG.rt||PG.rt.width!=w||PG.rt.height!=h){PG.rt?.dispose();PG.rt=kertasCermin(w,h)}PG.pnK.value=cermin(GS,cam,0,PG,lantai)?1:0}
 // ---------- pantulan bergerak di cat dan kaca mobil ----------
 // dunia di sekeliling mobil digambar ke kubus kecil. Satu sisi tiap bingkai, jadi enam bingkai sekali semuanya baru
-const kQ=new T.CubeCamera(.4,9500,CH.KUBUS);let kQn=-1,kQs=0;
-function pantulKubus(S,cam,o){const m=o.mobil,P=CH.PU;if(!m){P[46]=0;return}if(!m.visible&&P[21]<.05){P[46]=Math.max(0,P[46]-.1);return}if(kQs++%2)return;if(kQn<0){kQ.coordinateSystem=R.coordinateSystem;kQ.updateCoordinateSystem();kQn=0}
- kQ.position.copy(m.position);kQ.position.y+=1.15;kQ.updateMatrixWorld();const L=[m,...(o.air?.sembunyi()||[]),...(o.kecil||[])],v=L.map(q=>q.visible),a=R.autoClear,sa=R.shadowMap.autoUpdate;for(const q of L)q.visible=false;R.shadowMap.autoUpdate=false;R.autoClear=true;const pr=R.properties;pr.get(CH.LIHATQ).__webglTexture=undefined;R.setRenderTarget(CH.KUBUS,kQn);R.render(S,kQ.children[kQn]);R.setRenderTarget(null);pr.get(CH.LIHATQ).__webglTexture=pr.get(CH.KUBUS.texture).__webglTexture;R.autoClear=a;R.shadowMap.autoUpdate=sa;L.forEach((q,i)=>{q.visible=v[i]});kQn=(kQn+1)%6;if(kQs>12)P[46]=Math.min(1,P[46]+.08)}
+const kQ=new T.CubeCamera(.4,250,CH.KUBUS[0]);let kQn=0,kQs=0,kQj=3,kQp=0,kL=0,kB=1,kG=2,kQa=false;
+function pantulKubus(S,cam,o){const m=o.mobil,P=CH.PU,K=CH.KUBUS;if(!m){P[46]=0;return}if(!m.visible&&P[21]<.05){P[46]=Math.max(0,P[46]-.1);return}if(!kQa){kQa=true;kQ.coordinateSystem=R.coordinateSystem;kQ.updateCoordinateSystem()}
+ if(!kQs){if(!kQn){/* satu putaran penuh diambil dari satu tempat */kQj=skl<.8?4:3;kQ.position.copy(m.position);kQ.position.y+=1.15;kQ.updateMatrixWorld()}
+  const L=[m,...(o.air?.sembunyi()||[]),...(o.kecil||[])],v=L.map(q=>q.visible),a=R.autoClear,sa=R.shadowMap.autoUpdate;for(const q of L)q.visible=false;R.shadowMap.autoUpdate=false;R.autoClear=true;
+  /* langitnya bola raksasa. Dikecilkan sebentar supaya masuk jarak pandang kubus, dan yang jauh di belakangnya tidak ikut digambar */const lg=o.air?.langit?.(),k0=lg?.scale.x,lp=lg?.position.clone();if(lg){lg.scale.setScalar(k0*.026);lg.position.copy(kQ.position)}
+  R.setRenderTarget(K[kG],kQn);R.render(S,kQ.children[kQn]);R.setRenderTarget(null);if(lg){lg.scale.setScalar(k0);lg.position.copy(lp)}R.autoClear=a;R.shadowMap.autoUpdate=sa;L.forEach((q,i)=>{q.visible=v[i]})}
+ // enam sisi selesai: yang baru jadi tujuan, yang paling lama dipakai ulang buat putaran berikutnya
+ if(++kQs>=kQj){kQs=0;if(++kQn==6){kQn=0;kQp++;[kL,kB,kG]=[kB,kG,kL];const g=i=>R.properties.get(K[i].texture).__webglTexture;R.properties.get(CH.LIHATQ).__webglTexture=g(kQp>1?kL:kB);R.properties.get(CH.LIHATQ2).__webglTexture=g(kB)}}
+ P[52]=(kQn*kQj+kQs)/(6*kQj);if(kQp)P[46]=Math.min(1,P[46]+.05)}
 let pk=0,dekatT=0;
-function pantulLaut(S,cam,o){const a=o.air;if(!a)return;if(--dekatT<0){dekatT=20;a.dekat=a.cek(cam.position)}if(!a.dekat){PT.pnK.value=Math.max(0,PT.pnK.value-.1);return}const w=Math.round(uk.x*.4),h=Math.round(uk.y*.4);if(!PT.rt||PT.rt.width!=w||PT.rt.height!=h){PT.rt?.dispose();PT.rt=kertasCermin(w,h);pk=0}
+function pantulLaut(S,cam,o){const a=o.air;if(!a)return;if(--dekatT<0){dekatT=20;a.dekat=a.cek(cam.position)}if(!a.dekat){PT.pnK.value=Math.max(0,PT.pnK.value-.1);return}const w=Math.round(W0*.4),h=Math.round(H0*.4);if(!PT.rt||PT.rt.width!=w||PT.rt.height!=h){PT.rt?.dispose();PT.rt=kertasCermin(w,h);pk=0}
  if(pk++%2==1&&cermin(S,cam,.02,PT,a.sembunyi()))PT.pnK.value=Math.min(1,PT.pnK.value+.2)}
 export const uji={get rt(){return rt},get L(){return L},get gagal(){return gagal},get selisih(){return selisih},ulang(){teruji=0;gagal=false},M,PT,RK};

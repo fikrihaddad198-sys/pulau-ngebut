@@ -137,6 +137,8 @@ Diatur di Pengaturan, bagian **Gambar**. Bawaannya **Otomatis**: naik turun send
 | Pantulan sekitar yang ikut bergerak di bodi, kaca, dan genangan (dynamic reflections) | Paling bagus |
 | Blur gerak per benda: jalan dan pohon kabur waktu ngebut, mobil sendiri tetap tajam | Paling bagus |
 
+Di **Bagus** dan **Paling bagus** semua efeknya tetap nyala. Kalau HP tidak kuat, dunianya digambar sedikit lebih kecil, lalu dibesarkan dan ditajamkan lagi. Sasarannya 40 gambar sedetik. Tombol dan tulisan tetap setajam biasa.
+
 Kalau HP menolak salah satu cara ini, gamenya ketahuan sendiri waktu dibuka dan balik ke gambar biasa.
 
 ## Kamera
@@ -196,8 +198,8 @@ Buka link di atas di semua HP, pencet **Bareng**, lalu pencet 3 gambar yang sama
 Buka Pengaturan, bagian **Gambar**, lalu cek baris **Mutu gambar**.
 
 - **Otomatis** (bawaan): game mengukur kelancaran di HP itu, lalu menurunkan atau menaikkan mutu gambarnya sendiri. Waktu balapan mutunya cuma bisa turun, tidak naik.
-- **Paling ringan** sampai **Paling bagus**: mutunya dikunci di pilihan itu. Kalau patah-patah, pilih yang lebih ringan atau balik ke Otomatis.
-- **Angka kelancaran**: menampilkan jumlah gambar per detik di bawah layar. Berguna untuk mencari penyebab kalau masih berat.
+- **Paling ringan** sampai **Paling bagus**: mutunya dikunci di pilihan itu. Di dua yang paling bagus, ketajamannya menyesuaikan sendiri. Kalau masih patah-patah, pilih yang lebih ringan atau balik ke Otomatis.
+- **Angka kelancaran**: menampilkan jumlah gambar per detik di bawah layar. Baris keduanya menunjukkan bagian gambar mana yang paling berat di HP itu, kalau GPU-nya bisa diukur.
 
 ## Kredit
 

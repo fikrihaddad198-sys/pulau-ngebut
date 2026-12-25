@@ -203,7 +203,7 @@ let sky,SU,matahari,hemi,env={},pm;export const arahSurya=V(-.55,.62,-.42).norma
  hemi=new T.HemisphereLight('#cfe8ff','#9ab070',1);S.add(hemi);matahari=new T.DirectionalLight('#fff0d2',3);S.add(matahari,matahari.target)}
 export const lampuSurya=()=>matahari;
 // pantulan air cuma digambar kalau ada laut di dekat kamera
-export const airDekat={cek(p){if(p.y>70||p.y<.3)return false;for(const d of[16,45,90,160])for(let i=0;i<14;i++){const a=i*.4488;if(tanah(p.x+Math.sin(a)*d,p.z+Math.cos(a)*d)<-.35)return true}return false},sembunyi:()=>[laut,bungaK.m,rumputK.m,bintangK.m,cuaca.h,cuaca.s,cuaca.b,lampuL?.m].filter(Boolean)};
+export const airDekat={langit:()=>sky,cek(p){if(p.y>70||p.y<.3)return false;for(const d of[16,45,90,160])for(let i=0;i<14;i++){const a=i*.4488;if(tanah(p.x+Math.sin(a)*d,p.z+Math.cos(a)*d)<-.35)return true}return false},sembunyi:()=>[laut,bungaK.m,rumputK.m,bintangK.m,cuaca.h,cuaca.s,cuaca.b,lampuL?.m].filter(Boolean)};
 // normal map gedung cuma dipasang di mutu Sedang ke atas
 export function aturNormal(b){for(const m of mats){const n=b?m.userData.nm:null;if(m.normalMap!==n){m.normalMap=n;m.needsUpdate=true}}}
 export function bayangan(px){RI.petaBayangan(matahari,px);matahari.castShadow=px>0;if(px){matahari.shadow.mapSize.set(px,px);const c=matahari.shadow.camera;c.left=c.bottom=-58;c.right=c.top=58;c.near=20;c.far=420;c.updateProjectionMatrix();matahari.shadow.bias=-.0006;matahari.shadow.normalBias=.08}}
