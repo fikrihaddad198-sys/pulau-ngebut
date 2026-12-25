@@ -126,7 +126,16 @@ Diatur di Pengaturan, bagian **Gambar**. Bawaannya **Otomatis**: naik turun send
 | Kabut volumetrik, cahaya tepi (fresnel), daun tembus cahaya (subsurface) | Ringan |
 | Noise prosedural, normal map dan roughness map tanah dan aspal, genangan hujan, kaustik air, bayangan awan, lantai garasi memantul | Sedang |
 | Bloom dari benda yang menyala, bayangan lembut yang makin jauh makin kabur, normal map gedung | Bagus |
+| Tekstur tanah, rumput, pasir, batu, dan aspal dari foto asli (photoscan), ubin trotoar di kota | Bagus |
+| Cat mobil berserpih logam dengan lapisan pernis (clearcoat flake) | Bagus |
+| Jendela dan kusen gedung benar-benar masuk dan menonjol (parallax occlusion) | Bagus |
+| Bayangan bertingkat (cascaded shadow maps): pohon dan gedung jauh ikut punya bayangan | Bagus |
+| Riak air di sekitar mobil dan cincin tetes hujan (ripple simulation) | Bagus |
+| Asap dan debu tebal yang kena cahaya matahari (volumetric smoke) | Bagus |
+| Udara panas di belakang knalpot dan di kaki langit gurun (heat haze) | Bagus |
 | Ambient occlusion, sinar matahari menembus kabut (god rays), pantulan di air laut | Paling bagus |
+| Pantulan sekitar yang ikut bergerak di bodi, kaca, dan genangan (dynamic reflections) | Paling bagus |
+| Blur gerak per benda: jalan dan pohon kabur waktu ngebut, mobil sendiri tetap tajam | Paling bagus |
 
 Kalau HP menolak salah satu cara ini, gamenya ketahuan sendiri waktu dibuka dan balik ke gambar biasa.
 
@@ -196,6 +205,7 @@ Buka Pengaturan, bagian **Gambar**, lalu cek baris **Mutu gambar**.
 - Suara pemandu: ElevenLabs (elevenlabs.io), suara "Lia", dibuat dengan akun gratis. Tidak untuk dipakai komersial
 - Suara ban selip: Kenney (CC0)
 - Suara turbo dan letupan knalpot: diolah dari SFX Kit by Wyzowl, Kenney Sci-fi Sounds, dan OpenGameArt lewat paket game-sound-effects (semuanya CC0)
+- Tekstur foto rumput, pasir, batu, dan daun: ambientCG, dulu bernama CC0Textures (CC0), diambil dari demo HTerrain buatan Zylann, lalu dikecilkan dan diolah
 - three.js (MIT)
 - Server untuk saling menemukan: PeerServer Cloud milik PeerJS
 - Papan pesan umum untuk cadangan dan titipan: EMQX, HiveMQ, Eclipse Mosquitto

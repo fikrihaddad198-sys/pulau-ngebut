@@ -79,7 +79,14 @@ const adaBayangan=o=>{let a=false;o.traverse(e=>{if(e.isMesh&&e.castShadow)a=tru
 let sembunyi=[];
 export function pasangBayangan(R){const asli=R.shadowMap.render,tetap=new Set;
  R.shadowMap.render=function(l,sc,c){if(!l.length)return asli.call(this,l,sc,c);if(kotor&&sc===S){kotor=false;/* mobil yang sudah dibuang ikut keluar dari daftar */sembunyi=sembunyi.filter(m=>{let q=m;while(q.parent)q=q.parent;return q.isScene});akar.children=[...akar.tetap,...S.children.filter(o=>!(o.isMesh&&!o.isInstancedMesh&&!o.children.length&&(tetap.has(o)||W.inst.some(e=>e.o===o)||o.userData.diam&&!o.userData.utuh))&&(o.isInstancedMesh?o.castShadow:adaBayangan(o)))]}
-  for(const m of sembunyi)m.visible=!m.isInstancedMesh||m.count>0;asli.call(this,l,sc===S?akar:sc,c);for(const m of sembunyi)m.visible=false}}
+  for(const m of sembunyi)m.visible=!m.isInstancedMesh||m.count>0;const segar=this.autoUpdate||this.needsUpdate;asli.call(this,l,sc===S?akar:sc,c);for(const m of sembunyi)m.visible=false;if(sc===S&&segar&&JH.nyala)gambarJauh(this,asli,c)}}
+// bayangan bertingkat: peta kedua selebar 460 m di sekeliling mobil. Isinya benda diam, jadi cukup diperbarui kalau mobil sudah jauh bergeser atau mataharinya sudah pindah
+export const JH={nyala:false,ukur:230,isi:null,PU:null,peta:null,n:0};let lJ=null,jx=1e9,jz=1e9;const jd=new T.Vector3,aJ={visible:true,layers:null,children:[]};
+function gambarJauh(sm,asli,c){const p=JH.isi.pusat(),d=JH.isi.arah();if(d.y<.06){JH.PU[44]=Math.max(0,JH.PU[44]-.05);return}if(Math.hypot(p.x-jx,p.z-jz)<45&&jd.dot(d)>.99985){JH.PU[44]=Math.min(1,JH.PU[44]+.05);return}
+ if(!lJ){lJ=new T.DirectionalLight;const s=lJ.shadow,k=s.camera;s.map=JH.peta;s.mapSize.set(JH.peta.width,JH.peta.height);k.left=k.bottom=-JH.ukur;k.right=k.top=JH.ukur;k.near=1;k.far=1100;k.updateProjectionMatrix()}
+ jx=p.x;jz=p.z;jd.copy(d);lJ.target.position.set(p.x,p.y,p.z);lJ.position.copy(lJ.target.position).addScaledVector(d,560);lJ.updateMatrixWorld();lJ.target.updateMatrixWorld();aJ.layers=S.layers;aJ.children=[...akar.tetap,...JH.isi.benda(p.x,p.z,JH.ukur*1.3)];sm.needsUpdate=true;const au=sm.autoUpdate;sm.autoUpdate=true;asli.call(sm,[lJ],aJ,c);sm.autoUpdate=au;JH.n++;
+ const e=lJ.shadow.matrix.elements,P=JH.PU;for(let r=0;r<3;r++)for(let k=0;k<4;k++)P[32+r*4+k]=e[k*4+r];P[43]-=.0007;P[45]=1/JH.peta.width;if(P[44]<=0)P[44]=.05}
+export const lupaJauh=()=>{jx=1e9};
 // benda yang cuma muncul di peta bayangan, tidak ikut digambar
 export const cumaBayangan=m=>{m.visible=false;sembunyi.push(m);kotor=true};
 export const lepasBayangan=m=>{sembunyi=sembunyi.filter(q=>q!==m)};
