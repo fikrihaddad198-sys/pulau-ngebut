@@ -7,8 +7,8 @@ const clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp,ss=T.MathUtils.smoothstep;
 // angka yang dipakai bersama semua bahan. Isinya Float32Array supaya tidak ikut digandakan tiap bahan
 // 0 arah matahari + waktu | 1 bayangan awan: geser x z, kuat, skala | 2 warna cahaya tepi + kuat ke arah matahari | 3 kabut: tinggi dasar, 1/tebal, pekat, gumpalan
 // 4 warna kabut kena matahari + kuat | 5 kaustik, basah, malam, tembus cahaya | 6 lembut bayangan, normal tanah, cadangan, rincian tanah nyala/mati | 7 nyala, tanda nyala di alfa
-// 8 9 10 bayangan jauh: baris matriks dunia ke petanya | 11 bayangan jauh nyala, lebar tekselnya, pantulan bergerak nyala | 12 riak air: pojok jendela, 1/lebar, nyala | 13 perpaduan dua kubus pantulan
-export const PU=new Float32Array(56);PU.set([0,1,0,0, 0,0,0,.0012, 0,0,0,0, 0,.05,0,0, 1,.9,.7,0, 0,0,0,0, 1,1,0,1, 1,0,0,0]);
+// 8 9 10 bayangan jauh: baris matriks dunia ke petanya | 11 bayangan jauh nyala, lebar tekselnya, pantulan bergerak nyala | 12 riak air: pojok jendela, 1/lebar, nyala | 13 perpaduan dua kubus pantulan | 14 mobil x z, tinggi tanahnya, kuat angin | 15 jendela bekas ban: pojok, 1/lebar, nyala | 16 17 cadangan
+export const PU=new Float32Array(72);PU.set([0,1,0,0, 0,0,0,.0012, 0,0,0,0, 0,.05,0,0, 1,.9,.7,0, 0,0,0,0, 1,1,0,1, 1,0,0,0]);
 let EF=0,mati=false;try{mati=localStorage.getItem('pn-cahaya')=='0'}catch(e){}
 export const tingkat=()=>EF,dimatikan=()=>mati;
 // ---------- noise prosedural: satu gambar 256x256 yang bisa disambung. R awan, G garis kaustik, B A arah miring permukaan ----------
@@ -35,7 +35,7 @@ const C=T.ShaderChunk,ASLI={};
 const ubah=(k,L,g)=>{const a=ASLI[k]??=C[k];let s=a;if(g!==undefined)s=g;else for(const[p,q]of L){if(!s.includes(p))throw new Error('potongan shader berubah: '+k);s=s.replace(p,()=>q)}C[k]=s};
 const DEK=`#ifndef PN_DEK
 #define PN_DEK
-uniform vec4 pnU[14];
+uniform vec4 pnU[18];
 uniform sampler2D pnT;
 #if PN_EF>3
 uniform samplerCube pnQ,pnQ2;
@@ -45,6 +45,11 @@ uniform samplerCube pnQ,pnQ2;
 uniform sampler2D pnSj;
 #endif
 float pnGn=0.;
+#if PN_EF>2&&defined(PN_SERPIH)
+/* tetes air di cat: butiran di bagian yang menghadap ke atas, mengalir turun di bagian samping */
+float pnTetes(vec3 p,float t,float k){vec3 a=abs(cross(dFdx(p),dFdy(p)));bool sm=a.y<max(a.x,a.z);vec2 u=!sm?p.xz:a.x>a.z?p.zy:p.xy;float h=0.;for(int i=0;i<2;i++){float s=i<1?17.:33.;vec2 q=u*s;if(sm)q.y+=t*(.6+2.*fract(sin(floor(q.x)*91.7)*43.3))*(i<1?1.:.45);vec2 c=floor(q);vec3 r=fract(sin(vec3(dot(c,vec2(12.71,31.17)),dot(c,vec2(26.95,18.33)),dot(c,vec2(11.35,27.19))))*4375.5453);if(r.z<k*.55){vec2 d=fract(q)-.5-(r.xy-.5)*.5;if(sm)d.y*=.62;float l=length(d)/(.13+.17*r.x);h+=max(0.,1.-l*l)*.075/s;}}return h;}
+vec3 pnBump(vec3 P,vec3 n,float h){vec3 x=dFdx(P),y=dFdy(P),a=cross(y,n),b=cross(n,x);float d=dot(x,a);vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b);return normalize(abs(d)*n-g);}
+#endif
 #if PN_EF>2
 /* cincin tetes hujan di genangan dan di laut */vec2 pnCincin(vec2 p,float t){vec2 g=vec2(0.);for(int k=0;k<2;k++){vec2 q=p*(k<1?1.5:2.3)+float(k)*7.3,c=floor(q);float a=fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453),b=fract(a*57.31),ph=fract(t*(.8+.5*a)+b);vec2 d=fract(q)-.5-(vec2(a,b)-.5)*.4;float l=length(d),r=ph*.40;g+=d/max(l,.02)*sin((l-r)*52.)*smoothstep(.09,.0,abs(l-r))*(1.-ph)*(1.-ph);}return g;}
 #endif
@@ -92,6 +97,22 @@ gl_FragColor.a=mix(gl_FragColor.a,1.,fogFactor);
 #endif
 }
 #endif`;
+// angin: batang dan daun bergoyang di titik sudutnya, jadi hampir tidak ada bebannya. 1 pohon, 2 rumput dan bunga (rebah menjauhi mobil), 3 pohon jauh yang berupa gambar
+const ANGIN=`
+#if defined(PN_ANGIN)&&defined(USE_INSTANCING)
+{vec3 ak=instanceMatrix[3].xyz;float t=pnU[0].w,wa=pnU[14].w*(.75+.45*sin(t*.31+dot(ak.xz,vec2(.011,.017))));
+#if PN_ANGIN==2
+float h=max(0.,transformed.y);h*=h;vec3 l=vec3(.8*(sin(t*2.0+dot(ak.xz,vec2(.33,.21)))+.45*sin(t*4.7+ak.x*1.3))+.5,0.,.35*cos(t*1.7+ak.z*.4))*wa*.42;vec2 d=ak.xz-pnU[14].xy;float q=dot(d,d);if(q<9.&&abs(ak.y-pnU[14].z)<2.){float k=1.-q/9.;l=mix(l,vec3(d.x,0.,d.y)/max(.3,sqrt(q))*2.3,k*k);transformed.y*=1.-.55*k*k;}
+vec3 e=l*mat3(instanceMatrix);transformed+=e/max(.05,dot(instanceMatrix[1].xyz,instanceMatrix[1].xyz))*h;
+#else
+float h=max(0.,transformed.y-1.5),k=h*h*.0024*wa,ph=dot(ak.xz,vec2(.061,.047));transformed.x+=k*(sin(t*1.15+ph)+.45*sin(t*2.7+ph*2.1));
+#if PN_ANGIN==1
+transformed.z+=k*.7*(cos(t*.93+ph*1.3)+.4*sin(t*3.1+ph));transformed+=vec3(sin(t*5.3+position.y*3.+position.x*5.),0.,cos(t*4.7+position.z*6.+position.y*2.))*.034*wa*smoothstep(.5,3.,h);
+#endif
+#endif
+}
+#endif
+`;
 const BYG=n=>`
 // bayangan bertingkat (cascaded): di luar kotak bayangan yang tajam, dibaca dari peta kedua yang jauh lebih luas
 float pnJh(vec3 w){vec4 q=vec4(w,1.);vec3 c=vec3(dot(pnU[8],q),dot(pnU[9],q),dot(pnU[10],q));vec2 e=min(c.xy,1.-c.xy);float k=smoothstep(0.,.07,min(e.x,e.y))*pnU[11].x;if(k<=0.||c.z>1.)return 1.;float t=pnU[11].y;vec2 p=c.xy/t-.5,f=fract(p);p=(floor(p)+.5)*t;
@@ -103,9 +124,9 @@ if(n<.5)return 1.;vec2 e=min(c.xy,1.-c.xy);float tp=smoothstep(0.,.045,min(e.x,e
 float j=clamp(jr,.10,.62)*pnU[6].x;float s=0.;for(int i=0;i<${n};i++){float f=float(i),q=sqrt((f+.5)/${n}.),t=f*2.39996;s+=step(c.z,unpackRGBAToDepth(texture2D(m,c.xy+r*vec2(cos(t),sin(t))*q*j*k)));}
 return mix(1.,s/${n}.,tp);}
 `;
-function susun(){const e='#define PN_EF '+EF+'\n';ubah('common',0,e+ASLI_('common'));if(!EF){for(const k of['dithering_pars_fragment','fog_pars_vertex','fog_vertex','fog_pars_fragment','fog_fragment','lights_fragment_begin','lights_fragment_end','opaque_fragment','emissivemap_fragment','normal_fragment_begin','normal_fragment_maps','roughnessmap_fragment','shadowmap_pars_fragment'])C[k]=ASLI_(k);return}
+function susun(){const e='#define PN_EF '+EF+'\n';ubah('common',0,e+ASLI_('common'));if(!EF){for(const k of['begin_vertex','dithering_pars_fragment','fog_pars_vertex','fog_vertex','fog_pars_fragment','fog_fragment','lights_fragment_begin','lights_fragment_end','opaque_fragment','emissivemap_fragment','normal_fragment_begin','normal_fragment_maps','roughnessmap_fragment','shadowmap_pars_fragment'])C[k]=ASLI_(k);return}
  ubah('dithering_pars_fragment',0,DEK+ASLI_('dithering_pars_fragment'));
- ubah('fog_pars_vertex',0,KBD+'#ifdef USE_FOG\nvarying vec3 vFogP;\n#ifdef PN_KBT\nuniform vec4 pnU[14];\n#endif\n#endif\n');ubah('fog_vertex',0,KBV);
+ ubah('fog_pars_vertex',0,KBD+'#if defined(PN_KBT)&&defined(USE_FOG)||defined(PN_ANGIN)\nuniform vec4 pnU[18];\n#endif\n#ifdef USE_FOG\nvarying vec3 vFogP;\n#endif\n');ubah('begin_vertex',0,ASLI_('begin_vertex')+ANGIN);ubah('fog_vertex',0,KBV);
  ubah('fog_pars_fragment',0,DEK+KBD+ASLI_('fog_pars_fragment').replace('varying float vFogDepth;','varying vec3 vFogP;'));ubah('fog_fragment',0,KBT);
  // posisi dunia tiap piksel, lalu normal dan warna tanah atau aspal
  ubah('normal_fragment_begin',0,'#define PN_W\nvec3 pnW=cameraPosition-vViewPosition*mat3(viewMatrix);\n'+ASLI_('normal_fragment_begin'));
@@ -153,7 +174,11 @@ vec3 geometryPosition = - vViewPosition;`],['getDirectionalLightInfo( directiona
 if(pnGn>.02&&pnU[11].z>0.){vec3 n=geometryNormal,v=geometryViewDir;float f=.03+.97*pow(1.-saturate(dot(n,v)),4.);vec3 r=reflect(-v,n)*mat3(viewMatrix);r.y=abs(r.y)+.10;reflectedLight.indirectSpecular=mix(reflectedLight.indirectSpecular,pnKb(r)*f*1.15,pnGn*pnU[11].z*.62);}
 #endif
 #if defined(PN_CAT)&&PN_EF>2
-{/* cat mobil: serpihan logam (flake) di dalam cat, lalu lapisan pernis bening di atasnya. ck.x cat, ck.y kaca */vec2 ck=PN_CAT;float kw=max(ck.x,ck.y);if(kw>.01){vec3 n=geometryNormal,v=geometryViewDir;float nv=saturate(dot(n,v)),F=(.04+.96*pow(1.-nv,5.))*kw;
+{/* cat mobil: serpihan logam (flake) di dalam cat, lalu lapisan pernis bening di atasnya. ck.x cat, ck.y kaca */vec2 ck=PN_CAT;float kw=max(ck.x,ck.y);if(kw>.01){vec3 n=geometryNormal,v=geometryViewDir;
+#ifdef PN_SERPIH
+if(pnU[5].y>.05&&length(vViewPosition)<22.)n=pnBump(-vViewPosition,n,pnTetes(vO,pnU[0].w,pnU[5].y)*(1.-pnKt));
+#endif
+float nv=saturate(dot(n,v)),F=(.04+.96*pow(1.-nv,5.))*kw;
 #if NUM_DIR_LIGHTS>0
 vec3 l=directionalLights[0].direction,h=normalize(l+v);vec3 sl=directionalLights[0].color*pnS*pnA*step(0.,dot(n,l));
 #ifdef PN_SERPIH
@@ -197,7 +222,7 @@ export function matikan(){mati=true;try{localStorage.setItem('pn-cahaya','0')}ca
 // ---------- penanda bahan ----------
 export const def=(m,o)=>{m.defines={...(m.defines||{}),...o};m.needsUpdate=true;return m},f2=v=>v.toFixed(2);
 const isiFoto=(m,L,cari)=>{const f=m.onBeforeCompile;m.onBeforeCompile=function(s,r){f.call(m,s,r);for(const[u,k]of L)s.uniforms[u]=FT[k];s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n#if PN_EF>2\n'+L.map(([u])=>'uniform sampler2D '+u+';').join('')+'\n#endif\n');cari?.(s)};return m};
-export const tepi=(m,k=1)=>def(m,{PN_RIM:f2(k)}),/* cat dan kaca mobil: v = (cat, kaca), ada serpihan logam kalau vO tersedia */cat=(m,v,serpih,kotor='0.')=>def(m,{PN_CAT:v,pnKt:kotor,...(serpih?{PN_SERPIH:''}:{})}),tembus=(m,k=1,w='1.,1.,1.')=>def(m,{PN_SSS:f2(k),PN_SSSW:w}),aspalkan=m=>isiFoto(def(m,{PN_ASPAL:''}),[['pnFp','pasir']]),
+export const tepi=(m,k=1)=>def(m,{PN_RIM:f2(k)}),/* cat dan kaca mobil: v = (cat, kaca), ada serpihan logam kalau vO tersedia */cat=(m,v,serpih,kotor='0.')=>def(m,{PN_CAT:v,pnKt:kotor,...(serpih?{PN_SERPIH:''}:{})}),angin=(m,k)=>def(m,{PN_ANGIN:k}),tembus=(m,k=1,w='1.,1.,1.')=>def(m,{PN_SSS:f2(k),PN_SSSW:w}),aspalkan=m=>isiFoto(def(m,{PN_ASPAL:''}),[['pnFp','pasir']]),
 // jenis tanah ditebak dari warnanya: rumput, pasir, kelopak dan daun jatuh, batu di lereng
 tanahkan=m=>isiFoto(def(m,{PN_TANAH:''}),[['pnFr','rumput'],['pnFp','pasir'],['pnFb','batu'],['pnFd','daun']],s=>{s.vertexShader=s.vertexShader.replace('void main() {',`
 #if PN_EF>2
@@ -259,7 +284,7 @@ export function perbarui(t,o){const P=PU,m=o.malam,s=o.senja,h=o.hujan,pagi=ss(o
  // tebal kabut: pagi paling tebal dan menempel di tanah, siang tipis
  P[12]+=(o.y-P[12])*Math.min(1,o.dt*.8);P[13]=1/lerp(lerp(24,8,pagi),30,h);P[14]=(.0006+.0085*pagi*(1-h)+.0011*s*(1-pagi)+.0010*m+.0015*h+.0005*o.salju);P[15]=.55*(1-h);
  c2.copy(K1).lerp(K2,Math.max(s,pagi*.55)).lerp(K3,m);c2.getRGB(TMP,T.SRGBColorSpace);P[16]=TMP.r;P[17]=TMP.g;P[18]=TMP.b;P[19]=(.45+.35*Math.max(s,pagi))*(1-.7*m)*(1-.85*h);
- P[20]=(1-m*.75)*(1-h*.6);P[21]=h;P[22]=m;P[23]=.95;P[24]=1;P[25]=1;P[27]=rinci?1:0;P[28]=1}
+ P[20]=(1-m*.75)*(1-h*.6);P[21]=h;P[22]=m;P[23]=.95;P[24]=1;P[25]=1;/* hujan: anginnya lebih kencang */P[56]=o.x??0;P[57]=o.z??0;P[58]=o.y;P[59]=lerp(1,1.9,h);P[27]=rinci?1:0;P[28]=1}
 const TMP={r:0,g:0,b:0};
 // rincian tanah, kaustik, dan bayangan awan bisa dimatikan tanpa menyusun ulang bahan. Dipakai mutu Otomatis waktu turun ke Ringan
 let rinci=true;export const aturRinci=b=>{rinci=b};

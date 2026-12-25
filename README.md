@@ -122,12 +122,15 @@ Diatur di Pengaturan, bagian **Gambar**. Bawaannya **Otomatis**: naik turun send
 
 | Teknik | Mulai dari mutu |
 |---|---|
-| ACES filmic tone mapping | semua |
+| ACES filmic tone mapping, cat bunglon yang warnanya berubah menurut sudut pandang | semua |
 | Kabut volumetrik, cahaya tepi (fresnel), daun tembus cahaya (subsurface) | Ringan |
+| Angin: pohon, rumput, dan bunga bergoyang, dan rumput rebah di dekat mobil | Ringan |
+| Aurora waktu malam di daerah salju, pelangi sebentar setelah hujan lewat | Ringan |
 | Noise prosedural, normal map dan roughness map tanah dan aspal, genangan hujan, kaustik air, bayangan awan, lantai garasi memantul | Sedang |
 | Bloom dari benda yang menyala, bayangan lembut yang makin jauh makin kabur, normal map gedung | Bagus |
 | Tekstur tanah, rumput, pasir, batu, dan aspal dari foto asli (photoscan), ubin trotoar di kota | Bagus |
-| Cat mobil berserpih logam dengan lapisan pernis (clearcoat flake) | Bagus |
+| Cat mobil berserpih logam dengan lapisan pernis (clearcoat flake), butiran air di bodi waktu hujan | Bagus |
+| Silau lensa waktu menghadap matahari (lens flare) | Bagus |
 | Jendela dan kusen gedung benar-benar masuk dan menonjol (parallax occlusion) | Bagus |
 | Bayangan bertingkat (cascaded shadow maps): pohon dan gedung jauh ikut punya bayangan | Bagus |
 | Riak air di sekitar mobil dan cincin tetes hujan (ripple simulation) | Bagus |
@@ -202,6 +205,7 @@ Buka Pengaturan, bagian **Gambar**, lalu cek baris **Mutu gambar**.
 - **Otomatis** (bawaan): game mengukur kelancaran di HP itu, lalu menurunkan atau menaikkan mutu gambarnya sendiri. Waktu balapan mutunya cuma bisa turun, tidak naik.
 - **Paling ringan** sampai **Paling bagus**: mutunya dikunci di pilihan itu. Di dua yang paling bagus, ketajamannya menyesuaikan sendiri. Kalau masih patah-patah, pilih yang lebih ringan atau balik ke Otomatis.
 - **Angka kelancaran**: menampilkan jumlah gambar per detik di bawah layar. Baris keduanya menunjukkan bagian gambar mana yang paling berat di HP itu, kalau GPU-nya bisa diukur.
+- **Tes HP**: pilihan ketiga di baris Angka kelancaran. Tutup pengaturannya dan jalan biasa selama 12 detik. Tiap bagian gambar dimatikan bergantian, lalu hasilnya muncul di bawah layar. Dari situ kelihatan apa yang berat di HP itu.
 
 ## Kredit
 
