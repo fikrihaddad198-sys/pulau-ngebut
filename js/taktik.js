@@ -37,9 +37,9 @@ export function mutar(b,l,dt,taruh){if(!(l.pu>0))return false;l.pu-=dt;const u=1
 export function langkah(b,dt,v){const tt=b.tt;if(!tt||b.t<0)return;const L=b.J.L,I=tt.ins;
  if(I&&!I.l&&!b.beres&&b.m>I.di){const C=b.L.filter(l=>{const d=l.m-b.m;return d>80&&d<480&&l.fin==null&&!(l.pit&&!l.pit.sd&&Math.abs(l.m-(l.pit.lap*L+AR.letakPit(b.J)))<260)&&l.v>12});if(C.length){const l=C[Math.floor(Math.random()*C.length)];I.l=l;l.pu=4.3+acak(0,1.4);l.mA=(Math.random()<.5?-1:1)*(7.2+acak(0,2));I.t=0}else if(b.m>.86*SK.ujung(b))tt.ins=null}
  const zl=I?.l;if(zl){I.t+=dt;if(zl.pu<=0&&zl.v>14||I.t>14||zl.m<b.m-40){tt.ins=null}}
- let f='';if(zl&&!b.beres){const d=zl.m-b.m;if(d>-14&&d<190)f='kuning'}
+ let f='';if(zl&&!b.beres){const d=zl.m-b.m;if(d>-14&&d<190)f='kuning'}if(b.sc&&b.sc.fs!='pergi'&&!b.beres)f='kuning';
  let bb=null;if(!f&&!b.beres&&b.pt.st<2)for(const l of b.L)if(l.m-b.m>.55*L&&l.fin==null){const d=((b.m-l.m)%L+L)%L;if(d<42){f='biru';bb=[l,d]}}
- if(f!=tt.fl){if(f=='kuning')X.kabar('Bendera kuning. Pelan, jangan nyalip',3400,'kuning');else if(f=='biru')X.kabar('Bendera biru. Kasih jalan',3400,'biru');else if(tt.fl=='kuning')X.kabar('Bendera hijau. Gas lagi',1500,'hijau');tt.fl=f;tt.flT=0}tt.flT+=dt;
+ if(f!=tt.fl){if(f=='kuning'){if(!b.sc)X.kabar('Bendera kuning. Pelan, jangan nyalip',3400,'kuning')}else if(f=='biru')X.kabar('Bendera biru. Kasih jalan',3400,'biru');else if(tt.fl=='kuning')X.kabar('Bendera hijau. Gas lagi',1500,'hijau');tt.fl=f;tt.flT=0}tt.flT+=dt;
  // ngalangin yang mau lewat satu putaran
  if(bb&&bb[1]<15&&Math.abs(bb[0].of-b.of)<1.9){tt.biruT+=dt;if(tt.biruT>5){tt.biruT=-6;X.denda(2,'ngalangin bendera biru')}}else tt.biruT=Math.max(tt.biruT<0?tt.biruT:0,tt.biruT-dt*.7)+(tt.biruT<0?dt:0);
  // nyalip dan disalip

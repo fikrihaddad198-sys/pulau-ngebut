@@ -16,11 +16,13 @@ export let D,H,BI,roads=[],decks=[],LM=[],VL=[],bintang=[],lompat=[],S,mutu=1;
 let nx,nz,x0,z0,st;
 const mats=[];const siang={value:1};
 // ---------- tinggi tanah ----------
-export function tanah(x,z){const u=clamp((x-x0)/st,0,nx-1.001),v=clamp((z-z0)/st,0,nz-1.001),i=u|0,j=v|0,f=u-i,g=v-j,a=H[j*nx+i],b=H[j*nx+i+1],c=H[(j+1)*nx+i],d=H[(j+1)*nx+i+1];return(f+g<1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g))/50}
+// lintasan tambahan yang cuma ada selama dipakai (Sirkuit Karang di atas laut): di daerahnya, jalan, tinggi tanah, dan lantai ikut lintasan itu
+let LX=null;export const aturLintasan=k=>{LX=k;RP.clear()},adaLintasan=()=>!!LX;
+export function tanah(x,z){if(LX&&LX.dalam(x,z)){const y=LX.tinggi(x,z);if(y!=null)return y}const u=clamp((x-x0)/st,0,nx-1.001),v=clamp((z-z0)/st,0,nz-1.001),i=u|0,j=v|0,f=u-i,g=v-j,a=H[j*nx+i],b=H[j*nx+i+1],c=H[(j+1)*nx+i],d=H[(j+1)*nx+i+1];return(f+g<1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g))/50}
 export const daerah=(x,z)=>BI[clamp(Math.round((z-z0)/st),0,nz-1)*nx+clamp(Math.round((x-x0)/st),0,nx-1)];
 // ---------- cari jalan terdekat ----------
 const RG=new Map,GS=24;
-export function jalanDekat(x,z,o={}){let b=o.maks??40,best=null;const R=Math.ceil(b/GS),a=Math.floor(x/GS),c=Math.floor(z/GS);b*=b;for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){const L=RG.get((a+i)*10007+c+j);if(L)for(const e of L){const r=roads[e>>13],k=e&8191,p=r.p,ax=p[k*3],az=p[k*3+2],dx=p[k*3+3]-ax,dz=p[k*3+5]-az,l=dx*dx+dz*dz||1,t=clamp(((x-ax)*dx+(z-az)*dz)/l,0,1),ex=ax+dx*t-x,ez=az+dz*t-z,d=ex*ex+ez*ez;if(d<b){b=d;best={r:e>>13,k,t,d,dx,dz,l}}}}
+export function jalanDekat(x,z,o={}){if(LX&&LX.dalam(x,z))return LX.jalan(x,z,o.maks??40);let b=o.maks??40,best=null;const R=Math.ceil(b/GS),a=Math.floor(x/GS),c=Math.floor(z/GS);b*=b;for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){const L=RG.get((a+i)*10007+c+j);if(L)for(const e of L){const r=roads[e>>13],k=e&8191,p=r.p,ax=p[k*3],az=p[k*3+2],dx=p[k*3+3]-ax,dz=p[k*3+5]-az,l=dx*dx+dz*dz||1,t=clamp(((x-ax)*dx+(z-az)*dz)/l,0,1),ex=ax+dx*t-x,ez=az+dz*t-z,d=ex*ex+ez*ez;if(d<b){b=d;best={r:e>>13,k,t,d,dx,dz,l}}}}
  if(!best)return null;const p=roads[best.r].p,k=best.k*3,n=Math.sqrt(best.l);best.d=Math.sqrt(best.d);best.y=lerp(p[k+1],p[k+4],best.t);best.x=lerp(p[k],p[k+3],best.t);best.z=lerp(p[k+2],p[k+5],best.t);best.dx/=n;best.dz/=n;best.w=lebar(best.r,best.k);return best}
 // ---------- permukaan yang diinjak ----------
 const DG=new Map;
@@ -30,7 +32,7 @@ const ATAS={y:0,jenis:'aspal',dek:null,j:null};
 let polosJ=false;const rampM=[];export const setPolos=b=>{polosJ=b;for(const m of rampM)m.visible=!b};
 // panggung = lantai bundar di atas laut (arena bom-bom car)
 export let panggung=null;export const aturPanggung=p=>{panggung=p};
-export function injak(x,y,z,naik=1.1){const g=tanah(x,z);let Y=g,jenis=null;const j=jalanDekat(x,z,{maks:16});if(j&&j.d<j.w+1){const e=1-ss(j.d,j.w,j.w+1);Y=lerp(g,Math.max(g,j.y+.05),e);if(j.d<j.w+.3)jenis='aspal'}if(!jenis){const h=RL.gundukan(x,z,g,tanah);if(h>Y)Y=h}
+export function injak(x,y,z,naik=1.1){if(LX&&LX.dalam(x,z)){const q=LX.lantai(x,z);if(q){ATAS.y=q.y;ATAS.jenis=q.jenis;ATAS.dek=null;ATAS.j=null;return ATAS}}const g=tanah(x,z);let Y=g,jenis=null;const j=jalanDekat(x,z,{maks:16});if(j&&j.d<j.w+1){const e=1-ss(j.d,j.w,j.w+1);Y=lerp(g,Math.max(g,j.y+.05),e);if(j.d<j.w+.3)jenis='aspal'}if(!jenis){const h=RL.gundukan(x,z,g,tanah);if(h>Y)Y=h}
  for(const r of lompat){if(polosJ&&r.jln)continue;const ax=x-r.x,az=z-r.z;if(ax*ax+az*az>150)continue;const u=ax*r.s+az*r.c,w=ax*r.c-az*r.s;if(r.t){const q=Math.hypot(u/9,w/7);if(q<1)Y=Math.max(Y,r.y+r.h*(.5+.5*Math.cos(q*Math.PI)))}else if(Math.abs(w)<r.w/2&&Math.abs(u)<r.l/2){const h=r.y+u*(r.m||0)+(u/r.l+.5)*r.h;if(h-y<1.3){Y=Math.max(Y,h);jenis='aspal'}}}
  const d=dekAt(x,Math.max(y,-99),z,naik);if(d&&d.y>Y-.6){Y=d.y;jenis=d.dek.es?'es':'aspal'}
  if(!jenis){const b=daerah(x,z);jenis=g<-.15?'air':b==1?'salju':b==2||g<3?'pasir':b==5?'pasir':b==0?'aspal':'rumput'}
@@ -39,6 +41,8 @@ export function injak(x,y,z,naik=1.1){const g=tanah(x,z);let Y=g,jenis=null;cons
 const CG=new Map,CS=32;const kolid=(o,R)=>{for(let a=Math.floor((o.x-R)/CS);a<=Math.floor((o.x+R)/CS);a++)for(let b=Math.floor((o.z-R)/CS);b<=Math.floor((o.z+R)/CS);b++){const k=a*10007+b;CG.has(k)?CG.get(k).push(o):CG.set(k,[o])}};
 // tembok yang cuma ada selama balapan: hasilnya fungsi untuk membuangnya lagi
 export const tembok=(x,z,w,d,ry,y=1e4,lain={})=>{const o={x,z,w:w/2,d:d/2,s:Math.sin(ry),c:Math.cos(ry),y,y0:-1e4,...lain};kolid(o,Math.hypot(w,d)/2+2);return()=>{for(const L of CG.values()){const i=L.indexOf(o);if(i>=0)L.splice(i,1)}}};
+// pagar sementara: daftar ruas [ax,az,bx,bz,y0,y1]. Hasilnya fungsi untuk membuang semuanya sekaligus
+export const pagarLepas=R=>{const H=new Set;for(const[ax,az,bx,bz,y0,y]of R){const l=Math.hypot(bx-ax,bz-az)||1,o={pg:1,x:(ax+bx)/2,z:(az+bz)/2,ax,az,ux:(bx-ax)/l,uz:(bz-az)/l,l,y,y0};kolid(o,l/2+2);H.add(o)}return()=>{for(const L of CG.values())for(let i=L.length-1;i>=0;i--)if(H.has(L[i]))L.splice(i,1)}};
 // cuaca balapan: angka 0 sampai 1 menggantikan hujan bawaan daerah. null = ikut daerahnya lagi
 let paksaHujan=null;export const aturCuaca=v=>{paksaHujan=v};
 export const lingkar=(x,z,r,y=1e4,y0=-1e4)=>kolid({x,z,r,y,y0},r+2);
@@ -229,7 +233,7 @@ function pohonDekat(cx,cz,far){for(const p of JP){p.dekat[0].mulai();p.jauh.mula
  for(const p of JP){p.dekat[0].selesai();p.jauh.selesai()}}
 function rumahDekat(cx,cz,far){const hr=Math.min(620*lod,far)**2;for(const k in rumahK){const o=rumahK[k],I=o.I[0],L=[];for(const h of o.L){const d=(h[0]-cx)**2+(h[2]-cz)**2;if(d<hr)L.push([d,h])}if(L.length>46){L.sort((a,b)=>a[0]-b[0]);L.length=46}I.mulai();for(const[,h]of L)I.add(h[0],h[1],h[2],1,h[3]);I.selesai();const b=o.by[0];if(b){b.mulai();for(const[d,h]of L)if(d<16900)b.add(h[0],h[1],h[2],1,h[3]);b.selesai()}}}
 // rumput: isi tiap petak kecil diingat, jadi waktu mobil maju cuma petak baru yang dihitung
-const RP=new Map;function petakRumput(I,J){const h=hs(I,J);if(h>.62)return 0;const c=2.6,x=(I+hs(J,I))*c,z=(J+hs(I+9,J-7))*c,g=daerah(x,z);if(g==0||g==1||g==2||g==5)return 0;const y=tanah(x,z);if(y<4)return 0;const jd=jalanDekat(x,z,{maks:13});if(jd&&jd.d<jd.w+1.1||RL.dekat(x,z,3.6)||dekAt(x,y,z,2.5)||D.pom.some(q=>Math.hypot(q[0]+q[3]*(q[5]+14)-x,q[2]+q[4]*(q[5]+14)-z)<34))return 0;return g==3&&h<.34?[x,y,z,.8+h*2,h*20,WB[Math.floor(hs(I*3,J)*4)],1]:[x,y,z,.7+h*1.3,h*20,WR[g==4?2:Math.floor(hs(I,J*3)*2)],0]}
+const RP=new Map;function petakRumput(I,J){const h=hs(I,J);if(h>.62)return 0;const c=2.6,x=(I+hs(J,I))*c,z=(J+hs(I+9,J-7))*c,g=daerah(x,z);if(g==0||g==1||g==2||g==5)return 0;const lx=LX&&LX.dalam(x,z)?LX.lantai(x,z):null;if(lx&&lx.jenis!='rumput')return 0;const y=tanah(x,z);if(y<4)return 0;const jd=jalanDekat(x,z,{maks:13});if(jd&&jd.d<jd.w+1.1||RL.dekat(x,z,3.6)||dekAt(x,y,z,2.5)||D.pom.some(q=>Math.hypot(q[0]+q[3]*(q[5]+14)-x,q[2]+q[4]*(q[5]+14)-z)<34))return 0;return g==3&&h<.34?[x,y,z,.8+h*2,h*20,WB[Math.floor(hs(I*3,J)*4)],1]:[x,y,z,.7+h*1.3,h*20,WR[g==4?2:Math.floor(hs(I,J*3)*2)],0]}
 function rumputDekat(fx,fz){bx=fx;bz=fz;rumputK.mulai();bungaK.mulai();if(lod>.6){const c=2.6,R=42,a=Math.round(fx/c),e=Math.round(fz/c),n=Math.ceil(R/c);if(RP.size>9e3)RP.clear();for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){const I=a+i,J=e+j,k=I*8192+J;let q=RP.get(k);if(q===undefined)RP.set(k,q=petakRumput(I,J));if(q&&(q[0]-fx)**2+(q[2]-fz)**2<=R*R)(q[6]?bungaK:rumputK).add(q[0],q[1],q[2],q[3],q[4],q[5])}}rumputK.selesai();bungaK.selesai()}
 // ---------- mode paling ringan: bahan sederhana, langit polos, tanpa pantulan ----------
 export let hemat=false;const LM2=new Map;let skyL,skyA;

@@ -29,6 +29,7 @@ Pencet **Balapan** di beranda. Petanya bergambar: 12 balapan, dan tiap tiga bala
 - Nempel di belakang mobil lawan = kebawa anginnya, jadi lebih kencang.
 - Balapan 2 putaran atau lebih punya **pit**: pencet tombol gambar kunci inggris, mobilnya masuk, dilayani, dan keluar sendiri.
 - Tidak ada penalti, dan tidak ada setelan yang harus dibaca.
+- Balapan terakhir di peta ada di **Sirkuit Karang**, sirkuit di atas laut dengan tikungan miring.
 - Selesai balapan mobilnya naik podium. Bintang, misi, stiker, dan balapan menaikkan level.
 - Gambar mobil di bawah peta kecil menunjukkan ban dan bodi. Mobilnya tidak jadi lambat. Dibetulkan lewat servis di bengkel.
 - Batas waktu main tetap berlaku.
@@ -38,7 +39,7 @@ Pencet **Balapan** di beranda. Petanya bergambar: 12 balapan, dan tiap tiga bala
 Pilih **Mode Dewasa** di layar pertama, lalu pencet **BALAPAN**. Isinya delapan: Karier, Kejuaraan, Liga, Balapan bebas, Kejar waktu, Mode lain, Sekolah balap, dan Rekor waktu.
 
 - **Garis balap** di aspal: hijau gas, kuning pelan sedikit, merah rem. Bisa dibuat penuh, di tikungan saja, atau mati. Garisnya dihitung dari lengkungan jalan, kecepatan idealnya dari kemampuan mobil yang dipakai.
-- **12 sirkuit**, 1,2 sampai 8,9 km, masing-masing bisa dua arah.
+- **13 sirkuit**, 1,2 sampai 8,9 km, masing-masing bisa dua arah. Yang paling baru **Sirkuit Karang**, sirkuit khusus balapan di atas laut: tikungan mangkuk yang miring, turunan corkscrew, dan area kerikil yang bikin mobil pelan kalau melebar.
 - **Karier** 5 seri, 20 balapan. Emas 3 poin, perak 2, perunggu 1. Butuh 6 poin untuk membuka seri berikutnya.
 - **Kejuaraan** 5 piala, tiap piala 3 atau 4 balapan dengan poin 10, 7, 5, 3, 2, 1.
 - **Cuaca:** cerah, hujan, atau hujan turun di tengah balapan. Aspal basah bikin rem lebih jauh, dan genangan bikin mobil melayang sebentar.
@@ -53,6 +54,8 @@ Pilih **Mode Dewasa** di layar pertama, lalu pencet **BALAPAN**. Isinya delapan:
 - **Energi rem:** ngerem dari laju tinggi mengisi nitro. Lingkaran nitronya jadi hijau.
 - **Lawan punya taktik:** nutup sisi dalam, nyerang setelah nebeng angin, dan bisa kepancing salah ngerem kalau ditempel terus.
 - **Bendera:** hijau start, putih lap terakhir, kotak-kotak finis, hitam putih peringatan batas lintasan. Kuning berarti ada mobil mutar di depan: jangan nyalip, penaltinya 3 detik. Biru berarti ada yang mau lewat satu putaran: kasih jalan.
+- **Start curian:** matikan **Start otomatis** di Bantuan. Tahan GAS dan REM bareng, lalu lepas REM waktu GAS muncul. Jalan duluan kena 5 detik. Lawan juga kadang kecurian start.
+- **Safety car:** di balapan panjang, kalau ada mobil mutar, safety car masuk. Semua mobil baris di belakangnya, tidak boleh nyalip, lalu gas lagi waktu bendera hijau.
 - **Liga:** lawannya dipilih yang nilainya mirip. Menang lawan yang lebih kuat menambah nilai lebih banyak. Pangkatnya Perunggu, Perak, Emas, Platinum, Berlian, lalu Juara. Semua lawannya buatan game.
 - **Kejar waktu** sendirian, lap sepuasnya. **Papan waktu** membandingkan rekor dengan 8 lawan buatan game, dan disimpan di HP masing-masing.
 - Ban aus dan bodi rusak mengurangi cengkeraman dan tenaga sedikit. Servis di halaman persiapan balapan atau di bengkel.
@@ -89,6 +92,7 @@ Pencet tombol gambar kamera film di kiri atas untuk ganti pandangan: dari belaka
 - Bodi yang rusak kelihatan penyok. Di mode Anak penyoknya setengah dari mode Dewasa.
 - Tiap balapan ada penonton di dekat garis start dan di beberapa tikungan. Mereka loncat dan sorak waktu ada mobil lewat.
 - Makin banyak putaran, garis balapnya makin gelap oleh karet ban. Di mode Dewasa jalurnya jadi sedikit lebih nempel.
+- Di trotoar kota dan halaman desa ada orang jalan-jalan. Bajunya beda tiap daerah, dan waktu hujan mereka pakai payung. Pencet klakson, mereka melambai. Mereka tidak pernah ada di jalan dan tidak bisa ketabrak: kalau mobil naik trotoar, mereka minggir sendiri.
 - Waktu pelan kedengaran burung, jangkrik, kodok, dan ombak, tergantung tempat dan jamnya.
 - HP bergetar pelan di jalan kasar dan waktu ban terkunci. Getar, kaca spion, dan suara angin diatur di Pengaturan. Suara angin bawaannya mati.
 
