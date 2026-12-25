@@ -118,7 +118,7 @@ Mobil formula dan gokart juga bisa dibeli di garasi.
 
 ## Mutu gambar
 
-Diatur di Pengaturan, bagian **Gambar**. Bawaannya **Otomatis**: naik turun sendiri menurut kelancaran di HP itu, dari Paling ringan sampai Bagus. **Paling bagus** cuma jalan kalau dipilih sendiri, dan butuh HP kencang.
+Diatur di Pengaturan, bagian **Gambar**. Bawaannya **Otomatis**: naik turun sendiri menurut kelancaran di HP itu, dari Paling ringan sampai Bagus. **Paling bagus** dan **Ultra** cuma jalan kalau dipilih sendiri. Paling bagus butuh HP kencang, Ultra butuh HP kelas atas atau komputer.
 
 | Teknik | Mulai dari mutu |
 |---|---|
@@ -134,13 +134,19 @@ Diatur di Pengaturan, bagian **Gambar**. Bawaannya **Otomatis**: naik turun send
 | Jendela dan kusen gedung benar-benar masuk dan menonjol (parallax occlusion) | Bagus |
 | Bayangan bertingkat (cascaded shadow maps): pohon dan gedung jauh ikut punya bayangan | Bagus |
 | Riak air di sekitar mobil dan cincin tetes hujan (ripple simulation) | Bagus |
+| Bekas ban yang tenggelam di salju dan pasir, lalu pelan-pelan tertutup lagi. Di mutu lain cukup garis tipis | Bagus |
 | Asap dan debu tebal yang kena cahaya matahari (volumetric smoke) | Bagus |
 | Udara panas di belakang knalpot dan di kaki langit gurun (heat haze) | Bagus |
 | Ambient occlusion, sinar matahari menembus kabut (god rays), pantulan di air laut | Paling bagus |
 | Pantulan sekitar yang ikut bergerak di bodi, kaca, dan genangan (dynamic reflections) | Paling bagus |
+| Ruangan di balik jendela gedung (interior mapping): ada sofa, lukisan, tanaman, dan gorden, dan malam hari lampunya menyala | Paling bagus |
 | Blur gerak per benda: jalan dan pohon kabur waktu ngebut, mobil sendiri tetap tajam | Paling bagus |
+| Aspal basah memantulkan gedung dan mobil (screen space reflections) | Ultra |
+| Awan tiga dimensi yang diam-diam dihitung sedikit demi sedikit (volumetric clouds) | Ultra |
+| Cahaya pantul: tembok merah memerahkan trotoar di depannya, etalase menerangi jalan malam hari (global illumination) | Ultra |
+| Latar kabur di mode foto seperti lensa kamera (depth of field), diatur tombol ketiga di mode foto | semua |
 
-Di **Bagus** dan **Paling bagus** semua efeknya tetap nyala. Kalau HP tidak kuat, dunianya digambar sedikit lebih kecil, lalu dibesarkan dan ditajamkan lagi. Sasarannya 40 gambar sedetik. Tombol dan tulisan tetap setajam biasa.
+Di **Bagus**, **Paling bagus**, dan **Ultra** semua efeknya tetap nyala. Kalau HP tidak kuat, dunianya digambar sedikit lebih kecil, lalu dibesarkan dan ditajamkan lagi. Sasarannya 40 gambar sedetik. Tombol dan tulisan tetap setajam biasa.
 
 Kalau HP menolak salah satu cara ini, gamenya ketahuan sendiri waktu dibuka dan balik ke gambar biasa.
 
@@ -203,7 +209,7 @@ Buka link di atas di semua HP, pencet **Bareng**, lalu pencet 3 gambar yang sama
 Buka Pengaturan, bagian **Gambar**, lalu cek baris **Mutu gambar**.
 
 - **Otomatis** (bawaan): game mengukur kelancaran di HP itu, lalu menurunkan atau menaikkan mutu gambarnya sendiri. Waktu balapan mutunya cuma bisa turun, tidak naik.
-- **Paling ringan** sampai **Paling bagus**: mutunya dikunci di pilihan itu. Di dua yang paling bagus, ketajamannya menyesuaikan sendiri. Kalau masih patah-patah, pilih yang lebih ringan atau balik ke Otomatis.
+- **Paling ringan** sampai **Ultra**: mutunya dikunci di pilihan itu. Mulai dari Bagus, ketajamannya menyesuaikan sendiri. Kalau masih patah-patah, pilih yang lebih ringan atau balik ke Otomatis.
 - **Angka kelancaran**: menampilkan jumlah gambar per detik di bawah layar. Baris keduanya menunjukkan bagian gambar mana yang paling berat di HP itu, kalau GPU-nya bisa diukur.
 - **Tes HP**: pilihan ketiga di baris Angka kelancaran. Tutup pengaturannya dan jalan biasa selama 12 detik. Tiap bagian gambar dimatikan bergantian, lalu hasilnya muncul di bawah layar. Dari situ kelihatan apa yang berat di HP itu.
 

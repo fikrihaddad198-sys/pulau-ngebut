@@ -217,14 +217,43 @@ ubah('tonemapping_pars_fragment',[['color *= toneMappingExposure / 0.6;','color=
 // tingkatnya ikut jadi kunci program, supaya bahan disusun ulang waktu tingkatnya diganti
 T.Material.prototype.customProgramCacheKey=function(){return EF+this.onBeforeCompile.toString()};
 export const kunci=k=>k+'e'+EF;
-export function aturTingkat(n){n=mati?0:clamp(n|0,0,4);if(n===EF&&susun.sudah)return false;EF=n;susun.sudah=1;susun();return true}
+export function aturTingkat(n){n=mati?0:clamp(n|0,0,5);if(n===EF&&susun.sudah)return false;EF=n;susun.sudah=1;susun();return true}
 export function matikan(){mati=true;try{localStorage.setItem('pn-cahaya','0')}catch(e){}return aturTingkat(0)}
 // ---------- penanda bahan ----------
 export const def=(m,o)=>{m.defines={...(m.defines||{}),...o};m.needsUpdate=true;return m},f2=v=>v.toFixed(2);
 const isiFoto=(m,L,cari)=>{const f=m.onBeforeCompile;m.onBeforeCompile=function(s,r){f.call(m,s,r);for(const[u,k]of L)s.uniforms[u]=FT[k];s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n#if PN_EF>2\n'+L.map(([u])=>'uniform sampler2D '+u+';').join('')+'\n#endif\n');cari?.(s)};return m};
-export const tepi=(m,k=1)=>def(m,{PN_RIM:f2(k)}),/* cat dan kaca mobil: v = (cat, kaca), ada serpihan logam kalau vO tersedia */cat=(m,v,serpih,kotor='0.')=>def(m,{PN_CAT:v,pnKt:kotor,...(serpih?{PN_SERPIH:''}:{})}),angin=(m,k)=>def(m,{PN_ANGIN:k}),tembus=(m,k=1,w='1.,1.,1.')=>def(m,{PN_SSS:f2(k),PN_SSSW:w}),aspalkan=m=>isiFoto(def(m,{PN_ASPAL:''}),[['pnFp','pasir']]),
-// jenis tanah ditebak dari warnanya: rumput, pasir, kelopak dan daun jatuh, batu di lereng
-tanahkan=m=>isiFoto(def(m,{PN_TANAH:''}),[['pnFr','rumput'],['pnFp','pasir'],['pnFb','batu'],['pnFd','daun']],s=>{s.vertexShader=s.vertexShader.replace('void main() {',`
+// bingkai sebelumnya, dibaca pantulan layar. Diisi efek.js
+export const LAYAR={w:{value:null},d:{value:null},m:{value:new T.Matrix4},n:{value:new T.Vector4}};
+const SSR=`
+#if PN_EF>4
+uniform sampler2D pnLw,pnLd;uniform mat4 pnLm;uniform vec4 pnLn;
+/* pantulan layar: garis pantulnya ditelusuri di gambar bingkai sebelumnya sampai kena benda. ks = kekasaran, makin kasar dan makin jauh makin kabur */
+vec4 pnSsr(vec3 p,vec3 r,float ks){float t=.10+.012*length(p-cameraPosition),dt=t*1.5,j=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584)))),t0=0.,ada=0.;t+=dt*j*.8;vec2 u=vec2(0.);
+for(int i=0;i<22;i++){vec4 q=pnLm*vec4(p+r*t,1.);if(q.w<.1)break;u=q.xy/q.w*.5+.5;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)break;float d=q.w-pnLn.x/(textureLod(pnLd,u,0.).r+pnLn.y);if(d>0.&&d<dt*1.5+.3){ada=1.;break;}t0=t;dt*=1.24;t+=dt;}
+if(ada<.5)return vec4(0.);float a=t0,b=t;for(int i=0;i<4;i++){float m=(a+b)*.5;vec4 q=pnLm*vec4(p+r*m,1.);u=q.xy/q.w*.5+.5;if(q.w>pnLn.x/(textureLod(pnLd,u,0.).r+pnLn.y))b=m;else a=m;}
+vec2 e=min(u,1.-u);float w=smoothstep(0.,.10,e.x)*smoothstep(0.,.07,e.y),s=ks*min(.030,.003+b*.0014);vec3 c=vec3(0.);for(int i=0;i<6;i++){float f=float(i),n=(f+j)*2.39996;c+=textureLod(pnLw,clamp(u+vec2(cos(n)*.6,sin(n)*1.5)*s*sqrt(f/6.),.002,.998),0.).rgb;}return vec4(c/6.,w);}
+#endif
+void main() {`,SSRA=`#include <dithering_fragment>
+#if PN_EF>4
+if(pnLn.z>0.){vec3 v=normalize(vViewPosition),n=normalize(mix(viewMatrix[1].xyz,normal,.30+.70*pnGn));float nv=saturate(dot(n,v)),ba=pnU[5].y,F=pow(1.-nv,5.),k=mix(mix(F*.24,.05+.80*F,ba),.06+.94*F,pnGn);if(k>.014&&dot(normal,viewMatrix[1].xyz)>.8){vec3 r=reflect(-v,n)*mat3(viewMatrix);/* aspal kering kasar: arah pantulnya diacak sedikit, jadi tepinya lembut */float kr=(1.-ba)*(1.-pnGn);r+=(fract(sin(vec3(dot(gl_FragCoord.xy,vec2(12.9898,78.233)),dot(gl_FragCoord.xy,vec2(39.346,11.135)),dot(gl_FragCoord.xy,vec2(73.156,52.235))))*43758.5453)-.5)*vec3(.20,.13,.20)*kr;r=normalize(r);r.y=max(r.y,.012);vec4 h=pnSsr(pnW,r,mix(1.,.05,max(pnGn,ba*.55)));gl_FragColor.rgb=mix(gl_FragColor.rgb,h.rgb,k*h.a*pnLn.z);}}
+#endif`;
+const RUANG=`
+/* ruangan di balik jendela (interior mapping): tiap jendela punya kamar sendiri. Garis pandang diteruskan masuk sampai kena dinding, lantai, atau langit-langit, jadi isinya bergeser waktu mobil lewat */
+float pnRg=0.;vec3 pnRc=vec3(1.);
+#if PN_EF>3&&defined(USE_NORMALMAP)&&defined(PN_RUANG)
+{float jr=length(vViewPosition),kr=1.-smoothstep(62.,100.,jr);if(kr>.01&&textureGrad(normalMap,pnPu,pnDx,pnDy).a<.36){vec3 P=-vViewPosition,E=P/jr,a=dFdx(P),b=dFdy(P),N=normalize(cross(a,b)),a2=cross(b,N),b2=cross(N,a);float dt=dot(a,a2);if(abs(dt)>1e-12&&-dot(E,N)>.05){vec3 gu=(a2*pnDx.x+b2*pnDy.x)/dt,gv=(a2*pnDx.y+b2*pnDy.y)/dt;float lu=length(gu),lv=length(gv);vec2 nc=vec2(PN_RUANG),q=pnPu*nc,id=floor(q),W=1./(nc*vec2(lu,lv));vec2 l=(q-id)*W;vec3 rd=vec3(dot(E,gu)/lu,dot(E,gv)/lv,-dot(E,N));float D=min(4.2,W.x*1.25);
+vec2 t2=mix(l,W-l,step(0.,rd.xy))/max(abs(rd.xy),vec2(1e-4));float tz=D/rd.z,t=min(tz,min(t2.x,t2.y));vec3 h=vec3(l,0.)+rd*t,r=fract(sin(vec3(dot(id,vec2(127.1,311.7)),dot(id,vec2(269.5,183.3)),dot(id,vec2(71.7,419.2))))*43758.5453);
+vec3 dd=mix(vec3(.93,.86,.74),.62+.38*cos(6.2832*(r.x+vec3(0.,.33,.67))),.55),c=dd*.84;vec2 n=h.xy/W;
+if(t==tz){c=dd;/* lukisan dan lemari di dinding belakang */vec2 e=abs(n-vec2(.5+(r.y-.5)*.36,.64));if(e.x<.15&&e.y<.13)c=e.x<.125&&e.y<.105?mix(vec3(.25,.55,.80),vec3(.95,.75,.35),step(.5,r.z)*smoothstep(.55,.72,n.y)+.2*r.x):vec3(.30,.20,.13);if(n.y<.40&&abs(n.x-.22-.56*r.z)<.20)c=mix(vec3(.45,.28,.16),vec3(.75,.30,.28),step(.5,r.y))*(.86+.14*step(.5,fract(n.y*7.)));}
+else if(t==t2.y){c=rd.y<0.?mix(vec3(.55,.37,.22),vec3(.45,.47,.52),step(.6,r.y))*(.86+.14*step(.5,fract(h.z*2.6))):vec3(.92);}
+/* perabot di tengah ruangan: bidang tegak di separuh kedalaman */float tm=D*.52/rd.z;if(tm<t){vec2 f=(l+rd.xy*tm)/W,g=f-vec2(.28+.44*r.x,0.);vec3 w=.5+.5*cos(6.2832*(r.z+vec3(.1,.4,.6)));if(f.y<.30&&abs(g.x)<.23)c=w*(f.y>.17&&abs(g.x)<.17?.62:.85);/* sofa */else if(r.y>.62){vec2 u=g-vec2(.33-.66*step(.5,r.x),.0);if(abs(u.x)<.045&&f.y<.20)c=vec3(.72,.40,.25);else if(length((u-vec2(0.,.33))*vec2(1.,.75))<.115)c=vec3(.20,.52,.22);}/* tanaman */t=tm;}
+/* gorden di sisi jendela */if(r.y<.55){float x=abs(fract(q.x)-.5),y=fract(q.x*22.);if(x>PN_GORDEN){c=(.55+.45*cos(6.2832*(r.y*1.8+vec3(0.,.3,.6))))*(.70+.30*abs(y*2.-1.));t=0.;}}
+pnRg=kr;pnRc=c;/* siang: makin dalam makin gelap */float z=rd.z*t;diffuseColor.rgb=mix(diffuseColor.rgb,c*(.10+.50*exp(-z*.42))+vec3(.035,.055,.075)*(.6+.8*smoothstep(.3,.7,fract((q.x+q.y*.5)*.5))),.88*kr);}}}
+#endif
+`;
+export const tepi=(m,k=1)=>def(m,{PN_RIM:f2(k)}),/* cat dan kaca mobil: v = (cat, kaca), ada serpihan logam kalau vO tersedia */cat=(m,v,serpih,kotor='0.')=>def(m,{PN_CAT:v,pnKt:kotor,...(serpih?{PN_SERPIH:''}:{})}),angin=(m,k)=>def(m,{PN_ANGIN:k}),tembus=(m,k=1,w='1.,1.,1.')=>def(m,{PN_SSS:f2(k),PN_SSSW:w}),aspalkan=m=>isiFoto(def(m,{PN_ASPAL:''}),[['pnFp','pasir']],s=>{Object.assign(s.uniforms,{pnLw:LAYAR.w,pnLd:LAYAR.d,pnLm:LAYAR.m,pnLn:LAYAR.n});s.fragmentShader=s.fragmentShader.replace('void main() {',SSR).replace('#include <dithering_fragment>',SSRA)}),
+JEJAK={value:null},// jenis tanah ditebak dari warnanya: rumput, pasir, kelopak dan daun jatuh, batu di lereng
+tanahkan=m=>isiFoto(def(m,{PN_TANAH:''}),[['pnFr','rumput'],['pnFp','pasir'],['pnFb','batu'],['pnFd','daun']],s=>{s.uniforms.pnJj=JEJAK;s.vertexShader=s.vertexShader.replace('void main() {',`
 #if PN_EF>2
 varying vec4 vJt;varying float vTr;
 #endif
@@ -233,7 +262,7 @@ void main() {`).replace('#include <color_vertex>',`#include <color_vertex>
 {vec3 c=color.rgb;float g=max(c.g,.002),r=smoothstep(1.12,1.55,g/max(c.r,.8*c.b)),b=smoothstep(.93,.80,normal.y),d=smoothstep(1.35,1.6,c.r/g)*smoothstep(.72,.9,c.b/g),s=smoothstep(.62,.8,min(c.r,min(c.g,c.b)));vJt=vec4(r,1.-s*.55,b,d)*vec4(1.-b,1.,1.,(1.-b)*(1.-r));float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));vTr=smoothstep(.71,.742,mn/max(mx,.01))*smoothstep(.54,.60,mx)*smoothstep(.74,.68,mx)*smoothstep(.93,.97,normal.y);/* trotoar cuma di kota, di tengah pulau */vec2 wk=(modelMatrix*vec4(position,1.)).xz;vTr*=step(dot(wk,wk),1.6e5);vJt*=1.-vTr;}
 #endif`);s.fragmentShader=s.fragmentShader.replace('void main() {',`
 #if PN_EF>2
-varying vec4 vJt;varying float vTr;
+varying vec4 vJt;varying float vTr;uniform sampler2D pnJj;
 vec3 pnFoto(sampler2D t,vec2 p,vec2 x,vec2 y){return textureGrad(t,p,x,y).rgb-.5;}
 #endif
 void main() {`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
@@ -247,9 +276,10 @@ if(vJt.x>.03){vec3 q=pnFoto(pnFr,p*.17,x*.17,y*.17);f+=q*vJt.x;diffuseColor.rgb=
 if(wp>.03)f+=pnFoto(pnFp,p*.30,x*.30,y*.30)*wp*vJt.y;if(vJt.w>.03)f+=pnFoto(pnFd,p*.24,x*.24,y*.24)*vJt.w;
 if(vJt.z>.03){vec3 q=abs(normal*mat3(viewMatrix));vec2 u=q.x>q.z?pnW.zy:pnW.xy,ux=dFdx(u),uy=dFdy(u);f+=pnFoto(pnFb,u*.085,ux*.085,uy*.085)*1.25*vJt.z;}
 if(vTr>.03){/* trotoar: ubin beton disusun selang-seling, butirannya dari foto */vec2 q=p*vec2(.62,1.1),w=(abs(x)+abs(y))*vec2(.62,1.1)*.8+.014;q.x+=.5*mod(floor(q.y),2.);vec2 e=.5-abs(fract(q)-.5);float l=max((1.-smoothstep(.006,.010+w.x,e.x))*(1.-smoothstep(.12,.40,w.x)),(1.-smoothstep(.010,.018+w.y,e.y))*(1.-smoothstep(.12,.40,w.y)));float h=fract(sin(dot(floor(q),vec2(12.99,78.23)))*43758.5);f+=(pnFoto(pnFp,p*.45,x*.45,y*.45)*.55+vec3((h-.5)*.16*(1.-smoothstep(.2,.5,w.x)),0.,0.)-vec3(l*.42,0.,0.))*vTr;}
-diffuseColor.rgb*=max(0.,1.+f.r*1.30*j);normal=normalize(normal+(viewMatrix[0].xyz*f.g+viewMatrix[2].xyz*f.b)*1.5*j*pnU[6].y);}}
+diffuseColor.rgb*=max(0.,1.+f.r*1.30*j);normal=normalize(normal+(viewMatrix[0].xyz*f.g+viewMatrix[2].xyz*f.b)*1.5*j*pnU[6].y);
+/* bekas ban: tenggelam di salju dan pasir, rebah di rumput */if(pnU[15].w>0.&&d<48.){vec2 q=abs(p-pnU[15].xy);float m=max(q.x,q.y)*pnU[15].z*2.,k=(1.-smoothstep(.86,.98,m))*(1.-smoothstep(30.,48.,d))*pnU[15].w*(wp+.42*vJt.x);if(k>.01){vec2 u=p*pnU[15].z,v=(pnW-cameraPosition).xz/max(.8,cameraPosition.y-pnW.y);vec2 xx=x*pnU[15].z,yy=y*pnU[15].z;float c0=textureGrad(pnJj,u,xx,yy).r;/* sedikit parallax: dasar alurnya kelihatan lebih rendah */u+=v*c0*.055*pnU[15].z*wp;const float e=1.5/1024.;vec4 c=textureGrad(pnJj,u,xx,yy),x1=textureGrad(pnJj,u+vec2(e,0.),xx,yy),x0=textureGrad(pnJj,u-vec2(e,0.),xx,yy),z1=textureGrad(pnJj,u+vec2(0.,e),xx,yy),z0=textureGrad(pnJj,u-vec2(0.,e),xx,yy);vec2 g=vec2(x1.g-x0.g,z1.g-z0.g)*.55-vec2(x1.r-x0.r,z1.r-z0.r);normal=normalize(normal-(viewMatrix[0].xyz*g.x+viewMatrix[2].xyz*g.y)*k*1.15);float s=smoothstep(.62,.8,min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)));diffuseColor.rgb*=1.-k*c.r*mix(vec3(.46,.48,.48),vec3(.50,.38,.20),s);diffuseColor.rgb*=1.+k*c.g*.16;}}}}
 #endif`)}),// tembok gedung timbul (parallax occlusion mapping): garis pandang ditelusuri masuk ke tembok sampai kena, jadi jendelanya benar-benar masuk dan kusennya menonjol
-timbul=(m,d)=>{def(m,{PN_TIMBUL:d.toFixed(2)});const f=m.onBeforeCompile;m.onBeforeCompile=function(s,r){f.call(m,s,r);s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`
+timbul=(m,d,ru)=>{def(m,{PN_TIMBUL:d.toFixed(2),...(ru?{PN_RUANG:ru[0],PN_GORDEN:ru[1]}:{})});const f=m.onBeforeCompile;m.onBeforeCompile=function(s,r){f.call(m,s,r);s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`
 #if PN_EF>2&&defined(USE_NORMALMAP)
 vec2 pnPu=vMapUv,pnDx=dFdx(vMapUv),pnDy=dFdy(vMapUv);{float jr=length(vViewPosition),kd=PN_TIMBUL*(1.-smoothstep(38.,64.,jr));if(kd>.01){vec3 P=-vViewPosition,E=P/jr,a=dFdx(P),b=dFdy(P),N=normalize(cross(a,b)),a2=cross(b,N),b2=cross(N,a);float dt=dot(a,a2);if(abs(dt)>1e-12){vec3 gu=(a2*pnDx.x+b2*pnDy.x)/dt,gv=(a2*pnDx.y+b2*pnDy.y)/dt;vec2 K=vec2(dot(gu,E),dot(gv,E))/max(.34,-dot(E,N))*kd;
 float l1=length(pnDx),l2=length(pnDy),ld=log2(max(min(l1,l2),max(l1,l2)*.3)*512.+1e-6);float L=.93,st=.075,ht=0.;vec2 u=pnPu;for(int i=0;i<10;i++){L-=st;u=vMapUv+K*(.60-L);ht=textureLod(normalMap,u,ld).a;if(ht>=L)break;}
@@ -264,11 +294,13 @@ float lo=L,hi=L+st;for(int i=0;i<3;i++){float md=(lo+hi)*.5;if(textureLod(normal
 #undef texture2D
 #define texture2D(a,b) textureGrad(a,b,pnDx,pnDy)
 #endif
-#include <map_fragment>`).replace('#include <normal_fragment_maps>',`
+#include <map_fragment>
+${RUANG}`).replace('#include <normal_fragment_maps>',`
 #if PN_EF>2&&defined(USE_NORMALMAP)
 #define vNormalMapUv pnPu
 #endif
 #include <normal_fragment_maps>`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+/* malam: jendela yang lampunya nyala memperlihatkan isi kamarnya */totalEmissiveRadiance*=mix(vec3(1.),pnRc*1.35,pnRg);
 #if PN_EF>2&&defined(USE_NORMALMAP)
 #undef texture2D
 #define texture2D texture
