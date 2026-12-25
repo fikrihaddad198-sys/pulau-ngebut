@@ -166,11 +166,40 @@ Pencet tombol gambar kamera film di kiri atas untuk ganti pandangan: dari belaka
 - Waktu pelan kedengaran burung, jangkrik, kodok, dan ombak, tergantung tempat dan jamnya.
 - HP bergetar pelan di jalan kasar dan waktu ban terkunci. Getar, kaca spion, dan suara angin diatur di Pengaturan. Suara angin bawaannya mati.
 
+## Kelas dan merek mobil
+
+Ada 57 kendaraan, dibagi empat kelas menurut top speed standarnya. Di garasi urutannya selalu dari kiri ke kanan, pelan ke kencang.
+
+| Kelas | Top speed standar | Jumlah | Contoh |
+|---|---|---|---|
+| Common | 122 sampai 150 km/jam | 22 | Aurore Petit, Kansa Nana, Bison Ranch, truk, taksi |
+| Rare | 150 sampai 161 km/jam | 19 | Steinberg Gipfel, Bison Twister, Hoshi Tsuru, reli, polisi |
+| Epic | 166 sampai 176 km/jam | 9 | Kansa Raijin, Vogel Elster, Steinberg Falke, Tempesta Lama, Hanbit Byeol |
+| Legend | 180 sampai 188 km/jam | 7 | Fulmine Sovrana, Norrland Storm, Nusa Cakra, Aurore Nuit |
+
+- Pencet tombol kotak empat di garasi buat lihat semua mobil sekaligus, lalu geser dengan jari. Pencet mobilnya buat dilihat di garasi.
+- Dua belas mereknya karangan sendiri, bukan merek asli: Aurore, Nusa, Kansa, Hoshi, Hanbit, Norrland, Bison, Vogel, Steinberg, Wolfe, Fulmine, dan Tempesta. Tiap merek punya tanda khas, misalnya Aurore matahari terbit, Fulmine kilat, Steinberg puncak gunung, dan Nusa motif parang.
+- Jenisnya hatchback, MPV, sedan, wagon, pikap, SUV, coupe, muscle, atap buka, mobil listrik, dan supercar. Semua bisa dipasangi bodykit, sayap, dan upgrade lain.
+
+## Racikan mesin
+
+Di mode Dewasa: **Garasi**, **Setelan**, lalu **Racikan**. Ada lima angka yang bisa diputar: tekanan turbo, kompresi, campuran bensin, waktu api, dan noken as.
+
+- Tiap mesin punya titik pasnya sendiri, dan lima angka itu saling mempengaruhi. Turbo dinaikkan, kompresinya harus turun, bensinnya harus lebih kaya, dan apinya harus lebih mundur.
+- Sesudah diubah, pencet **Tes dyno**. Grafik tenaganya digambar lagi, nilainya keluar (pabrik 50, pas 100), dan montirnya bilang bagian mana yang paling salah.
+- Common yang pas bisa menyamai Epic standar, dan Rare yang pas bisa menyamai Legend standar. Legend yang pas tetap paling kencang.
+- Racikan yang salah bikin tenaga turun dan mesin gampang panas. Kalau kepanasan mobilnya pelan sebentar, tapi tidak pernah rusak.
+- Racikan yang kaya bensin dan turbonya tinggi lebih boros.
+- Tiga tempat simpan, A, B, dan C, buat tiap mobil. Tombol panah balik mengembalikan ke racikan pabrik.
+- Mobil listrik punya lima angka sendiri: arus, tegangan, suhu baterai, sudut fasa, dan medan motor.
+
+Di mode Anak semua itu diganti satu tombol bergambar **montir** di garasi. Tiap dipanggil mesinnya makin pas, sampai tiga bintang.
+
 ## Garasi dan drift
 
 Bintang dipakai di garasi untuk mesin (top speed), turbo (akselerasi), transmisi (gigi lebih banyak, opernya lebih cepat), kaki-kaki (handling), bodykit, rem, sayap, tinggi mobil, ban, velg, gambar, lampu, kaca film, klakson, dan knalpot. Tiap knalpot punya bentuk dan suara sendiri. Tiga batang di atas mobil menunjukkan kemampuannya.
 
-Di mode Dewasa ada halaman **Setelan** dengan dua bagian. Kaki-kaki: sayap, sebaran berat, suspensi, pembagian rem, dan tekanan ban. Mesin: gigi, ECU, dan gardan, lengkap dengan grafik tenaga kuda dan torsinya.
+Di mode Dewasa ada halaman **Setelan** dengan tiga bagian. Kaki-kaki: sayap, sebaran berat, suspensi, pembagian rem, dan tekanan ban. Mesin: gigi, ECU, dan gardan, lengkap dengan grafik tenaga kuda dan torsinya. Racikan: lihat di atas.
 
 Di mode Anak halaman itu diganti **Gaya**: empat gambar, yaitu biasa, nempel, ngepot, dan ngebut. Gratis dan bisa diganti kapan saja.
 
@@ -194,7 +223,7 @@ Berhentikan mobil waktu jalan bebas, lalu pencet tombol kuning gambar kamera. Ge
 
 - **Mode Anak:** satu tugas bergambar per hari, tombolnya gambar kado di beranda. Hadiahnya 50 bintang, dan kado ketujuh 200 bintang. Hari yang terlewat tidak mengurangi apa-apa.
 - **Mode Dewasa:** tiga tantangan harian dan satu mingguan, ada di tombol **Tantangan**.
-- **Koleksi mobil:** 30 kendaraan dibagi 5 kelompok. Kelompok yang lengkap ada hadiahnya.
+- **Koleksi mobil:** 57 kendaraan dibagi 9 kelompok. Kelompok yang lengkap ada hadiahnya.
 
 ## Kereta dan palang pintu
 

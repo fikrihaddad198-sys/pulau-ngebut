@@ -46,7 +46,7 @@ function pencet(i){if(!buka1(i)){X.A.S.gagal();bic('p_kunci');const e=document.q
 // ---------- balapan ----------
 // PL = piala yang sedang dijalani: tiga balapan berurutan, poinnya dijumlah
 let PL=null,NW=0,bint=[];
-const LAWAN=[['dino',3],['eskrim',-1],['hiu',5],['polisi',-1],['monster',1],['taksi',-1],['damkar',-1],['roket',7],['cabrio',2],['bus',-1],['otot',0],['mini',8]],POIN=[5,3,2,1];
+const LAWAN=[['dino',3],['eskrim',-1],['hiu',5],['polisi',-1],['monster',1],['taksi',-1],['damkar',-1],['roket',7],['cabrio',2],['bus',-1],['otot',0],['mini',8],['petit',5],['lama',3],['banteng',2],['raijin',7]],POIN=[5,3,2,1];
 function mulai(n,lap){const q=PETA[n],x=X.x();NW=n;let s=(PL?PL.i*7:n*5)+3;const L=[];while(L.length<3){s=(s*16807+11)%2147483647;const k=LAWAN[s%LAWAN.length];if(k[0]!=x.mobil&&!L.some(l=>l[0]==k[0]))L.push(k)}
  DW.mulai({jenis:'anak',anak:KAIL,id:q.id,balik:!!q.balik,lap,jam:q.jam,c:q.c||0,lawan:3,L:L.map(([t,w],i)=>({i,nm:'',w,tipe:t,kuat:i/2}))});if(!DW.B)return;const c=x.suaraG;if((c.garis||0)<3){c.garis=(c.garis||0)+1;DW.B.t=-7.4;DW.B.nungg=1;X.A.bicara('p_garis').then(d=>{const b=DW.B;if(b&&b.nungg&&(!d||d<3.6))b.t=Math.max(b.t,d?-3.4-Math.max(0,d-(b.t+7.4)):-3.4)})}
  pasangBintang();$('kGa').classList.add('ajk2');setTimeout(()=>$('kGa').classList.remove('ajk2'),9000)}

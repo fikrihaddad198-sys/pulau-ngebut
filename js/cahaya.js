@@ -182,7 +182,7 @@ float nv=saturate(dot(n,v)),F=(.04+.96*pow(1.-nv,5.))*kw;
 #if NUM_DIR_LIGHTS>0
 vec3 l=directionalLights[0].direction,h=normalize(l+v);vec3 sl=directionalLights[0].color*pnS*pnA*step(0.,dot(n,l));
 #ifdef PN_SERPIH
-if(ck.x>.01){/* ukuran serpihnya mengikuti jarak, jadi selalu sebesar satu dua piksel */float w=max(length(fwidth(vO)),.0008),lg=log2(w*.62),e=floor(lg);vec3 fl=vec3(0.);for(int i=0;i<2;i++){float z=exp2(e+float(i));vec3 c=floor(vO/z);vec3 q=fract(sin(vec3(dot(c,vec3(12.71,31.17,7.47)),dot(c,vec3(26.95,18.33,24.61)),dot(c,vec3(11.35,27.19,12.46))))*4375.8545);vec3 fn=normalize(n+(q-.5)*.95);float a=saturate(dot(fn,h)),b=saturate(dot(fn,normalize(v+viewMatrix[1].xyz)));fl+=((pow(a,150.)*2.7+pow(a,22.)*.10)*sl+pow(b,80.)*.42*pnU[2].rgb)*(i<1?1.-fract(lg):fract(lg))*step(.3,q.x);}
+if(ck.x>.01){/* ukuran serpihnya mengikuti jarak, jadi selalu sebesar satu dua piksel */float w=max(length(fwidth(vO)),.0008),lg=log2(w*.62),e=floor(lg);vec3 fl=vec3(0.);for(int i=0;i<2;i++){float z=exp2(e+float(i));vec3 c=floor(vO/z);vec3 q=fract(sin(vec3(dot(c,vec3(12.71,31.17,7.47)),dot(c,vec3(26.95,18.33,24.61)),dot(c,vec3(11.35,27.19,12.46))))*4375.8545);vec3 fn=normalize(n+(q-.5)*.95);float a=saturate(dot(fn,h)),b=saturate(dot(fn,normalize(v+viewMatrix[1].xyz)));fl+=((pow(a,150.)*1.8+pow(a,22.)*.09)*sl+pow(b,80.)*.34*pnU[2].rgb)*(i<1?1.-fract(lg):fract(lg))*step(.42,q.x);}
 reflectedLight.directSpecular+=fl*mix(vec3(1.),material.diffuseColor/max(.08,max(material.diffuseColor.r,max(material.diffuseColor.g,material.diffuseColor.b))),.72)*ck.x*(1.-pnKt);}
 #endif
 float nh=saturate(dot(n,h));reflectedLight.directSpecular+=sl*(pow(nh,1400.)*7.+pow(nh,180.)*.22)*kw*(1.-pnKt);
