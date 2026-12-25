@@ -20,14 +20,16 @@ Main di: https://fikrihaddad198-sys.github.io/pulau-ngebut/
 
 ## Jalan Pelangi: belajar warna dan berhitung
 
-Khusus mode Anak. Tiap 2 menit main bebas, mobilnya masuk sendiri ke jalan di atas awan. Lamanya sekitar satu menit, lalu balik ke tempat semula.
+Khusus mode Anak. Tiap 1 menit main, mobilnya masuk sendiri ke jalan di atas awan. Isinya 11 sampai 13 soal, sekitar satu menit, lalu balik ke tempat semula. Suara mesin dan jalanan mati selama belajar.
 
 - **Warna:** satu warna dikenalkan dulu, misalnya "Ini merah, kayak apel". Lalu ada dua gerbang, dan suaranya minta lewat salah satunya. Mobil berhenti sampai anaknya memilih, jadi tidak perlu buru-buru.
 - **Berhitung:** deretan apel, jeruk, atau bola di jalan. Tiap kena satu, suaranya menghitung. Nanti ditanya lagi lewat gerbang bergambar.
+- **Beruntun:** jawaban benar berturut-turut menyalakan api, dan bintangnya naik dari 2 sampai 5.
+- **Babak kilat:** empat soal terakhir lebih cepat, langitnya ganti warna, musiknya ngebut.
 - **Kalau salah** tidak ada hukuman. Suaranya menyebut warna yang dilewati, lalu ditanya lagi dengan bantuan.
 - **Naik sendiri:** warna baru masuk kalau yang lama sudah nempel. Warna dianggap hafal kalau 5 dari 6 jawaban terakhir benar tanpa bantuan.
-- **Tidak bisa dilewati:** pulang ke beranda atau menutup game tidak menghapus gilirannya. Balapan dan misi yang sedang jalan tidak dipotong.
-- **Rapor:** Pengaturan, bagian **Belajar**. Isinya warna yang sudah hafal, sampai berapa bisa berhitung, warna yang sering ketukar, dan perasaan yang sudah dikenal. Waktunya bisa diganti 2, 3, 5, atau 10 menit, atau dimatikan. Bagian ini dikunci soal hitungan.
+- **Tidak bisa dilewati:** pulang ke beranda atau menutup game tidak menghapus gilirannya. Balapan dan misi yang sedang jalan tidak dipotong, kuisnya menunggu sampai selesai.
+- **Rapor:** Pengaturan, bagian **Belajar**. Isinya warna yang sudah hafal, sampai berapa bisa berhitung, warna yang sering ketukar, dan perasaan yang sudah dikenal. Waktunya bisa diganti 1, 2, 3, 5, atau 10 menit, atau dimatikan. Bagian ini dikunci soal hitungan.
 
 ## Misi perasaan
 
@@ -53,7 +55,7 @@ Pencet **Balapan** di beranda. Petanya bergambar: 12 balapan, dan tiap tiga bala
 - Tidak ada penalti, dan tidak ada setelan yang harus dibaca.
 - Balapan terakhir di peta ada di **Sirkuit Karang**, sirkuit di atas laut dengan tikungan miring.
 - Selesai balapan mobilnya naik podium. Bintang, misi, stiker, dan balapan menaikkan level.
-- Gambar mobil di bawah peta kecil menunjukkan ban dan bodi. Mobilnya tidak jadi lambat. Dibetulkan lewat servis di bengkel.
+- Gambar mobil di bawah peta kecil menunjukkan ban dan bodi. Hijau masih bagus, kuning mulai aus, merah waktunya servis. Mobilnya tidak jadi lambat. Dibetulkan lewat servis di bengkel, sesudah itu hijau lagi.
 - Batas waktu main tetap berlaku.
 
 ## Mode Dewasa
@@ -169,6 +171,7 @@ Buka Pengaturan, bagian **Gambar**, lalu cek baris **Mutu gambar**.
 - Model mobil dasar: Car Concept, Khronos Group (CC BY 4.0), diubah
 - Suara pemandu: ElevenLabs (elevenlabs.io), suara "Lia", dibuat dengan akun gratis. Tidak untuk dipakai komersial
 - Suara ban selip: Kenney (CC0)
+- Suara turbo dan letupan knalpot: diolah dari SFX Kit by Wyzowl, Kenney Sci-fi Sounds, dan OpenGameArt lewat paket game-sound-effects (semuanya CC0)
 - three.js (MIT)
 - Server untuk saling menemukan: PeerServer Cloud milik PeerJS
 - Papan pesan umum untuk cadangan dan titipan: EMQX, HiveMQ, Eclipse Mosquitto

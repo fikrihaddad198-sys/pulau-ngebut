@@ -182,7 +182,7 @@ const WL=new Map;export function papan(id){if(!WL.has(id)){const J=SK.buka(id.re
 export function rusak(){const m=md();m.rs=Array.isArray(m.rs)?m.rs:[0,0,0,0];m.bn=Array.isArray(m.bn)?m.bn:[0,0,0,0];return Math.max(...m.rs)}
 export const aus=()=>{rusak();return md().bn.reduce((a,b)=>a+b,0)/4},parah=()=>{rusak();const r=md().rs;return clamp((r[0]*1.2+r[1]*.8+r[2]*.9+r[3]*.9)/2.2,0,1)};
 export const biayaServis=()=>{const f=.6+.4*Math.min(3,harga(X.x().mobil)/20000);return Math.round((aus()*700+parah()*1100)*f/10)*10};
-export function servis(){const x=X.x(),h=biayaServis();x.bintang=Math.max(0,x.bintang-h);const m=md();m.kt=0;m.rs=[0,0,0,0];m.bn=[0,0,0,0];m.oli=1;m.bb=1;kondisi();X.tampilB();X.simpan(true);return h}
+export function servis(){const x=X.x(),h=biayaServis();x.bintang=Math.max(0,x.bintang-h);const m=md();m.kt=0;m.rs=[0,0,0,0];m.bn=[0,0,0,0];m.oli=1;m.bb=1;/* ban baru: suhunya ikut balik normal */FS.setSuhu(60);kondisi();X.tampilB();X.simpan(true);return h}
 // ban aus dan badan rusak dipakai di sini: cengkraman, tenaga, dan kecepatan berkurang sedikit, mobil tidak pernah mati total
 export function pasang(){const s=X.setir;s.c0=s.cengkram;s.t0=s.tenaga;if(!B)aturBantuan();if(on)kondisi()}
 function kondisi(){const s=X.setir;if(!s.c0)return;rusak();const m=md(),a=aus(),r=m.rs;s.cengkram=s.c0*(1-.22*Math.pow(a,1.6))*(1-.05*(r[2]+r[3]))*(B?.pt?AT.gBan(B.ban,B.basah):1)*(B?.karet&&Math.abs(B.of)<1.5?1+.045*B.karet*(1-(B.basah||0)):1)*([1,1.012,1.022,.985][m.tinggi]??1)*(B?.pt?FS.gripSuhu(B.ban,B.basah):1)*(B?.J?.gk?B.J.gk[B.k]:1);s.gv=B?.pt?lerp(1,.86,B.basah):1;s.tenaga=s.t0*(1-.25*r[0])*FS.tenagaMode(B,m);s.bantu=(1-.14*r[0]-.05*r[1])*(1+(B?.07*B.slip:0))*FS.lajuMode(B,m);if(B?.slip>.2)s.tenaga*=1+.1*B.slip}
