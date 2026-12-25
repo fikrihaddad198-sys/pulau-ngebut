@@ -25,7 +25,7 @@ const tampil=()=>{$('c').style.filter=SAR[st.f][1]||'none';$('ftK').querySelecto
 export function buka(){const s=X.setir,D=s.D,r=(D.kotak?10.5:D.w>2?8.6:D.motor?4.6:D.rangka=='gokart'?4.4:6.6)*1.05,jam=W.kondisi.jam;st={a:s.arah+.62,b:.16,d:r,r,f:0,j:jam>.27&&jam<.74?0:jam>.74&&jam<.86||jam>.2&&jam<=.27?1:2,jam0:jam,h:D.kotak?1.5:D.w>2?1.35:.72,t:0};ptr.clear();X.layar('potret');X.kokpitMati();tampil();X.suara();X.A.S.klik()}
 export function tutup(){if(!st)return;W.kondisi.jam=st.jam0;st=null;X.R.toneMappingExposure=TRG;$('c').style.filter='';X.lompatKam();X.layar('hud')}
 export const beres=()=>{if(!st)return;W.kondisi.jam=st.jam0;st=null;X.R.toneMappingExposure=TRG;$('c').style.filter=''};
-const at=new T.Vector3,TRG=.82;
+const at=new T.Vector3,TRG=.68;
 export function kerja(dt,t,cam,px){const q=st;if(!q)return;q.t+=dt;const p=X.setir.p;if(cam.view?.enabled)cam.clearViewOffset();at.set(p.x,p.y+q.h,p.z);const c=Math.cos(q.b);cam.position.set(at.x+Math.sin(q.a)*c*q.d,at.y+Math.sin(q.b)*q.d,at.z+Math.cos(q.a)*c*q.d);const y=W.tanah(cam.position.x,cam.position.z)+.28;if(cam.position.y<y)cam.position.y=y;/* jalan layang dan jembatan: kamera tidak boleh di bawah lantainya */const l=X.setir.injak(cam.position.x,cam.position.y,cam.position.z,2.4);if(l.y>-90&&cam.position.y<l.y+.28)cam.position.y=l.y+.28;cam.up.set(0,1,0);cam.fov=44;cam.updateProjectionMatrix();cam.lookAt(at);W.kondisi.jam=JM[q.j];W.perbarui(dt,t,p.x,p.z,cam,{px,surya:p});X.lampu(p,X.mob().quaternion);/* malam: gambarnya diterangin sedikit supaya mobilnya kelihatan */X.R.toneMappingExposure=TRG*(1+1.25*W.kondisi.malam)}
 // ---------- jepret: gambar sekali di ukuran foto, lalu diberi warna dan bingkai ----------
 let sibuk=0;

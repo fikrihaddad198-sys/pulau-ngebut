@@ -1,7 +1,7 @@
 // Menjaga permainan tetap lancar. Kecepatan gambar diukur langsung di HP ini, lalu mutu gambar turun atau naik sendiri.
 // Anak tangga dari paling bagus ke paling ringan. g = mutu gambar, s = ketajaman, k = tepi layar kabur waktu ngebut
 export const TANGGA=[{g:2,s:1,k:1},{g:1,s:1,k:1},{g:1,s:1,k:0},{g:1,s:.86,k:0},{g:1,s:.72,k:0},{g:0,s:1.1,k:0},{g:0,s:.86,k:0},{g:-1,s:1.1,k:0}];
-export const NAMA={'-1':'Paling ringan',0:'Ringan',1:'Sedang',2:'Bagus'};
+export const NAMA={'-1':'Paling ringan',0:'Ringan',1:'Sedang',2:'Bagus',3:'Paling bagus'};
 let H=null,n=0,jm=0,js=0,telat=0,jelek=0,t0=0,jeda=2,berat=0,mulus=0,naikT=-1e9,dulu=null,jam=0,hz=60,hzL=[],hzN=0;
 export const info={fps:0,jelek:0,js:0,hz:60};
 const set=()=>H.set(),anak=()=>{const Z=set();return TANGGA[Z.tg]?Z.tg:2};

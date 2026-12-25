@@ -1,6 +1,7 @@
 // Orang di trotoar kota dan di depan rumah desa. Mereka cuma ada di luar jalan, minggir sendiri kalau mobil mendekat, dan tidak bisa ketabrak.
 // Semuanya satu benda berulang: baju, celana, topi, dan gerak kakinya dihitung di kartu gambar.
 import * as T from 'three';
+import * as CH from './cahaya.js';
 import * as W from './dunia.js';
 const clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp,C=c=>new T.Color(c);
 let KK=[],BY=null,X=null,O=[],AK=[],tP=0,ada=0;
@@ -38,7 +39,7 @@ if(aB.x>.5){float kaki=aB.x<2.5?1.:0.,sg=aB.x<1.5||aB.x>3.5?1.:-1.,an=sin(iA.x)*
 if(kaki>.5){float kn=max(0.,-cos(iA.x)*sg)*min(iA.y,1.6)*(abs(iB.y-13.)<.5?.35:.95);if(q.y<.46){float a=.46-q.y;q=vec3(q.x,.46-a*cos(kn)-q.z*sin(kn)*.3,q.z*cos(kn)-a*sin(kn));}}
 else{float w=aB.x>3.5?clamp(iA.z,0.,1.):clamp(iA.z-1.,0.,1.);if(aB.x>3.5&&iA.w>.5){an=-1.05;w=0.;}an=mix(an,0.,w)+.04*sin(uW*1.6+iA.x);float s2=aB.x>3.5?1.:-1.,az=s2*w*(2.55+.36*sin(uW*9.+iB.w*20.));vec3 pv=vec3(s2*.2,1.3,0.),r=q-pv;q=pv+vec3(r.x*cos(az)-r.y*sin(az),r.x*sin(az)+r.y*cos(az),r.z);}
 float y=q.y-py;q=vec3(q.x,py+y*cos(an)-q.z*sin(an),y*sin(an)+q.z*cos(an));transformed=q;}
-transformed.y+=abs(cos(iA.x))*min(iA.y,1.)*.035;transformed*=tm;`)};m.customProgramCacheKey=()=>'pejalan';return m}
+transformed.y+=abs(cos(iA.x))*min(iA.y,1.)*.035;transformed*=tm;`)};m.customProgramCacheKey=()=>CH.kunci('pejalan');return CH.tembus(CH.tepi(m,.7),.4,'1.,.62,.5')}
 // ---------- dandanan tiap daerah ----------
 const RB=['#1c1512','#2c1c12','#4a2f1c','#6b4425','#181a1f'],BJ=['#e2333b','#1f8fff','#ffc21a','#35c46a','#f4f6f8','#ff8a1f','#8b5be0','#ff7eb0','#18c3c9','#2f4d8a','#7fc8a9','#d9d2c4'],CL=['#2f3d55','#4a4f58','#6b5a45','#23304a','#8a7a62','#39424d'],PL=['#e7dfcf','#f4efe4','#c9b48c','#b56a4a','#5d7f86'],CR=['#ff6f61','#ffd23c','#42c6e8','#7bd66b','#ff9ecb'];
 function dandan(d,r){const p=a=>a[Math.floor(r()*a.length)],anak=r()<.24,o={sk:anak?.66+r()*.12:.94+r()*.12,kl:r()*r()*.95,kp:1,bw:11,ex:-1,baju:p(BJ),bwh:p(CL),topi:p(RB)};

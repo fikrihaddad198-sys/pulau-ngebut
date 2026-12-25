@@ -116,6 +116,20 @@ Mobil formula dan gokart juga bisa dibeli di garasi.
 - **Mobil bayangan:** mobil tembus pandang yang mengulang waktu terbaik sendiri. Ada di Kejar waktu, Reli, dan Nanjak gunung. Di Kejar waktu bisa diganti jadi bayangan lawan di papan waktu.
 
 
+## Mutu gambar
+
+Diatur di Pengaturan, bagian **Gambar**. Bawaannya **Otomatis**: naik turun sendiri menurut kelancaran di HP itu, dari Paling ringan sampai Bagus. **Paling bagus** cuma jalan kalau dipilih sendiri, dan butuh HP kencang.
+
+| Teknik | Mulai dari mutu |
+|---|---|
+| ACES filmic tone mapping | semua |
+| Kabut volumetrik, cahaya tepi (fresnel), daun tembus cahaya (subsurface) | Ringan |
+| Noise prosedural, normal map dan roughness map tanah dan aspal, genangan hujan, kaustik air, bayangan awan, lantai garasi memantul | Sedang |
+| Bloom dari benda yang menyala, bayangan lembut yang makin jauh makin kabur, normal map gedung | Bagus |
+| Ambient occlusion, sinar matahari menembus kabut (god rays), pantulan di air laut | Paling bagus |
+
+Kalau HP menolak salah satu cara ini, gamenya ketahuan sendiri waktu dibuka dan balik ke gambar biasa.
+
 ## Kamera
 
 Pencet tombol gambar kamera film di kiri atas untuk ganti pandangan: dari belakang, kap mesin, kokpit, lalu bemper depan. Di pandangan dalam ada kaca spion. Di kokpit setirnya ikut belok, jarumnya jalan, dan wipernya nyala waktu hujan.
@@ -173,7 +187,7 @@ Buka link di atas di semua HP, pencet **Bareng**, lalu pencet 3 gambar yang sama
 Buka Pengaturan, bagian **Gambar**, lalu cek baris **Mutu gambar**.
 
 - **Otomatis** (bawaan): game mengukur kelancaran di HP itu, lalu menurunkan atau menaikkan mutu gambarnya sendiri. Waktu balapan mutunya cuma bisa turun, tidak naik.
-- **Paling ringan** sampai **Bagus**: mutunya dikunci di pilihan itu.
+- **Paling ringan** sampai **Paling bagus**: mutunya dikunci di pilihan itu. Kalau patah-patah, pilih yang lebih ringan atau balik ke Otomatis.
 - **Angka kelancaran**: menampilkan jumlah gambar per detik di bawah layar. Berguna untuk mencari penyebab kalau masih berat.
 
 ## Kredit
