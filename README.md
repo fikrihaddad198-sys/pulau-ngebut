@@ -44,6 +44,7 @@ Pencet **Dewasa** di layar awal, lalu jawab soal hitungannya. Balik ke mode Anak
 - **Energi rem:** ngerem dari laju tinggi mengisi nitro. Lingkaran nitronya jadi hijau.
 - **Lawan punya taktik:** nutup sisi dalam, nyerang setelah nebeng angin, dan bisa kepancing salah ngerem kalau ditempel terus.
 - **Bendera:** hijau start, putih lap terakhir, kotak-kotak finis, hitam putih peringatan batas lintasan. Kuning berarti ada mobil mutar di depan: jangan nyalip, penaltinya 3 detik. Biru berarti ada yang mau lewat satu putaran: kasih jalan.
+- **Liga:** ada di menu Peringkat. Lawannya dipilih yang nilainya mirip. Menang lawan yang lebih kuat menambah nilai lebih banyak. Pangkatnya Perunggu, Perak, Emas, Platinum, Berlian, lalu Juara. Semua lawannya buatan game.
 - **Kejar waktu** sendirian, lap sepuasnya. **Papan waktu** membandingkan rekor dengan 8 lawan buatan game, dan disimpan di HP masing-masing.
 - Ban aus dan bodi rusak mengurangi cengkeraman dan tenaga sedikit. Servis di halaman persiapan balapan atau di bengkel.
 
@@ -61,6 +62,13 @@ Ada di dua mode. Di mode Anak: pencet **Balapan**, lalu tombol gambar gokart di 
 - **Bom-bom car:** arena di tengah laut. Seruduk mobil lain dari samping atau belakang buat dapat poin.
 
 Mobil formula dan gokart juga bisa dibeli di garasi.
+
+## Tayangan ulang, nonton, dan mobil bayangan
+
+- **Tayangan ulang:** muncul di layar hasil. Kameranya ganti sendiri kayak di TV. Bisa dijeda, dilambatkan, digeser, dan ganti mobil yang disorot. Rekamannya hilang waktu balapan berikutnya mulai.
+- **Nonton:** semua mobil disopiri komputer. Di mode Anak: pencet gambar TV di halaman Balapan. Di mode Dewasa: pilih sirkuit di Balapan bebas, lalu **Nonton**.
+- **Mobil bayangan:** mobil tembus pandang yang mengulang waktu terbaik sendiri. Ada di Kejar waktu, Reli, dan Nanjak gunung. Di Kejar waktu bisa diganti jadi bayangan lawan di papan waktu.
+
 
 ## Kamera
 
