@@ -16,7 +16,7 @@ export function hitung(J,v){const n=J.n,Q=daftar(J),ix=s=>{s=SK.lipat(J,s);let i
 // letak mulai ngerem yang pas kalau datang dengan kecepatan u (meter dari garis start)
 export function titikRem(J,v,c,u){const n=J.n;let s=SK.lipat(J,c.vs),i=Math.min(n-1,Math.floor(s/J.ds)),d=0,p=v[i];for(let k=0;k<90;k++){const h=(i+n-1)%n,l=J.S[h+1]-J.S[h];if(v[h]<p-.05)break;if(v[h]>=u)return c.vs-d-l*(u-p)/Math.max(.01,v[h]-p);p=v[h];d+=l;i=h}return c.vs-d-Math.max(0,u*u-p*p)/32}
 // ---------- penilaian selama balapan ----------
-export const TEKNIK={start:'START MANTAP',rem:'REM PAS',trail:'TRAIL BRAKING',apex:'APEX PAS',gas:'GAS HALUS',balas:'SETIR BALAS',heel:'HEEL-AND-TOE',nebeng:'NEBENG ANGIN',oper:'OPER GIGI PAS'};
+export const TEKNIK={start:'START MANTAP',rem:'REM PAS',trail:'TRAIL BRAKING',apex:'APEX PAS',gas:'GAS HALUS',balas:'SETIR BALAS',heel:'HEEL-AND-TOE',nebeng:'NEBENG ANGIN',oper:'OPER GIGI PAS',salip:'SALIP BERSIH',tahan:'TAHAN POSISI',tekan:'LAWAN KEPANCING'};
 export function mulai(b){const Q=hitung(b.J,b.vP);b.tk={Q,i:0,lp:0,c:null,g0:0,g1:0,jml:{},rugi:[],bl:0,on:-9};if(!Q.length)return;const m=b.m;let i=0,lp=Math.floor(m/b.J.L);while(lp*b.J.L+Q[i].z<m){i++;if(i>=Q.length){i=0;lp++}}b.tk.i=i;b.tk.lp=lp}
 const baru=()=>({rem:null,vr:0,tr:0,trOk:0,ap:null,va:0,gT:0,gas:0,ln:0,t:0,ti:0,lur:0});
 // letak tikungan yang akan datang: dipakai papan nama tikungan di layar

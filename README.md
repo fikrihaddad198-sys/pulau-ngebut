@@ -38,7 +38,12 @@ Pencet **Dewasa** di layar awal, lalu jawab soal hitungannya. Balik ke mode Anak
 - **Penalti:** motong chicane 5 detik, keluar batas 3 kali 3 detik, nyeruduk lawan 2 detik, tidak masuk pit wajib 20 detik. Bisa dimatikan.
 - **Rintangan** (chicane dari kerucut, tumpahan oli) dan **lalu lintas** ada di sebagian balapan, dan bisa dinyalakan di Balapan bebas.
 - **Sekolah balap:** 8 pelajaran, yaitu garis balap, titik rem, apex, trail braking, kontrol gas, setir balas, heel-and-toe, dan nebeng angin. Tekniknya juga dihitung di balapan biasa, dan hasil balapan memberi satu saran perbaikan.
-- **Bantuan nyetir** bisa dimatikan satu-satu: garis balap, gigi otomatis, kontrol traksi, rem ABS. Tiap yang dimatikan menambah hadiah: garis balap 10%, lainnya 5%.
+- **Bantuan nyetir** bisa dimatikan satu-satu: garis balap, gigi otomatis, kontrol traksi, rem ABS, kontrol stabilitas. Tiap yang dimatikan menambah hadiah: garis balap 10%, lainnya 5%.
+- **Suhu ban:** warna roda di gambar mobil. Biru dingin, hijau pas, merah kepanasan. Ban yang pas paling nempel, ban kepanasan cepat habis.
+- **Bensin balapan dan mode mesin:** pencet gambar bensin buat ganti Hemat, Normal, atau Ngebut. Ngebut lebih kencang tapi boros, jadi dipakai terus bisa habis sebelum finis. Pit stop mengisi bensin lagi.
+- **Energi rem:** ngerem dari laju tinggi mengisi nitro. Lingkaran nitronya jadi hijau.
+- **Lawan punya taktik:** nutup sisi dalam, nyerang setelah nebeng angin, dan bisa kepancing salah ngerem kalau ditempel terus.
+- **Bendera:** hijau start, putih lap terakhir, kotak-kotak finis, hitam putih peringatan batas lintasan. Kuning berarti ada mobil mutar di depan: jangan nyalip, penaltinya 3 detik. Biru berarti ada yang mau lewat satu putaran: kasih jalan.
 - **Kejar waktu** sendirian, lap sepuasnya. **Papan waktu** membandingkan rekor dengan 8 lawan buatan game, dan disimpan di HP masing-masing.
 - Ban aus dan bodi rusak mengurangi cengkeraman dan tenaga sedikit. Servis di halaman persiapan balapan atau di bengkel.
 
@@ -59,7 +64,9 @@ Pencet tombol kamera di kiri atas untuk ganti pandangan: dari belakang, kap mesi
 
 Bintang dipakai di garasi untuk mesin (top speed), turbo (akselerasi), transmisi (gigi lebih banyak, opernya lebih cepat), kaki-kaki (handling), bodykit, rem, sayap, tinggi mobil, ban, velg, gambar, lampu, kaca film, klakson, dan knalpot. Tiap knalpot punya bentuk dan suara sendiri. Tiga batang di atas mobil menunjukkan kemampuannya.
 
-Di mode Dewasa ada halaman **Setelan** untuk sayap, sebaran berat, suspensi, gigi, dan pembagian rem.
+Di mode Dewasa ada halaman **Setelan** dengan dua bagian. Kaki-kaki: sayap, sebaran berat, suspensi, pembagian rem, dan tekanan ban. Mesin: gigi, ECU, dan gardan, lengkap dengan grafik tenaga kuda dan torsinya.
+
+Di mode Anak halaman itu diganti **Gaya**: empat gambar, yaitu biasa, nempel, ngepot, dan ngebut. Gratis dan bisa diganti kapan saja.
 
 Cara drift: pencet panah belok, lalu pencet **DRIFT** sekali. Mobil terus drift selama gasnya ditahan, walau panahnya sudah dilepas. Berhenti drift: lepas gas, atau pencet panah lawannya sebentar. Panah lawan ditahan = ekornya dilempar ke sisi lain. Selama DRIFT ditahan, mobil melambat. DRIFT ditahan waktu pelan sambil belok = putar balik.
 

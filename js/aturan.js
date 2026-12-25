@@ -32,7 +32,7 @@ export function langkahLintas(b,dt,taruh,semua){for(const l of b.lintas){let vt=
 // ---------- penalti ----------
 export function denda(b,n,t){if(b.a.anak||b.wk||b.beres||!X.x().dw?.o.pen)return;b.pen+=n;b.dendaL.push([n,t]);X.tampilDenda(n,t)}
 // keluar batas lintasan: tiga kali = penalti. Motong chicane langsung kena
-export function batas(b,dt,bt,v){if(b.a.anak||b.t<1||b.beres||b.pt.st>1)return;if(b.lgr){if(bt<.15&&(b.lgT-=dt)<0)b.lgr=0;return}const ck=b.J.ck.find(c=>Math.abs(((b.s-c.s+b.J.L*1.5)%b.J.L)-b.J.L/2)<16);if(ck?bt>1.1:bt>1.5){b.lgW=(b.lgW||0)+dt;if(b.lgW>(ck?.04:.32)&&v>9){b.lgr=1;b.lgT=.8;b.lgW=0;if(ck){denda(b,5,'motong chicane');return}b.langgar++;if(X.x().dw?.o.pen&&!b.wk){if(b.langgar%3==0)denda(b,3,'keluar batas 3 kali');else X.kabarBalap('Batas lintasan '+b.langgar%3+'/3')}}}else b.lgW=0}
+export function batas(b,dt,bt,v){if(b.a.anak||b.t<1||b.beres||b.pt.st>1)return;if(b.lgr){if(bt<.15&&(b.lgT-=dt)<0)b.lgr=0;return}const ck=b.J.ck.find(c=>Math.abs(((b.s-c.s+b.J.L*1.5)%b.J.L)-b.J.L/2)<16);if(ck?bt>1.1:bt>1.5){b.lgW=(b.lgW||0)+dt;if(b.lgW>(ck?.04:.32)&&v>9){b.lgr=1;b.lgT=.8;b.lgW=0;if(ck){denda(b,5,'motong chicane');return}b.langgar++;if(X.x().dw?.o.pen&&!b.wk){if(b.langgar%3==0)denda(b,3,'keluar batas 3 kali');else X.kabarBalap('Batas lintasan '+b.langgar%3+'/3',2200,'hp')}}}else b.lgW=0}
 // ---------- checkpoint ----------
 export function checkpoint(b){const A=b.ar;if(!A||b.beres||b.wk&&!b.lapAda)return;const lp=b.wk?b.lapN+1:b.lapN,k=b.sekI;if(k<2&&b.m>=lp*b.J.L+A.cp[k]){const ts=b.t-b.lapMulai;b.sekI++;b.sek[k]=ts;X.checkpoint(k,ts)}}
 // ---------- nebeng angin ----------
@@ -47,7 +47,7 @@ export const lajuLawan=(b,l,q)=>SK.laju(b.J,l.ban==3&&b.vH?b.vH:b.vA,q);
 // ---------- pit ----------
 export const G=9;
 // lawan: pindah ke jalur pit, batas 65 km/jam, berhenti di kotaknya, lalu keluar lagi
-export function pitLawan(b,l,dt,h){const p=l.pit;if(!p||p.sd)return h;const M=p.lap*b.J.L+AR.letakPit(b.J),d=l.m-M;if(d<-150)return h;if(d>AR.PIT.sampai){p.sd=1;if(b.cu.j)l.ban=b.basah>.3||p.hj?3:1;return h}h.di=1;if(d>-95)h.oT=AR.latPit(b.J,d);if(d>AR.PIT.dari-8)h.vt=Math.min(h.vt,AR.PIT.laju);else h.vt=Math.min(h.vt,Math.sqrt(AR.PIT.laju**2+2*17*(AR.PIT.dari-8-d)));if(!p.go){const s=p.bx-d;/* kotaknya di sisi luar, jadi jalurnya tetap bisa dilewati */if(s<20)h.oT+=(b.J.pt||1)*2.3;if(s<26)h.vt=Math.min(h.vt,Math.max(0,s*1.5));if(s<.7){h.vt=0;l.v=0;p.t-=dt;if(p.t<=0)p.go=1}}return h}
+export function pitLawan(b,l,dt,h){const p=l.pit;if(!p||p.sd)return h;const M=p.lap*b.J.L+AR.letakPit(b.J),d=l.m-M;if(d<-150)return h;if(d>AR.PIT.sampai){p.sd=1;l.aB=0;if(b.cu.j)l.ban=b.basah>.3||p.hj?3:1;return h}h.di=1;if(d>-95)h.oT=AR.latPit(b.J,d);if(d>AR.PIT.dari-8)h.vt=Math.min(h.vt,AR.PIT.laju);else h.vt=Math.min(h.vt,Math.sqrt(AR.PIT.laju**2+2*17*(AR.PIT.dari-8-d)));if(!p.go){const s=p.bx-d;/* kotaknya di sisi luar, jadi jalurnya tetap bisa dilewati */if(s<20)h.oT+=(b.J.pt||1)*2.3;if(s<26)h.vt=Math.min(h.vt,Math.max(0,s*1.5));if(s<.7){h.vt=0;l.v=0;p.t-=dt;if(p.t<=0)p.go=1}}return h}
 // letak pit berikutnya di depan mobil (meter kumulatif), atau null kalau sudah tidak sempat
 export const pitDepan=b=>{const J=b.J,p=AR.letakPit(J),M=Math.ceil((b.m-p+45)/J.L)*J.L+p;return M>260&&M+75<b.laps*J.L?M:null};
 export const bisaPit=b=>b.pitAda&&!b.beres&&b.pt.st<2&&b.t>4&&pitDepan(b)!=null;
