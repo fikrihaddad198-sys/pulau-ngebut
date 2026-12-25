@@ -25,7 +25,9 @@ export const xp=()=>{const x=X.x();return(x.total||0)+25*(x.misi||0)+30*(x.menan
 const cincin=()=>{const v=xp(),n=level(v),a=xpKe(n),b=xpKe(n+1);return{n,p:Math.round((v-a)/(b-a)*100)}};
 // peringkat versi Anak: warna lencananya berubah tiap beberapa level
 const WL=n=>n>18?'#ff4fa8':n>13?'#19b5c9':n>9?'#7a4fd0':n>6?'#e0a000':n>3?'#8397ad':'#b8713a';
-export function awal(){const e=$('lvA');if(!e||!X)return;if(!X.x().lv)X.x().lv=level();const c=cincin();e.style.setProperty('--p',c.p+'%');e.style.setProperty('--wl',WL(c.n));e.firstElementChild.textContent=c.n}
+// isi dompet di beranda: lencana level dan jumlah bintang
+export const lagiPiala=()=>!!PL;// di tengah piala (beberapa balapan) jangan dipotong waktu istirahat
+export function dompet(){if(!X)return'';if(!X.x().lv)X.x().lv=level();const c=cincin();return`<span id="lvA" style="--p:${c.p}%;--wl:${WL(c.n)}" aria-label="Level ${c.n}"><b>${c.n}</b></span><span class="pil pilA"><span class="btg"><svg viewBox="0 0 24 24"><path fill="#ffc21a" stroke="#fff" stroke-width="1.300" stroke-linejoin="round" d="M12 2l3 6.600 7 .8-5.200 4.800 1.400 7L12 17.700l-6.200 3.500 1.400-7L2 9.400l7-.8z"/></svg></span><span class="nB">${X.x().bintang}</span></span>`}
 let lvT=0,naikT=0;function cekLevel(){const x=X.x(),n=level();if(!x.lv){x.lv=n;return}if(n>x.lv){x.lv=n;x.bintang+=20;X.tampilB();X.simpan(true);naik(n)}}
 function naik(n){const e=$('lvU');e.innerHTML=`<div class="sn"></div><div class="lk" style="--wl:${WL(n)}"><b>${n}</b></div><div class="hd2"><svg viewBox="0 0 24 24"><path fill="#ffc21a" stroke="#fff" stroke-width="1.300" d="${BINT}"/></svg>+20</div>`;e.className='on';X.A.S.menang();if(X.mode()=='hud')X.petasan(X.setir.p,6);setTimeout(()=>bic('p_level','m_hebat'),500);clearTimeout(naikT);naikT=setTimeout(()=>e.className='',3400)}
 // ---------- layar peta balapan ----------

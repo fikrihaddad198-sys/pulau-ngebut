@@ -7,15 +7,24 @@ Game mobil dunia terbuka dengan dua mode.
 
 Dua mode punya progres sendiri. Keduanya bisa main bareng lewat beberapa HP.
 
+Modenya dipilih di layar pertama, tanpa kunci. Tombol kembali selalu di kiri atas, pengaturan selalu di kanan atas.
+
 Main di: https://fikrihaddad198-sys.github.io/pulau-ngebut/
+
+## Batas waktu main
+
+- Bawaannya main 30 menit, lalu istirahat 15 menit. Hitungannya satu untuk dua mode, jadi ganti mode tidak menambah waktu.
+- Waktu istirahat mobilnya tidur, dan sisa waktunya kelihatan di layar. Kalau mau dibuka lebih cepat, pencet **Buka** lalu jawab soal hitungannya. Salah 3 kali harus tunggu 2 menit.
+- Balapan yang sedang jalan tidak dipotong. Kuncinya baru muncul sesudah selesai.
+- Batas main, lama istirahat, pindahkan progres, dan hapus progres ada di **Pengaturan**, bagian **Orang tua**. Bagian itu juga harus jawab soal.
 
 ## Balapan di mode Anak
 
-Pencet **Balapan** di layar awal. Petanya bergambar: 12 balapan, dan tiap tiga balapan ada piala. Semuanya bisa dimainkan tanpa baca.
+Pencet **Balapan** di beranda. Petanya bergambar: 12 balapan, dan tiap tiga balapan ada piala. Semuanya bisa dimainkan tanpa baca.
 
 - Jalur warna di aspal: hijau ngebut, kuning pelan sedikit, merah pelan.
 - Di atas layar: medali posisi, bendera putaran, dan waktu.
-- Setir dan remnya dibantu, jadi pencet GAS saja sudah bisa sampai finis. Banyaknya bantuan diatur di pengaturan orang tua.
+- Setir dan remnya dibantu, jadi pencet GAS saja sudah bisa sampai finis. Banyaknya bantuan diatur di Pengaturan, bagian Nyetir.
 - Di lintasan ada kerucut yang boleh ditabrak, papan ngebut di aspal, gerbang pelangi, dan papan panah di tikungan. Di Rumah Pohon balapannya hujan.
 - Nempel di belakang mobil lawan = kebawa anginnya, jadi lebih kencang.
 - Balapan 2 putaran atau lebih punya **pit**: pencet tombol gambar kunci inggris, mobilnya masuk, dilayani, dan keluar sendiri.
@@ -26,7 +35,7 @@ Pencet **Balapan** di layar awal. Petanya bergambar: 12 balapan, dan tiap tiga b
 
 ## Mode Dewasa
 
-Pencet **Dewasa** di layar awal, lalu jawab soal hitungannya. Balik ke mode Anak: pencet **Mode Anak**, tanpa soal.
+Pilih **Mode Dewasa** di layar pertama, lalu pencet **BALAPAN**. Isinya delapan: Karier, Kejuaraan, Liga, Balapan bebas, Kejar waktu, Mode lain, Sekolah balap, dan Rekor waktu.
 
 - **Garis balap** di aspal: hijau gas, kuning pelan sedikit, merah rem. Bisa dibuat penuh, di tikungan saja, atau mati. Garisnya dihitung dari lengkungan jalan, kecepatan idealnya dari kemampuan mobil yang dipakai.
 - **12 sirkuit**, 1,2 sampai 8,9 km, masing-masing bisa dua arah.
@@ -44,7 +53,7 @@ Pencet **Dewasa** di layar awal, lalu jawab soal hitungannya. Balik ke mode Anak
 - **Energi rem:** ngerem dari laju tinggi mengisi nitro. Lingkaran nitronya jadi hijau.
 - **Lawan punya taktik:** nutup sisi dalam, nyerang setelah nebeng angin, dan bisa kepancing salah ngerem kalau ditempel terus.
 - **Bendera:** hijau start, putih lap terakhir, kotak-kotak finis, hitam putih peringatan batas lintasan. Kuning berarti ada mobil mutar di depan: jangan nyalip, penaltinya 3 detik. Biru berarti ada yang mau lewat satu putaran: kasih jalan.
-- **Liga:** ada di menu Peringkat. Lawannya dipilih yang nilainya mirip. Menang lawan yang lebih kuat menambah nilai lebih banyak. Pangkatnya Perunggu, Perak, Emas, Platinum, Berlian, lalu Juara. Semua lawannya buatan game.
+- **Liga:** lawannya dipilih yang nilainya mirip. Menang lawan yang lebih kuat menambah nilai lebih banyak. Pangkatnya Perunggu, Perak, Emas, Platinum, Berlian, lalu Juara. Semua lawannya buatan game.
 - **Kejar waktu** sendirian, lap sepuasnya. **Papan waktu** membandingkan rekor dengan 8 lawan buatan game, dan disimpan di HP masing-masing.
 - Ban aus dan bodi rusak mengurangi cengkeraman dan tenaga sedikit. Servis di halaman persiapan balapan atau di bengkel.
 
@@ -72,7 +81,7 @@ Mobil formula dan gokart juga bisa dibeli di garasi.
 
 ## Kamera
 
-Pencet tombol kamera di kiri atas untuk ganti pandangan: dari belakang, kap mesin, kokpit, lalu bemper depan. Di pandangan dalam ada kaca spion. Di kokpit setirnya ikut belok, jarumnya jalan, dan wipernya nyala waktu hujan.
+Pencet tombol gambar kamera film di kiri atas untuk ganti pandangan: dari belakang, kap mesin, kokpit, lalu bemper depan. Di pandangan dalam ada kaca spion. Di kokpit setirnya ikut belok, jarumnya jalan, dan wipernya nyala waktu hujan.
 
 ## Mobil kotor, penyok, dan suasana
 
@@ -81,7 +90,7 @@ Pencet tombol kamera di kiri atas untuk ganti pandangan: dari belakang, kap mesi
 - Tiap balapan ada penonton di dekat garis start dan di beberapa tikungan. Mereka loncat dan sorak waktu ada mobil lewat.
 - Makin banyak putaran, garis balapnya makin gelap oleh karet ban. Di mode Dewasa jalurnya jadi sedikit lebih nempel.
 - Waktu pelan kedengaran burung, jangkrik, kodok, dan ombak, tergantung tempat dan jamnya.
-- HP bergetar pelan di jalan kasar dan waktu ban terkunci. Getar, kaca spion, dan suara angin diatur di pengaturan orang tua. Suara angin bawaannya mati.
+- HP bergetar pelan di jalan kasar dan waktu ban terkunci. Getar, kaca spion, dan suara angin diatur di Pengaturan. Suara angin bawaannya mati.
 
 ## Garasi dan drift
 
@@ -93,6 +102,26 @@ Di mode Anak halaman itu diganti **Gaya**: empat gambar, yaitu biasa, nempel, ng
 
 Cara drift: pencet panah belok, lalu pencet **DRIFT** sekali. Mobil terus drift selama gasnya ditahan, walau panahnya sudah dilepas. Berhenti drift: lepas gas, atau pencet panah lawannya sebentar. Panah lawan ditahan = ekornya dilempar ke sisi lain. Selama DRIFT ditahan, mobil melambat. DRIFT ditahan waktu pelan sambil belok = putar balik.
 
+## Penggerak: FWD, RWD, AWD
+
+Tiap mobil punya roda penggerak sendiri, kelihatan di garasi.
+
+- **FWD** (roda depan narik): stabil, tapi melebar kalau digas di tikungan.
+- **RWD** (roda belakang dorong): ekornya gampang keluar, enak buat drift.
+- **AWD** (empat roda narik): start paling kuat, jago di hujan, tanah, dan salju.
+
+Di mode Anak bedanya cuma terasa sebagai kelebihan, tidak ada yang jadi susah dikendalikan.
+
+## Mode foto
+
+Berhentikan mobil waktu jalan bebas, lalu pencet tombol kuning gambar kamera. Geser layar buat muter kamera, cubit buat mendekat. Ada 5 warna foto dan pilihan siang, sore, atau malam. Fotonya masuk album di HP itu, paling banyak 12, dan bisa disimpan atau dibagikan sendiri. Game tidak pernah mengirim foto ke mana-mana.
+
+## Tantangan dan koleksi
+
+- **Mode Anak:** satu tugas bergambar per hari, tombolnya gambar kado di beranda. Hadiahnya 50 bintang, dan kado ketujuh 200 bintang. Hari yang terlewat tidak mengurangi apa-apa.
+- **Mode Dewasa:** tiga tantangan harian dan satu mingguan, ada di tombol **Tantangan**.
+- **Koleksi mobil:** 30 kendaraan dibagi 5 kelompok. Kelompok yang lengkap ada hadiahnya.
+
 ## Kereta dan palang pintu
 
 Tiga kereta keliling pulau: kereta penumpang, kereta kebun binatang, dan kereta barang. Di 11 perlintasan ada lampu, bel, dan palang. Mobil ngerem sendiri di depan palang yang tutup. Yang mau nunggu dapat 10 bintang. Kereta selalu berhenti kalau ada mobil di rel.
@@ -103,7 +132,7 @@ Buka link di atas di semua HP, pencet **Bareng**, lalu pencet 3 gambar yang sama
 
 ## Kalau gambarnya patah-patah
 
-Buka pengaturan orang tua, lalu cek baris **Gambar**.
+Buka Pengaturan, bagian **Gambar**, lalu cek baris **Mutu gambar**.
 
 - **Otomatis** (bawaan): game mengukur kelancaran di HP itu, lalu menurunkan atau menaikkan mutu gambarnya sendiri. Waktu balapan mutunya cuma bisa turun, tidak naik.
 - **Paling ringan** sampai **Bagus**: mutunya dikunci di pilihan itu.

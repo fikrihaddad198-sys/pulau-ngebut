@@ -1,0 +1,41 @@
+// Menu: layar pertama (pilih mode), beranda dua mode, pengaturan, dan layar istirahat.
+// Susunannya selalu sama: tombol kembali di kiri atas, isi dompet di sebelahnya, pengaturan di kanan atas, dan satu baris tombol di bawah.
+const $=i=>document.getElementById(i);let X,D;
+const g=(p,w=2.4)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+export const IKM={
+ kembali:g('<path d="M15 4.500L7.500 12l7.500 7.500"/>',3.4),
+ atur:g('<circle cx="12" cy="12" r="3.200"/><path d="M12 2.800v2.700M12 18.500v2.700M2.800 12h2.700M18.500 12h2.700M5.500 5.500l1.900 1.900M16.600 16.600l1.900 1.900M18.500 5.500l-1.900 1.900M7.400 16.600l-1.900 1.900"/>',2.8),
+ kunci:g('<rect x="4.500" y="10.500" width="15" height="10.500" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500"/>'),
+ main:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3.500v17a1.200 1.200 0 0 0 1.900 1l12-8.500a1.200 1.200 0 0 0 0-2l-12-8.500A1.200 1.200 0 0 0 7 3.500z"/></svg>',
+ bendera:'<svg viewBox="0 0 24 24"><path d="M5 2.500v19" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path d="M5.500 3.500H21v11H5.500z" fill="#fff"/><path d="M5.500 3.500h3.900v3.700H5.500zM13.300 3.500h3.800v3.700h-3.800zM9.400 7.200h3.900v3.600H9.400zM17.100 7.200H21v3.600h-3.900zM5.500 10.800h3.900v3.700H5.500zM13.300 10.800h3.800v3.700h-3.800z" fill="#14202f"/></svg>',
+ jalan:g('<path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.500v3M12 17v3"/>'),
+ garasi:g('<path d="M14.500 6a4.500 4.500 0 0 1 5.800-1.200l-3 3 .3 2.200 2.200.3 3-3a4.500 4.500 0 0 1-6.300 5.500L8 21.300a2.200 2.200 0 0 1-3.200-3.200L13.300 9.600A4.500 4.500 0 0 1 14.500 6z" transform="translate(-1.500 -.5)"/>'),
+ peta:g('<path d="M9 4L3 6.500v14L9 18l6 2.500 6-2.500V4l-6 2.500zM9 4v14M15 6.500v14"/>'),
+ album:g('<path d="M5 3h9l7 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5a2 2 0 0 0 2 2h5"/><path d="M8 13.500a4 4 0 0 0 7 0"/>'),
+ tantangan:g('<circle cx="12" cy="9" r="5.500"/><path d="M8.500 13.500L7 21l5-2.500L17 21l-1.500-7.500"/>'),
+ bareng:g('<path d="M2.500 15v-2.500l1.800-.8 1.700-3h5l1.700 3 1.800.8V15z"/><circle cx="5.500" cy="15.500" r="1.600"/><circle cx="11.500" cy="15.500" r="1.600"/><path d="M12.500 8l1-2h4.500l1.700 3 1.800.8V12h-3"/>'),
+ suara:g('<path d="M4 9.500h3.500L13 5v14l-5.500-4.500H4z"/><path d="M16.500 8.500a5 5 0 0 1 0 7"/>'),gambar:g('<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>'),setir:g('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M12 14.500V21M9.700 11L3.500 9.500M14.300 11l6.200-1.500"/>')};
+export function siap(k,d){X=k;D=d;$('awal').querySelector('[data-mn=ganti]').innerHTML=IKM.kembali;$('awal').querySelector('[data-mn=atur]').innerHTML=IKM.atur;$('bBuka').innerHTML=IKM.kunci+'Buka';
+ $('pilih').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;X.A.mulai();X.A.S.klik();const v=b.dataset.pl;if(v=='atur')atur('pilih');else D.pilihMode(v=='dewasa')});
+ $('awal').addEventListener('click',e=>{const b=e.target.closest('[data-mn]');if(!b)return;X.A.mulai();X.A.S.klik();AK[b.dataset.mn]?.()});
+ $('ayah').addEventListener('click',e=>{const t=e.target.closest('[data-tb]'),s=e.target.closest('[data-sg]'),a=e.target.closest('[data-ak]');if(t){X.A.S.klik();tab=t.dataset.tb;gambarAtur()}else if(s){X.A.S.klik();const[i,j]=s.dataset.sg.split(':');const r=BR[+i];r.f(r.o[+j][1]);D.simpan();gambarAtur()}else if(a)aksi(a.dataset.ak,a)});
+ $('bBuka').addEventListener('click',()=>{X.A.mulai();X.A.S.klik();D.soal(()=>{$('tB').classList.add('on')})});
+ $('tB').addEventListener('click',e=>{const b=e.target.closest('[data-tb2]');if(!b)return;X.A.S.klik();$('tB').classList.remove('on');D.bangunkan();if(b.dataset.tb2=='atur'){bebas=true;atur('awal','ortu')}else X.keAwal()})}
+// ---------- layar pertama ----------
+export function pilih(){$('pilih').innerHTML=`<button class="kbl kn" data-pl="atur" aria-label="Pengaturan">${IKM.atur}</button><h1>Pulau Ngebut</h1><div class="plK"><button class="plA" data-pl="anak"><b>Mode Anak</b><small>Jalan-jalan, misi, dan hadiah</small></button><button class="plD" data-pl="dewasa"><b>Mode Dewasa</b><small>Balapan, karier, dan setelan mobil</small></button></div><p class="kre">Suara: elevenlabs.io</p>`}
+// ---------- beranda ----------
+const AK={ganti:()=>D.kePilih(),atur:()=>atur('awal'),main:()=>{X.mulaiMain();if(!D.dw())X.A.bicara('main')},balap:()=>D.bukaPeta(),pusat:()=>D.pusat(),garasi:()=>X.bukaGarasi(),peta:()=>X.bukaPeta(),album:()=>D.album(),tantangan:()=>D.tantangan(),bareng:()=>X.bukaBareng()};
+export function beranda(){const dw=D.dw(),T=dw?[['pusat','BALAPAN','bendera','#f0480f'],['main','Jalan bebas','jalan','#1a7f43'],['garasi','Garasi','garasi','#263b57'],['peta','Peta','peta','#263b57'],['tantangan','Tantangan','tantangan','#263b57'],['bareng','Bareng','bareng','#263b57']]:[['main','MAIN','main','#1fae54'],['balap','Balapan','bendera','#e2453c'],['garasi','Garasi','garasi','#ff7a2f'],['peta','Peta','peta','#1f7fe0'],['album','Album','album','#d9489b'],['bareng','Bareng','bareng','#7a4fd0']],L=T.filter(t=>t[0]!='bareng'||X.bisaBareng()),h=dw?D.sisaHarian():'';
+ $('awK').innerHTML=dw?D.dompetDewasa():D.dompetAnak();$('menu').style.gridTemplateColumns=`1.7fr repeat(${L.length-1},1fr)`;$('menu').innerHTML=L.map(([k,n,i,w])=>`<button class="mb" data-mn="${k}" style="--w:${w}">${IKM[i]}<span>${n}</span>${k=='tantangan'&&h?`<em>${h}</em>`:''}</button>`).join('')}
+// ---------- pengaturan: empat bagian. Yang dikunci cuma bagian orang tua ----------
+let tab='suara',asal='awal',bebas=false,BR=[];
+export function atur(dari,t){asal=dari||'awal';if(t)tab=t;X.A.mulai();X.layar('ayah');gambarAtur()}
+export function tutupAtur(){bebas=false;if(D.istirahat())return;asal=='pilih'?D.kePilih():X.keAwal()}
+const TB=[['suara','Suara','suara'],['gambar','Gambar','gambar'],['setir','Nyetir','setir'],['ortu','Orang tua','kunci']];
+function gambarAtur(){const B=D.baris(),L=[];BR=[];const sg=(n,k,o,v,f)=>{const i=BR.push({o,f})-1,c=v();return`<div class="br"><span>${n}${k?`<small>${k}</small>`:''}</span><span class="sg">${o.map(([l,q],j)=>`<button class="${q===c?'on':''}" data-sg="${i}:${j}">${l}</button>`).join('')}</span></div>`},tm=(n,k,A)=>`<div class="br"><span>${n}${k?`<small>${k}</small>`:''}</span><span class="tm2">${A.map(([l,a,c])=>`<button class="${c||''}" data-ak="${a}">${l}</button>`).join('')}</span></div>`;let isi='';
+ if(tab=='ortu'&&!bebas)isi=`<div class="kcA">${IKM.kunci}<p>Batas waktu main dan hapus progres ada di sini.<br>Jawab satu soal buat membukanya.</p><button data-ak="buka">Buka</button></div>`;
+ else if(tab=='ortu')isi=sg('Batas main','Berlaku di Mode Anak dan Mode Dewasa',...B.batas)+sg('Lama istirahat','Sesudah waktunya habis',...B.rehat)+tm('Waktu main sekarang',D.sisaMain(),[['Ulang dari nol','nol']])+tm('Pindahkan progres','Ke HP atau link lain',[['Salin','salin'],['Tempel','tempel']])+tm('Hapus progres',D.dw()?'Cuma Mode Dewasa':'Cuma Mode Anak',[['Hapus','hapus','mr']]);
+ else isi=B[tab].map(b=>sg(...b)).join('')+(tab=='setir'?tm('Keluar dari game','Progres disimpan otomatis',[['Keluar','keluar']]):'')+(tab=='gambar'?'<p class="krd">Model mobil dasar: Car Concept, Khronos Group (CC BY 4.0), diubah.</p>':'')+(tab=='suara'?'<p class="krd">Suara pemandu: elevenlabs.io</p>':'');
+ $('ayah').innerHTML=`<button class="kbl" data-ak="tutup" aria-label="Kembali">${IKM.kembali}</button><h2 class="jdK">Pengaturan</h2><div class="atT">${TB.map(([k,n,i])=>`<button class="${k==tab?'on':''}" data-tb="${k}">${k=='ortu'&&bebas?IKM.atur:IKM[i]}<span>${n}</span></button>`).join('')}</div><div class="atI">${isi}</div>`}
+let yk=0;function aksi(a,b){X.A.S.klik();if(a=='tutup')tutupAtur();else if(a=='buka')D.soal(()=>{bebas=true;gambarAtur()});else if(a=='nol'){D.bangunkan();gambarAtur()}else if(a=='salin')D.pindah(false);else if(a=='tempel')D.pindah(true);else if(a=='keluar')D.keluar();else if(a=='hapus'){if(!yk){yk=1;b.textContent='Yakin hapus?';setTimeout(()=>{yk=0;if(b.isConnected)b.textContent='Hapus'},3000);return}yk=0;bebas=false;D.hapus()}}
+export const uji={get tab(){return tab},get bebas(){return bebas},gambarAtur};

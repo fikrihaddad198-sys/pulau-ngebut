@@ -41,6 +41,8 @@ let nb=0,tb=0;const PN=[523,587,659,784,880,1047,1175,1319];
 export const S={
  // kunci angin tukang pit: 'ret' pendek berulang
  pit(){if(!C)return;const t=now();for(let i=0;i<5;i++){desis(t+i*.022,.016,.2,2900+Math.random()*600,3);nada(210+Math.random()*30,t+i*.022,.018,.09,'square',efek,150)}},
+ // kamera: rana buka lalu tutup
+ jepret(){if(!C)return;const t=now();desis(t,.022,.3,3600,1.6);nada(1500,t,.02,.07,'square',efek,700);desis(t+.075,.04,.26,2300,1.2);nada(820,t+.075,.03,.08,'square',efek,380)},
  // penonton: sorak dan 'huuu'
  sorak(k=1){if(!C)return;const t=now();desis(t,1.7,.15*k,880,.7,'bandpass',efek,1350);desis(t+.06,1.35,.09*k,2300,1.1,'bandpass',efek,1700);for(let i=0;i<3;i++){const a=t+.1+Math.random()*.9,f=1850+Math.random()*700;nada(f,a,.2,.026*k,'sine',efek,f*1.32)}},
  huu(k=1){if(!C)return;const t=now();desis(t,.95,.14*k,560,1.2,'bandpass',efek,360);nada(230,t,.8,.03*k,'triangle',efek,160)},
