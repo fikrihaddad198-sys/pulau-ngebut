@@ -47,6 +47,21 @@ Pencet **Dewasa** di layar awal, lalu jawab soal hitungannya. Balik ke mode Anak
 - **Kejar waktu** sendirian, lap sepuasnya. **Papan waktu** membandingkan rekor dengan 8 lawan buatan game, dan disimpan di HP masing-masing.
 - Ban aus dan bodi rusak mengurangi cengkeraman dan tenaga sedikit. Servis di halaman persiapan balapan atau di bengkel.
 
+## Mode lain
+
+Ada di dua mode. Di mode Anak: pencet **Balapan**, lalu tombol gambar gokart di atas. Hasilnya 1 sampai 3 bintang. Di mode Dewasa: buka **Mode lain**. Hasilnya medali dan kredit.
+
+- **Drag:** lurus satu lawan satu, 400, 800, atau 1.200 meter. Setirnya jalan sendiri. Di mode Dewasa giginya dioper sendiri pakai tombol + dan -.
+- **Drift:** kumpulkan poin dari ngepot. Makin lama disambung, poinnya dikali sampai 5.
+- **Reli:** jalan tanah, sendirian lawan waktu, arah tikungannya dibacakan.
+- **Nanjak gunung:** satu kali jalan dari bawah sampai atas.
+- **Ketahanan:** balapan panjang dari siang sampai malam. Di mode Dewasa harus masuk pit buat isi bensin.
+- **Formula:** semua pakai mobil formula yang sama. Mobilnya dipinjamkan.
+- **Gokart:** ada kotak kejutan. Isinya roket, jadi raksasa, atau nitro penuh.
+- **Bom-bom car:** arena di tengah laut. Seruduk mobil lain dari samping atau belakang buat dapat poin.
+
+Mobil formula dan gokart juga bisa dibeli di garasi.
+
 ## Kamera
 
 Pencet tombol kamera di kiri atas untuk ganti pandangan: dari belakang, kap mesin, kokpit, lalu bemper depan. Di pandangan dalam ada kaca spion. Di kokpit setirnya ikut belok, jarumnya jalan, dan wipernya nyala waktu hujan.

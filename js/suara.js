@@ -45,6 +45,8 @@ export const S={
  sorak(k=1){if(!C)return;const t=now();desis(t,1.7,.15*k,880,.7,'bandpass',efek,1350);desis(t+.06,1.35,.09*k,2300,1.1,'bandpass',efek,1700);for(let i=0;i<3;i++){const a=t+.1+Math.random()*.9,f=1850+Math.random()*700;nada(f,a,.2,.026*k,'sine',efek,f*1.32)}},
  huu(k=1){if(!C)return;const t=now();desis(t,.95,.14*k,560,1.2,'bandpass',efek,360);nada(230,t,.8,.03*k,'triangle',efek,160)},
  kerucut(){if(!C)return;const t=now();nada(330,t,.09,.2,'triangle',efek,170);desis(t,.07,.2,1100,.8);nada(520,t+.09,.06,.09,'triangle',efek,300)},
+ // bom-bom car: benturan karet, makin kencang makin berat
+ seruduk(v=5){if(!C)return;const t=now(),k=Math.min(1,.35+v*.05);nada(170,t,.14,.32*k,'triangle',efek,62);desis(t,.05,.22*k,420,.8);nada(300+Math.random()*60,t+.03,.2,.10*k,'sine',efek,150)},
  licin(){if(!C)return;const t=now();desis(t,.55,.17,3100,2.4,'bandpass',efek,1500);nada(420,t,.4,.05,'sine',efek,190)},
  genang(){if(!C)return;const t=now();desis(t,.4,.34,1500,.5,'bandpass',efek,480);desis(t+.03,.25,.16,4200,.7)},
  angin(){if(!C)return;desis(now(),.9,.15,480,.7,'bandpass',efek,1700)},

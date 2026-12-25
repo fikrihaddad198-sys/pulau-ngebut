@@ -76,7 +76,7 @@ let wK='';export function mobil(D,warna){if(!siapp)return;const j=jenis(D);if(j=
 export function atur(n){aktif=n;if(K)K.g.visible=n==2&&jen!='motor'}
 // letak mata di tempat mobil: [x,y,z] terhadap mobil
 const MATA_M={bebek:[0,1.43,-.16],matik:[0,1.46,-.12],mosport:[0,1.30,.05],moge:[0,1.40,-.22]};
-export function mata(u,n){const D=u.D,p=u.pj||2.3,y0=u.yb||0;if(D.motor){const m=MATA_M[D.motor];return n==3?[0,.72,p+.12]:n==1?[0,m[1]-.16,m[2]+.34]:m}if(D.kotak)return n==3?[0,.95,p+.15]:n==1?[0,Math.min(u.atap,2.7)-.42,p+.02]:[-.42,Math.min(u.atap,2.75)-.62,p-1.05];const f=D.f;if(n==3)return[0,f(0,.42,2.3)[1]+y0,p+.10];if(n==1){const q=f(0,1.0,1.22);return[0,Math.max(q[1],f(0,.78,1.9)[1]+.2)+.16+y0,q[2]]}const e=f(-.28,1.0,.12);return[-.28,e[1]+y0,e[2]]}
+export function mata(u,n){const D=u.D,p=u.pj||2.3,y0=u.yb||0;if(D.motor){const m=MATA_M[D.motor];return n==3?[0,.72,p+.12]:n==1?[0,m[1]-.16,m[2]+.34]:m}if(D.kotak)return n==3?[0,.95,p+.15]:n==1?[0,Math.min(u.atap,2.7)-.42,p+.02]:[-.42,Math.min(u.atap,2.75)-.62,p-1.05];if(D.rangka)return D.rangka=='gokart'?[[0,1.16,.02],[0,.86,.66],[0,1.16,.02],[0,.42,p+.1]][n]||[0,1.16,.02]:[[0,1.02,.02],[0,1.24,-.1],[0,1.02,.02],[0,.42,p+.1]][n]||[0,1.02,.02];const f=D.f;if(n==3)return[0,f(0,.42,2.3)[1]+y0,p+.10];if(n==1){const q=f(0,1.0,1.22);return[0,Math.max(q[1],f(0,.78,1.9)[1]+.2)+.16+y0,q[2]]}const e=f(-.28,1.0,.12);return[-.28,e[1]+y0,e[2]]}
 const sB=V(),qI=new T.Quaternion;let gy=0,gx=0,gz=0,ht=0;
 // tiap bingkai, sesudah kamera utama dipasang
 export function langkah(dt,o){if(!siapp||!aktif)return;const{s,v,malam,hujan:h,rpm,SW,SH,U}=o,kk=K&&aktif==2&&jen!='motor';kc.aspect=SW/SH;kc.fov=60;kc.updateProjectionMatrix();

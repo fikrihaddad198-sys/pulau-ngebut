@@ -28,6 +28,8 @@ function dekAt(x,y,z,naik){let o=null,bd=9;const a=Math.floor(x/16),c=Math.floor
 const ATAS={y:0,jenis:'aspal',dek:null,j:null};
 // balapan mode Dewasa: tanjakan lompat di jalan dan bintang disembunyikan, jalannya jadi bersih
 let polosJ=false;const rampM=[];export const setPolos=b=>{polosJ=b;for(const m of rampM)m.visible=!b};
+// panggung = lantai bundar di atas laut (arena bom-bom car)
+export let panggung=null;export const aturPanggung=p=>{panggung=p};
 export function injak(x,y,z,naik=1.1){const g=tanah(x,z);let Y=g,jenis=null;const j=jalanDekat(x,z,{maks:16});if(j&&j.d<j.w+1){const e=1-ss(j.d,j.w,j.w+1);Y=lerp(g,Math.max(g,j.y+.05),e);if(j.d<j.w+.3)jenis='aspal'}if(!jenis){const h=RL.gundukan(x,z,g,tanah);if(h>Y)Y=h}
  for(const r of lompat){if(polosJ&&r.jln)continue;const ax=x-r.x,az=z-r.z;if(ax*ax+az*az>150)continue;const u=ax*r.s+az*r.c,w=ax*r.c-az*r.s;if(r.t){const q=Math.hypot(u/9,w/7);if(q<1)Y=Math.max(Y,r.y+r.h*(.5+.5*Math.cos(q*Math.PI)))}else if(Math.abs(w)<r.w/2&&Math.abs(u)<r.l/2){const h=r.y+u*(r.m||0)+(u/r.l+.5)*r.h;if(h-y<1.3){Y=Math.max(Y,h);jenis='aspal'}}}
  const d=dekAt(x,Math.max(y,-99),z,naik);if(d&&d.y>Y-.6){Y=d.y;jenis=d.dek.es?'es':'aspal'}

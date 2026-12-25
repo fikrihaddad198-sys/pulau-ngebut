@@ -16,6 +16,15 @@ export function buka(id,balik=false,ck=false){const kn=id+(balik?'<':'')+(ck?'#'
  const K=A();for(let i=0;i<n;i++){const a=(i+n-2)%n,b=(i+2)%n,x1=J.x[i]-J.x[a],z1=J.z[i]-J.z[a],x2=J.x[b]-J.x[i],z2=J.z[b]-J.z[i],l1=Math.hypot(x1,z1),l2=Math.hypot(x2,z2),l3=Math.hypot(x1+x2,z1+z2);K[i]=2*(z1*x2-x1*z2)/(l1*l2*l3||1)}
  for(let i=0;i<n;i++)J.kur[i]=(K[(i+n-1)%n]+2*K[i]+K[(i+1)%n])/4;/* di celah chicane dikasih jarak aman: kecepatan idealnya sedikit diturunkan */for(const c of J.ck)for(let i=0;i<n;i++){const u=((J.S[i]-c.s+J.L*1.5)%J.L)-J.L/2;if(Math.abs(u)<46)J.kur[i]*=1.32}
  TK.set(kn,J);return J}
+// Potongan sirkuit: dari titik s0 sejauh jarak meter, bukan putaran. Sesudah finis masih ada ekor buat ngerem, dan sebelum start ada tempat antre.
+// Susunannya tetap seperti lingkaran supaya semua hitungan lain tetap jalan: [start ... finis, ekor, tempat antre]
+export function potong(J0,s0,jarak,{ekor=240,kepala=100,nama}={}){const kn=['ptg',J0.id,J0.balik?'<':'',Math.round(s0),Math.round(jarak)].join('|');if(TK.has(kn))return TK.get(kn);const ds=J0.ds,nB=Math.round((jarak+ekor)/ds),nK=Math.round(kepala/ds),n=nB+nK,A=()=>new Float32Array(n),J={id:J0.id,balik:J0.balik,nama:nama||J0.nama,n,x:A(),y:A(),z:A(),lo:A(),hi:A(),kur:A(),S:new Float32Array(n+1),tol:new Uint8Array(n),ck:[],ptg:1,s0},q={};
+ for(let i=0;i<n;i++){di(J0,i<nB?s0+i*ds:s0-(n-i)*ds,0,q);J.x[i]=q.x;J.y[i]=q.y;J.z[i]=q.z;J.lo[i]=q.lo;J.hi[i]=q.hi;J.kur[i]=Math.abs(i-nB)<3?0:lerp(J0.kur[q.i],J0.kur[(q.i+1)%J0.n],q.t);J.tol[i]=J0.tol[q.i]}
+ for(let i=0;i<n;i++){const k=(i+1)%n;J.S[i+1]=J.S[i]+(i==nB-1?ds:Math.hypot(J.x[k]-J.x[i],J.z[k]-J.z[i]))}J.L=J.S[n];J.ds=J.L/n;J.ujung=jarak;TK.set(kn,J);return J}
+// panjang balapan: semua lap, atau sampai garis finis kalau lintasannya potongan
+export const ujung=b=>b.J.ujung||b.laps*b.J.L;
+// waktu ideal dari diam di garis start sampai finis
+export function waktuIdeal(J,k,laps=1,o={rem:16,g:.98}){const v=profil(J,k,o),pj=J.ujung||J.L*laps;let t=0,s=0,u=1;for(let i=0;s<pj;i++){const k1=i%J.n,l=J.S[k1+1]-J.S[k1],a=k.tenaga*Math.max(0,1-Math.pow(Math.min(1,u/k.maks),k.pt)),w=Math.min(v[(k1+1)%J.n],Math.sqrt(u*u+2*a*l));t+=2*l/(u+w);u=Math.max(1,w);s+=l}return t}
 const lengkung=(J,i,m=2)=>{const n=J.n,a=(i+n-m)%n,b=(i+m)%n,x1=J.x[i]-J.x[a],z1=J.z[i]-J.z[a],x2=J.x[b]-J.x[i],z2=J.z[b]-J.z[i],l1=Math.hypot(x1,z1),l2=Math.hypot(x2,z2),l3=Math.hypot(x1+x2,z1+z2);return 2*(z1*x2-x1*z2)/(l1*l2*l3||1)};
 // Chicane: dua tembok berselang-seling di lurusan paling panjang. Mobil harus lewat celah kanan lalu kiri, atau sebaliknya
 function pasangChicane(J){const n=J.n,S=[0];for(let i=0;i<n;i++){const k=(i+1)%n;S.push(S[i]+Math.hypot(J.x[k]-J.x[i],J.z[k]-J.z[i]))}const L=S[n],lurus=i=>Math.abs(lengkung(J,i,3))<1/330&&S[i]>150&&S[i]<L-150&&J.hi[i]-J.lo[i]>9.5,R=[];for(let i=0;i<n;){if(!lurus(i)){i++;continue}let j=i;while(j<n&&lurus(j))j++;const p=S[Math.min(j,n-1)]-S[i];if(p>=105)R.push([p,(S[i]+S[Math.min(j,n-1)])/2]);i=j}

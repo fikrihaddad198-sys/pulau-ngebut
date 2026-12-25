@@ -7,7 +7,7 @@ const std=(c,r,m,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalnes
 // bahu roda yang menggembung [depan, belakang], roda keluar [depan, belakang], lebar ban, roda miring ke dalam, tinggi badan (meter)
 const GB=[[0,0],[.03,.055],[.085,.15],[.045,.06]],KELUAR=[[0,0],[.02,.05],[.10,.17],[.06,.08]],LBAN=[1,1.1,1.34,1.16],MIRING=[0,.012,.075,0],TINGGI=[0,-.012,-.03,.085];
 export const ukuranKit=k=>({keluar:KELUAR[k],ban:LBAN[k],miring:MIRING[k],tinggi:TINGGI[k]});
-export const punyaKit=D=>!(D.motor||D.kotak||D.sayap||D.laut);
+export const punyaKit=D=>!(D.motor||D.kotak||D.sayap||D.laut||D.rangka);
 export const bentukKit=(k,f)=>!k?f:(x,y,z)=>{const q=f(x,y,z),g=GB[k];q[0]+=Math.sign(x)*(g[0]*bukit((z-1.485)/.68)+g[1]*bukit((z+1.314)/.74))*sm(.12,.36,y)*(1-sm(.76,.97,y))*sm(.8,1.02,Math.abs(x));if(k==2)q[1]+=(.03*bukit((z-1.485)/.6)+.05*bukit((z+1.314)/.66))*sm(.58,.86,y)*(1-sm(.95,1.02,y))*sm(.72,.98,Math.abs(x));return q};
 const B={};const bahanK=()=>B.kb?B:Object.assign(B,{kb:std('#15171c',.34,.3,{envMapIntensity:1.1}),ht:std('#0e0f12',.55,.1),pl:std('#2b2e35',.78,.02),pk:std('#c3cad3',.34,.72),mr:std('#e2222b',.34,.12),pt:std('#f6f8fb',.32,.08),ku:std('#ffc21a',.32,.12),cr:std('#e8edf2',.18,.95,{envMapIntensity:1.5}),lk:std('#ffe27a',.25,0,{emissive:'#ffb21e',emissiveIntensity:1.5}),tail:std('#600',.4,0,{emissive:'#ff1408',emissiveIntensity:1.4})});
 // garis luar bemper depan dan belakang (setengah kanan, [x,z])

@@ -6,9 +6,9 @@ import * as TK from './tikungan.js';
 import * as AT from './aturan.js';
 import * as AR from './arena.js';
 const clamp=T.MathUtils.clamp,acak=(a,b)=>a+Math.random()*(b-a);let X;export const siap=k=>{X=k};
-export function mulai(b,tk){const pj=b.laps*b.J.L;b.tt={tk,fl:'',biruT:0,tahan:0,ins:null,kn:0,n:{salip:0,tahan:0,tekan:0},Q:TK.daftar(b.J)};for(const l of b.L)Object.assign(l,{bt:0,btC:acak(2,6),bo:0,sr:0,srC:acak(4,12),so:0,tkn:0,sl:0,slC:0,pu:0,mu:0,aB:0,dpn:l.m>b.m});
+export function mulai(b,tk){const pj=SK.ujung(b);b.tt={tk,fl:'',biruT:0,tahan:0,ins:null,kn:0,n:{salip:0,tahan:0,tekan:0},Q:TK.daftar(b.J)};for(const l of b.L)Object.assign(l,{bt:0,btC:acak(2,6),bo:0,sr:0,srC:acak(4,12),so:0,tkn:0,sl:0,slC:0,pu:0,mu:0,aB:0,dpn:l.m>b.m});
  // paling banyak satu mobil mutar per balapan, dan tidak selalu ada
- if(!b.wk&&!b.sekolah&&b.L.length>=3&&pj>2600&&Math.random()<.38+.3*(b.cu.j?1:0))b.tt.ins={di:acak(.22,.7)*pj,l:null}}
+ if(!b.wk&&!b.sekolah&&!b.a.tanpaIns&&b.L.length>=3&&pj>2600&&Math.random()<.38+.3*(b.cu.j?1:0))b.tt.ins={di:acak(.22,.7)*pj,l:null}}
 // tikungan berikutnya di depan sebuah mobil: [tikungan, jarak]
 const depan=(b,m)=>{const L=b.J.L,s=((m%L)+L)%L;let c0=null,d0=1e9;for(const c of b.tt.Q){let d=c.a-s;if(d<0)d+=L;if(d<d0&&(c.berat>3||c.sd>=45)){d0=d;c0=c}}return[c0,d0]};
 // dipanggil tiap langkah buat tiap lawan. o = letak yang dituju (null = ikut garis balap), v = pengali laju
@@ -35,7 +35,7 @@ export function lawan(b,l,dt){const tt=b.tt,h={o:null,v:1};if(!tt||b.t<7||b.bere
 export function mutar(b,l,dt,taruh){if(!(l.pu>0))return false;l.pu-=dt;const u=1-clamp((l.pu-2.6)/1.7,0,1);l.v=Math.max(0,l.v-17*dt);l.mu=l.pu>1.1?l.mA*u*u*(3-2*u):l.mu+(Math.round(l.mA/6.2832)*6.2832-l.mu)*(1-Math.exp(-dt*3.4));l.m+=l.v*dt;l.of=clamp(l.of+Math.sign(l.of||1)*dt*(l.v>3?1.6:0),l.q.lo-1,l.q.hi+1);if(l.v>4&&Math.random()<dt*40)X.semprot(l.p.clone().add(new T.Vector3(acak(-1,1),.3,acak(-1,1))),1,'#e8eaed',{s:.9,y:.9,z:1.1,b:2.6,umur:1,a:.38});if(l.pu<=0)l.mu=0;taruh(l,dt);return true}
 // satu langkah: bendera, kejadian, dan hitungan taktik
 export function langkah(b,dt,v){const tt=b.tt;if(!tt||b.t<0)return;const L=b.J.L,I=tt.ins;
- if(I&&!I.l&&!b.beres&&b.m>I.di){const C=b.L.filter(l=>{const d=l.m-b.m;return d>80&&d<480&&l.fin==null&&!(l.pit&&!l.pit.sd&&Math.abs(l.m-(l.pit.lap*L+AR.letakPit(b.J)))<260)&&l.v>12});if(C.length){const l=C[Math.floor(Math.random()*C.length)];I.l=l;l.pu=4.3+acak(0,1.4);l.mA=(Math.random()<.5?-1:1)*(7.2+acak(0,2));I.t=0}else if(b.m>.86*b.laps*L)tt.ins=null}
+ if(I&&!I.l&&!b.beres&&b.m>I.di){const C=b.L.filter(l=>{const d=l.m-b.m;return d>80&&d<480&&l.fin==null&&!(l.pit&&!l.pit.sd&&Math.abs(l.m-(l.pit.lap*L+AR.letakPit(b.J)))<260)&&l.v>12});if(C.length){const l=C[Math.floor(Math.random()*C.length)];I.l=l;l.pu=4.3+acak(0,1.4);l.mA=(Math.random()<.5?-1:1)*(7.2+acak(0,2));I.t=0}else if(b.m>.86*SK.ujung(b))tt.ins=null}
  const zl=I?.l;if(zl){I.t+=dt;if(zl.pu<=0&&zl.v>14||I.t>14||zl.m<b.m-40){tt.ins=null}}
  let f='';if(zl&&!b.beres){const d=zl.m-b.m;if(d>-14&&d<190)f='kuning'}
  let bb=null;if(!f&&!b.beres&&b.pt.st<2)for(const l of b.L)if(l.m-b.m>.55*L&&l.fin==null){const d=((b.m-l.m)%L+L)%L;if(d<42){f='biru';bb=[l,d]}}
