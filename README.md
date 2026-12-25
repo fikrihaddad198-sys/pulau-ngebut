@@ -27,7 +27,18 @@ Khusus mode Anak. Tiap 2 menit main bebas, mobilnya masuk sendiri ke jalan di at
 - **Kalau salah** tidak ada hukuman. Suaranya menyebut warna yang dilewati, lalu ditanya lagi dengan bantuan.
 - **Naik sendiri:** warna baru masuk kalau yang lama sudah nempel. Warna dianggap hafal kalau 5 dari 6 jawaban terakhir benar tanpa bantuan.
 - **Tidak bisa dilewati:** pulang ke beranda atau menutup game tidak menghapus gilirannya. Balapan dan misi yang sedang jalan tidak dipotong.
-- **Rapor:** Pengaturan, bagian **Belajar**. Isinya warna yang sudah hafal, sampai berapa bisa berhitung, dan warna yang sering ketukar. Waktunya bisa diganti 2, 3, 5, atau 10 menit, atau dimatikan. Bagian ini dikunci soal hitungan.
+- **Rapor:** Pengaturan, bagian **Belajar**. Isinya warna yang sudah hafal, sampai berapa bisa berhitung, warna yang sering ketukar, dan perasaan yang sudah dikenal. Waktunya bisa diganti 2, 3, 5, atau 10 menit, atau dimatikan. Bagian ini dikunci soal hitungan.
+
+## Misi perasaan
+
+Khusus mode Anak, ditawarkan waktu keliling seperti misi lain. Ada anak di pinggir jalan yang sedih, senang, marah, atau takut. Mukanya ditebak dulu dari dua gambar, lalu ditolong sampai dia senang lagi.
+
+- **Sedih:** balonnya lepas atau es krimnya jatuh. Ambilkan, lalu kasih ke dia.
+- **Takut:** dia nyari mamanya. Antarkan.
+- **Marah:** mainannya rusak. Tarik napas bareng tiga kali, ikut lingkaran yang mengembang dan mengempis.
+- **Senang:** dia ulang tahun. Pencet klakson buat ikut merayakan.
+
+Salah tebak tidak dihukum. Suaranya menyebut muka yang dipencet, lalu diajak lihat lagi. Hasilnya ada di rapor, bagian **Belajar**. Di situ juga ada tombol buat mencoba tanpa masuk rapor.
 
 ## Balapan di mode Anak
 

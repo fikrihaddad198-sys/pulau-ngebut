@@ -6,6 +6,7 @@ import * as T from 'three';
 import * as MB from './mobil.js';
 import {mergeGeometries} from './../lib/BufferGeometryUtils.js';
 import{IKM}from'./menu.js';
+import{mukaIkon}from'./rasa.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp,$=i=>document.getElementById(i),R=Math.random,acak=a=>a[Math.floor(R()*a.length)];
 let X,P=null,BS=null,cam=null,sb=0;
 // ---------- isi pelajaran ----------
@@ -34,8 +35,14 @@ const svg=(k,x='')=>`<svg viewBox="0 0 32 32"${x}>${GB[k]}</svg>`,OB=['apel','je
 // ---------- catatan belajar, ikut simpanan mode Anak ----------
 // w: tiap warna {l tingkat 0-3, b benar dibantu, h hasil terakhir tanpa bantuan, s jumlah sesi}. a: berhitung {n sampai berapa, st 0 dengar 1 dijawab, h hasil, r berapa kali dihitung}
 const angka=(v,a,b,d)=>Number.isFinite(+v)?clamp(Math.floor(+v),a,b):d,hs=a=>Array.isArray(a)?a.slice(-6).map(v=>v?1:0):[];
-export function bj(){const x=X.x();let b=x.bj;if(!b||typeof b!='object'||Array.isArray(b))b=x.bj={};if(b.ok)return b;b.m=[0,2,3,5,10].includes(b.m)?b.m:2;b.t=clamp(+b.t||0,0,600);b.due=b.due?1:0;b.n=angka(b.n,0,1e6,0);b.kb=angka(b.kb,-9,1e6,-9);const w=b.w&&typeof b.w=='object'?b.w:{};b.w={};for(const k of NM)if(w[k]&&typeof w[k]=='object')b.w[k]={l:angka(w[k].l,0,3,0),b:angka(w[k].b,0,99,0),h:hs(w[k].h),s:angka(w[k].s,0,1e6,0)};const a=b.a&&typeof b.a=='object'?b.a:{};b.a={n:angka(a.n,2,10,2),st:angka(a.st,0,1,0),h:hs(a.h),r:angka(a.r,0,1e6,0)};const k=b.k&&typeof b.k=='object'?b.k:{};b.k={};for(const q in k)if(/^[a-z]+ [a-z]+$/.test(q)&&q.split(' ').every(c=>W[c]))b.k[q]=angka(k[q],0,1e6,0);Object.defineProperty(b,'ok',{value:1,enumerable:false});return b}
+export function bj(){const x=X.x();let b=x.bj;if(!b||typeof b!='object'||Array.isArray(b))b=x.bj={};if(b.ok)return b;b.m=[0,2,3,5,10].includes(b.m)?b.m:2;b.t=clamp(+b.t||0,0,600);b.due=b.due?1:0;b.n=angka(b.n,0,1e6,0);b.kb=angka(b.kb,-9,1e6,-9);const w=b.w&&typeof b.w=='object'?b.w:{};b.w={};for(const k of NM)if(w[k]&&typeof w[k]=='object')b.w[k]={l:angka(w[k].l,0,3,0),b:angka(w[k].b,0,99,0),h:hs(w[k].h),s:angka(w[k].s,0,1e6,0)};const a=b.a&&typeof b.a=='object'?b.a:{};const pr=b.p&&typeof b.p=='object'?b.p:{};b.p={};for(const r of RASA)if(pr[r]&&typeof pr[r]=='object')b.p[r]={l:angka(pr[r].l,0,3,0),b:angka(pr[r].b,0,99,0),h:hs(pr[r].h),s:angka(pr[r].s,0,1e6,0)};b.pn=angka(b.pn,0,1e6,0);b.pk=typeof b.pk=='string'&&/^[a-z]{1,8}$/.test(b.pk)?b.pk:'';b.a={n:angka(a.n,2,10,2),st:angka(a.st,0,1,0),h:hs(a.h),r:angka(a.r,0,1e6,0)};const k=b.k&&typeof b.k=='object'?b.k:{};b.k={};for(const q in k)if(/^[a-z]+ [a-z]+$/.test(q)&&q.split(' ').every(c=>W[c]))b.k[q]=angka(k[q],0,1e6,0);Object.defineProperty(b,'ok',{value:1,enumerable:false});return b}
 const lv=c=>bj().w[c]?.l||0;
+// ---------- perasaan: dipakai misi di rasa.js. Urutan dikenalkan: sedih, senang, marah, takut
+const RASA=['sedih','senang','marah','takut'],CRT={sedih:['balon','es'],senang:['ultah'],marah:['mainan'],takut:['mama']};
+export const tingkatRasa=r=>bj().p[r]?.l||0,belumRasa=()=>!bj().pn;
+export const lawanRasa=r=>tingkatRasa(r)<2?(r=='senang'?'sedih':'senang'):acak(RASA.filter(q=>q!=r));
+export function ceritaRasa(){const b=bj(),n=r=>{const q=b.p[r];return(q?.l||0)*1.6+(q?.s||0)*.5+(CRT[r].includes(b.pk)?9:0)+RASA.indexOf(r)*.2},r=[...RASA].sort((p,q)=>n(p)-n(q))[0],L=CRT[r];return L.length<2?L[0]:L[(b.p[r]?.s||0)%L.length]}
+export function catatRasa(r,pilih,benar,bantu,crt){const b=bj(),w=b.p[r]||={l:0,b:0,h:[],s:0};w.s++;b.pn++;b.pk=crt;if(w.l<2){w.l=Math.max(1,w.l);w.b=benar?w.b+1:0;if(w.b>=2){w.l=2;w.h=[]}}else{w.h.push(benar?1:0);if(w.h.length>6)w.h.shift();const n=w.h.length;if(n>1&&!w.h[n-1]&&!w.h[n-2]){w.l--;w.b=0;w.h=[]}else if(w.l==2&&n>=4&&w.h.slice(-5).reduce((p,c)=>p+c,0)>=4)w.l=3}}
 // lawan warna: yang sudah pernah dikenal dulu, yang mirip belakangan
 function lawan(c,akh){const A=NM.filter(d=>d!=c&&(!mirip(c,d)||lv(c)==3&&lv(d)==3)),K=A.filter(d=>lv(d)>0&&d!=akh);return acak(K.length?K:c=='biru'?['kuning']:c=='kuning'||c=='merah'?['biru']:A)}
 const tanya=(c,b)=>({j:'pilih',c,d:lawan(c),b:b??(lv(c)<2?1:0)}),jumlah=(n,mx,ob,b)=>{const A=[];for(let i=1;i<=Math.min(5,Math.max(3,mx));i++)if(i!=n)A.push(i);return{j:'jumlah',n,d:acak(A),ob,b}};
@@ -141,7 +148,7 @@ export function kerja(dt,t){const p=P;if(!p)return;X.hitungMain(dt);p.t+=dt;cons
 export const layarnya=()=>[BS,cam],jalan=()=>!!P;
 // ---------- rapor untuk orang tua ----------
 export function rapor(){const b=bj(),n=[0,0,0,0];for(const c of NM)n[lv(c)]++;const blj=n[1]+n[2],kt=Object.entries(b.k).sort((p,q)=>q[1]-p[1])[0];
- return`<div class="br rpW"><span>Warna<small>${n[3]||blj?n[3]==9?'Semua sudah hafal':`${n[3]} hafal, ${blj} lagi belajar`:'Belum mulai'}</small></span><span class="rpC">${WR.map(([k,w,nm])=>`<i class="l${lv(k)}" style="--w:${w}" title="${nm}"></i>`).join('')}</span></div><div class="br"><span>Berhitung<small>${b.a.r?'Sekarang belajar sampai '+b.a.n:'Belum mulai'}</small></span><span class="rpN">${Array.from({length:10},(_,i)=>`<i class="${i+1<b.a.n&&b.a.st?'ok':i<b.a.n&&b.a.r?'on':''}">${i+1}</i>`).join('')}</span></div><div class="br"><span>Sering ketukar<small>Sudah ${b.n} kali ke Jalan Pelangi</small></span><span class="rpK">${kt&&kt[1]>1?kt[0].split(' ').map(c=>W[c][2].toLowerCase()).join(' dan ')+`, ${kt[1]} kali`:'Belum ada'}</span></div>`}
+ return`<div class="br rpW"><span>Warna<small>${n[3]||blj?n[3]==9?'Semua sudah hafal':`${n[3]} hafal, ${blj} lagi belajar`:'Belum mulai'}${kt&&kt[1]>1?`. Sering ketukar: ${kt[0].split(' ').map(c=>W[c][2].toLowerCase()).join(' dan ')}`:''}</small></span><span class="rpC">${WR.map(([k,w,nm])=>`<i class="l${lv(k)}" style="--w:${w}" title="${nm}"></i>`).join('')}</span></div><div class="br"><span>Berhitung<small>${b.a.r?'Sekarang belajar sampai '+b.a.n:'Belum mulai'}</small></span><span class="rpN">${Array.from({length:10},(_,i)=>`<i class="${i+1<b.a.n&&b.a.st?'ok':i<b.a.n&&b.a.r?'on':''}">${i+1}</i>`).join('')}</span></div><div class="br"><span>Perasaan<small>${b.pn?`Sudah nolong ${b.pn} kali`:'Belum mulai'}</small></span><span class="rpM">${RASA.map(r=>`<i class="l${tingkatRasa(r)}">${mukaIkon(r)}<b>${r}</b></i>`).join('')}</span></div>`}
 // di garasi: warna cat yang dipencet disebut namanya. Cuma kalau rekamannya ada, satu kata saja
 const CAT=['merah','oranye','kuning','hijau','','biru','biru','ungu','pink','putih','','hitam'];export const sebut=i=>{if(CAT[i])X.A.bicara('c_'+CAT[i])};
 export const nolkan=()=>{const m=bj().m;X.x().bj={m};bj();X.simpan(true)};
