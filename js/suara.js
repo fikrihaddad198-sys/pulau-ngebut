@@ -46,6 +46,8 @@ export const S={
  // penonton: sorak dan 'huuu'
  sorak(k=1){if(!C)return;const t=now();desis(t,1.7,.15*k,880,.7,'bandpass',efek,1350);desis(t+.06,1.35,.09*k,2300,1.1,'bandpass',efek,1700);for(let i=0;i<3;i++){const a=t+.1+Math.random()*.9,f=1850+Math.random()*700;nada(f,a,.2,.026*k,'sine',efek,f*1.32)}},
  huu(k=1){if(!C)return;const t=now();desis(t,.95,.14*k,560,1.2,'bandpass',efek,360);nada(230,t,.8,.03*k,'triangle',efek,160)},
+ // jawaban belum tepat: bunyi lembut, bukan bunyi marah
+ salah(){if(!C)return;const t=now();nada(392,t,.16,.12,'sine',efek,330);nada(330,t+.15,.22,.1,'sine',efek,294)},
  kerucut(){if(!C)return;const t=now();nada(330,t,.09,.2,'triangle',efek,170);desis(t,.07,.2,1100,.8);nada(520,t+.09,.06,.09,'triangle',efek,300)},
  // bom-bom car: benturan karet, makin kencang makin berat
  seruduk(v=5){if(!C)return;const t=now(),k=Math.min(1,.35+v*.05);nada(170,t,.14,.32*k,'triangle',efek,62);desis(t,.05,.22*k,420,.8);nada(300+Math.random()*60,t+.03,.2,.10*k,'sine',efek,150)},
@@ -97,4 +99,9 @@ function jadwal(){if(!C||C.state!='running')return;const t0=now();if(mau!=kini||
 // ---------- suara orang ----------
 // mode Dewasa: pemandunya diam
 let bis=false;export const bisu=b=>{bis=b;if(b&&vn)try{vn.stop()}catch(e){}};
-const VB={};let vn=null;export async function bicara(k){if(!C||bis)return 0;try{const b=VB[k]||=await(await fetch('suara/'+k+'.mp3?v=edfe3696')).arrayBuffer().then(a=>C.decodeAudioData(a));if(vn)try{vn.stop()}catch(e){}const s=C.createBufferSource();s.buffer=b;s.connect(bicaraG);s.start();vn=s;const t=now();musik.gain.cancelScheduledValues(t);musik.gain.setTargetAtTime(vol.musik*.16,t,.12);musik.gain.setTargetAtTime(vol.musik*.5,t+b.duration,.5);return b.duration}catch(e){return 0}}
+const VB={},VT={};let vn=null,vq=0;const ambilSuara=async k=>{if(VT[k])throw 0;try{return VB[k]||=await(await fetch('suara/'+k+'.mp3?v=edfe3696')).arrayBuffer().then(a=>C.decodeAudioData(a))}catch(e){VT[k]=1;throw e}};
+// dimuat duluan supaya waktu berhitung suaranya tidak telat
+export async function muatSuara(L){if(!C||bis)return;for(const k of L)if(!VB[k]&&!VT[k])try{await ambilSuara(k)}catch(e){}}
+// rekaman belum ada: dibacakan suara bawaan HP
+function ucap(s){try{const Y=window.speechSynthesis;if(!Y||!s)return 0;Y.cancel();const q=new SpeechSynthesisUtterance(s),v=Y.getVoices().find(v=>/^id/i.test(v.lang));q.lang='id-ID';if(v)q.voice=v;q.rate=.95;q.pitch=1.12;Y.speak(q);const t=now(),d=.35+s.length*.07;musik.gain.cancelScheduledValues(t);musik.gain.setTargetAtTime(vol.musik*.16,t,.12);musik.gain.setTargetAtTime(vol.musik*.5,t+d,.5);return d}catch(e){return 0}}
+export async function bicara(k,teks){if(!C||bis)return 0;const no=++vq;try{const b=await ambilSuara(k);if(no<vq&&teks)return 0;if(vn)try{vn.stop()}catch(e){}const s=C.createBufferSource();s.buffer=b;s.connect(bicaraG);s.start();vn=s;const t=now();musik.gain.cancelScheduledValues(t);musik.gain.setTargetAtTime(vol.musik*.16,t,.12);musik.gain.setTargetAtTime(vol.musik*.5,t+b.duration,.5);return b.duration}catch(e){if(vn)try{vn.stop()}catch(e){}vn=null;return teks?ucap(teks):0}}

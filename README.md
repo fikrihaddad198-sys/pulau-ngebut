@@ -18,6 +18,17 @@ Main di: https://fikrihaddad198-sys.github.io/pulau-ngebut/
 - Balapan yang sedang jalan tidak dipotong. Kuncinya baru muncul sesudah selesai.
 - Batas main, lama istirahat, pindahkan progres, dan hapus progres ada di **Pengaturan**, bagian **Orang tua**. Bagian itu juga harus jawab soal.
 
+## Jalan Pelangi: belajar warna dan berhitung
+
+Khusus mode Anak. Tiap 2 menit main bebas, mobilnya masuk sendiri ke jalan di atas awan. Lamanya sekitar satu menit, lalu balik ke tempat semula.
+
+- **Warna:** satu warna dikenalkan dulu, misalnya "Ini merah, kayak apel". Lalu ada dua gerbang, dan suaranya minta lewat salah satunya. Mobil berhenti sampai anaknya memilih, jadi tidak perlu buru-buru.
+- **Berhitung:** deretan apel, jeruk, atau bola di jalan. Tiap kena satu, suaranya menghitung. Nanti ditanya lagi lewat gerbang bergambar.
+- **Kalau salah** tidak ada hukuman. Suaranya menyebut warna yang dilewati, lalu ditanya lagi dengan bantuan.
+- **Naik sendiri:** warna baru masuk kalau yang lama sudah nempel. Warna dianggap hafal kalau 5 dari 6 jawaban terakhir benar tanpa bantuan.
+- **Tidak bisa dilewati:** pulang ke beranda atau menutup game tidak menghapus gilirannya. Balapan dan misi yang sedang jalan tidak dipotong.
+- **Rapor:** Pengaturan, bagian **Belajar**. Isinya warna yang sudah hafal, sampai berapa bisa berhitung, dan warna yang sering ketukar. Waktunya bisa diganti 2, 3, 5, atau 10 menit, atau dimatikan. Bagian ini dikunci soal hitungan.
+
 ## Balapan di mode Anak
 
 Pencet **Balapan** di beranda. Petanya bergambar: 12 balapan, dan tiap tiga balapan ada piala. Semuanya bisa dimainkan tanpa baca.
