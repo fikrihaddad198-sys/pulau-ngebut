@@ -8,14 +8,16 @@ const V3=new T.Vector3,NM=new T.Matrix3;
 let S,W,akar=null,kotor=true;
 
 // ---------- bayangan halus yang murah ----------
-// Hasilnya sama persis dengan bayangan halus bawaan three.js, tapi pembandingnya dikerjakan GPU: 4 kali baca, bukan 16
-{const C=T.ShaderChunk,a=C.shadowmap_pars_fragment,b=a.replace('uniform sampler2D directionalShadowMap[','uniform sampler2DShadow directionalShadowMap[').replace('float getShadow( sampler2D shadowMap','float getShadow( sampler2DShadow shadowMap').replace(/(#elif defined\( SHADOWMAP_TYPE_PCF_SOFT \))[\s\S]*?(#elif defined\( SHADOWMAP_TYPE_VSM \))/,`$1
-			vec2 st=shadowCoord.xy*shadowMapSize+.5,bs=floor(st),f=st-bs,wa=2.-f,wb=1.+f,ta=(bs-1.5+1./wa)/shadowMapSize,tb=(bs+.5+f/wb)/shadowMapSize;
-			shadow=(wa.x*wa.y*texture(shadowMap,vec3(ta,shadowCoord.z))+wb.x*wa.y*texture(shadowMap,vec3(tb.x,ta.y,shadowCoord.z))+wa.x*wb.y*texture(shadowMap,vec3(ta.x,tb.y,shadowCoord.z))+wb.x*wb.y*texture(shadowMap,vec3(tb,shadowCoord.z)))/9.;
-		$2`);if(b.includes('sampler2DShadow directionalShadowMap')&&b.includes('wa.x*wa.y'))C.shadowmap_pars_fragment=b}
+// Tepinya halus dengan 9 kali baca, bukan 16. Sengaja pakai pembaca gambar biasa (sampler2D): pembaca khusus bayangan bikin sebagian HP
+// menolak menggambar semua benda yang juga punya gambar atau pantulan, jadi tanah, jalan, dan mobilnya hilang
+{const C=T.ShaderChunk,a=C.shadowmap_pars_fragment,b=a.replace(/(#elif defined\( SHADOWMAP_TYPE_PCF_SOFT \))[\s\S]*?(#elif defined\( SHADOWMAP_TYPE_VSM \))/,`$1
+			vec2 pb=shadowCoord.xy*shadowMapSize,cb=floor(pb)+.5,fb=pb-cb,wa=.5-fb,wb=.5+fb,eb=1./shadowMapSize;cb*=eb;
+			#define BYG(X,Y) texture2DCompare(shadowMap,cb+vec2(X,Y)*eb,shadowCoord.z)
+			shadow=(wa.y*(wa.x*BYG(-1.,-1.)+BYG(0.,-1.)+wb.x*BYG(1.,-1.))+wa.x*BYG(-1.,0.)+BYG(0.,0.)+wb.x*BYG(1.,0.)+wb.y*(wa.x*BYG(-1.,1.)+BYG(0.,1.)+wb.x*BYG(1.,1.)))*.25;
+		$2`);if(b.includes('BYG(1.,1.)'))C.shadowmap_pars_fragment=b}
 // Lampu depan mobil selalu terpasang, siang tenaganya nol. Titik di luar sorotnya langsung dilewati, jadi waktu mulai gelap tidak ada bahan yang disusun ulang
 {const C=T.ShaderChunk,s=C.lights_fragment_begin,a=s.indexOf('NUM_SPOT_LIGHTS > 0'),b=s.indexOf('NUM_DIR_LIGHTS > 0');if(a>0&&b>a)C.lights_fragment_begin=s.slice(0,a)+s.slice(a,b).replace('RE_Direct( directLight,','if(directLight.visible)RE_Direct( directLight,')+s.slice(b)}
-export function petaBayangan(l,px){const s=l.shadow;s.peta?.depthTexture?.dispose();s.peta?.dispose();s.map=s.peta=null;if(!px)return;const r=s.peta=new T.WebGLRenderTarget(px,px,{minFilter:T.NearestFilter,magFilter:T.NearestFilter,format:T.RedFormat,generateMipmaps:false}),d=r.depthTexture=new T.DepthTexture(px,px,T.UnsignedIntType);d.compareFunction=T.LessEqualCompare;d.minFilter=d.magFilter=T.LinearFilter;s.map=r;s.sampul={texture:d}}
+export function petaBayangan(l){const s=l.shadow;s.map?.dispose();s.map=null}
 
 // ---------- menyatukan benda ----------
 // ambil titik dan segitiga satu benda, sudah di posisi dunia
@@ -77,7 +79,7 @@ const adaBayangan=o=>{let a=false;o.traverse(e=>{if(e.isMesh&&e.castShadow)a=tru
 let sembunyi=[];
 export function pasangBayangan(R){const asli=R.shadowMap.render,tetap=new Set;
  R.shadowMap.render=function(l,sc,c){if(!l.length)return asli.call(this,l,sc,c);if(kotor&&sc===S){kotor=false;/* mobil yang sudah dibuang ikut keluar dari daftar */sembunyi=sembunyi.filter(m=>{let q=m;while(q.parent)q=q.parent;return q.isScene});akar.children=[...akar.tetap,...S.children.filter(o=>!(o.isMesh&&!o.isInstancedMesh&&!o.children.length&&(tetap.has(o)||W.inst.some(e=>e.o===o)||o.userData.diam&&!o.userData.utuh))&&(o.isInstancedMesh?o.castShadow:adaBayangan(o)))]}
-  for(const q of l)if(q.shadow.peta)q.shadow.map=q.shadow.peta;for(const m of sembunyi)m.visible=!m.isInstancedMesh||m.count>0;asli.call(this,l,sc===S?akar:sc,c);for(const q of l)if(q.shadow.peta)q.shadow.map=q.shadow.sampul;for(const m of sembunyi)m.visible=false}}
+  for(const m of sembunyi)m.visible=!m.isInstancedMesh||m.count>0;asli.call(this,l,sc===S?akar:sc,c);for(const m of sembunyi)m.visible=false}}
 // benda yang cuma muncul di peta bayangan, tidak ikut digambar
 export const cumaBayangan=m=>{m.visible=false;sembunyi.push(m);kotor=true};
 export const lepasBayangan=m=>{sembunyi=sembunyi.filter(q=>q!==m)};
