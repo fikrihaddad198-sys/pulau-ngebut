@@ -10,7 +10,7 @@ function desis(t,d,v,f,q=1,tp='bandpass',out=efek,f2){const s=C.createBufferSour
 // ---------- mesin ----------
 let E=null,menunggu=null,L={};
 // Rekaman ban selip (Kenney, CC0). Bagian 0,4 s/d akhir-0,4 bisa diputar berulang tanpa putus.
-const REK={};async function ambilRekaman(){await Promise.all([['selip','selip',2.4]].map(async([k,f,l])=>{try{const b=await C.decodeAudioData(await(await fetch('suara/'+f+'.mp3?v=edfe3696')).arrayBuffer());REK[k]={b,l}}catch(e){}}));if(REK.selip&&L.ban){L.ban.b.disconnect();L.ban={g:L.ban.g,b:null,s:putar('selip',L.ban.g)}}}
+const REK={};async function ambilRekaman(){await Promise.all([['selip','selip',2.4]].map(async([k,f,l])=>{try{const b=await C.decodeAudioData(await(await fetch('suara/'+f+'.mp3?v=41bec326')).arrayBuffer());REK[k]={b,l}}catch(e){}}));if(REK.selip&&L.ban){L.ban.b.disconnect();L.ban={g:L.ban.g,b:null,s:putar('selip',L.ban.g)}}}
 function putar(k,out){const q=REK[k],s=C.createBufferSource();s.buffer=q.b;s.loop=true;s.loopStart=.42;s.loopEnd=.42+q.l;s.connect(out);s.start(0,.42+Math.random()*q.l);return s}
 function siklus(sil,kasar){const sr=C.sampleRate,cyc=10,len=Math.round(sr*.12)*cyc,b=C.createBuffer(1,len,sr),d=b.getChannelData(0),cl=len/cyc;const amp=[...Array(sil)].map((_,i)=>1-.32*((i*7919)%10)/10*(sil>4?1:.6));for(let c=0;c<cyc;c++)for(let i=0;i<sil;i++){const s=(c+i/sil+(sil==8&&i%2?.018:0))*cl,j=1+(Math.random()-.5)*.1*kasar,w=cl/sil*1.5;for(let k=0;k<w*2.2;k++){const p=k/w,e=Math.exp(-p*4.2),x=(Math.round(s)+k)%len;d[x]+=amp[i]*j*e*(Math.sin(p*Math.PI*2.1)+.45*Math.sin(p*Math.PI*5.3+.6)+.2*Math.sin(p*Math.PI*11)+(Math.random()-.5)*.35*kasar)}}let m=0;for(const v of d)m=Math.max(m,Math.abs(v));for(let i=0;i<len;i++)d[i]/=m;return b}
 const kurva=k=>{const c=new Float32Array(512);for(let i=0;i<512;i++){const x=i/256-1;c[i]=Math.tanh(x*k)/Math.tanh(k)}return c};
@@ -99,7 +99,7 @@ function jadwal(){if(!C||C.state!='running')return;const t0=now();if(mau!=kini||
 // ---------- suara orang ----------
 // mode Dewasa: pemandunya diam
 let bis=false;export const bisu=b=>{bis=b;if(b&&vn)try{vn.stop()}catch(e){}};
-const VB={},VT={};let vn=null,vq=0;const ambilSuara=async k=>{if(VT[k])throw 0;try{return VB[k]||=await(await fetch('suara/'+k+'.mp3?v=edfe3696')).arrayBuffer().then(a=>C.decodeAudioData(a))}catch(e){VT[k]=1;throw e}};
+const VB={},VT={};let vn=null,vq=0;const ambilSuara=async k=>{if(VT[k])throw 0;try{return VB[k]||=await(await fetch('suara/'+k+'.mp3?v=41bec326')).arrayBuffer().then(a=>C.decodeAudioData(a))}catch(e){VT[k]=1;throw e}};
 // dimuat duluan supaya waktu berhitung suaranya tidak telat
 export async function muatSuara(L){if(!C||bis)return;for(const k of L)if(!VB[k]&&!VT[k])try{await ambilSuara(k)}catch(e){}}
 // rekaman belum ada: dibacakan suara bawaan HP
