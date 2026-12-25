@@ -143,6 +143,8 @@ Kalau HP menolak salah satu cara ini, gamenya ketahuan sendiri waktu dibuka dan 
 
 ## Kamera
 
+**Putar kamera:** geser jari di tempat kosong di atas tombol GAS, atau di tengah layar. Kameranya mengelilingi mobil sampai 360 derajat, geser ke atas atau bawah untuk mengubah tingginya. Begitu mobil jalan lagi, kameranya balik sendiri. Di kokpit, gesernya untuk menoleh. Bisa dimatikan di Pengaturan, bagian Setir.
+
 Pencet tombol gambar kamera film di kiri atas untuk ganti pandangan: dari belakang, kap mesin, kokpit, lalu bemper depan. Di pandangan dalam ada kaca spion. Di kokpit setirnya ikut belok, jarumnya jalan, dan wipernya nyala waktu hujan.
 
 ## Mobil kotor, penyok, dan suasana
