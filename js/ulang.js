@@ -5,6 +5,7 @@ import * as KG from './karang.js';
 import * as T from 'three';
 import * as W from './dunia.js';
 import * as MB from './mobil.js';
+import * as LP from './lampu.js';
 import * as SK from './sirkuit.js';
 import * as AR from './arena.js';
 import * as MD from './mode.js';
@@ -34,7 +35,7 @@ const bk=G=>{const d=G.userData.D;return!d?1:d.motor?.8:d.rangka=='gokart'?.72:d
 export const beres=()=>{if(P)tutup(1)};
 export function tutup(diam){const p=P;if(!p)return;P=null;const r=p.r;AR.lepas();if(KG.perlu(r.J))KG.lepas();if(r.tanah)MD.tanah(null);D.gerbang(r.J,0);W.setPolos(false);W.aturCuaca(null);W.kondisi.jam=jam0;for(const c of r.C){c.G.removeFromParent();c.G.scale.setScalar(c.ls);c.G.visible=c.lv;if(!c.aku)X.A.mesinTeman('ul'+c.b.id)}const m=X.mob();m.visible=true;if(!m.parent)X.S.add(m);X.lompatKam();if(diam)return;D.pasangPodium?.(p.asal);if(p.asal=='podium'&&X.waktuHabis())return;X.layar(p.asal)}
 function sorot(dt,J,cam,c,jam,t,px){kamera(dt,c,J,cam);W.kondisi.jam=jam;W.perbarui(dt,t,c.p.x,c.p.z,cam,{px,surya:c.p});X.lampu(c.p,c.q)}
-export function kerja(dt,t,cam,px){X.hitungMain(dt);if(NT){nontonLangkah(dt,t,cam,px);return}const p=P;if(!p)return;const r=p.r;if(p.main&&!p.gs){p.t+=dt*p.k;if(p.t>=p.T){p.t=p.T;p.main=0;tombol()}}const[jam,bs]=letak(r,p.t),ds=p.main&&!p.gs?dt*p.k:0;for(const c of r.C)MB.gerakRoda(c.G,c.v,c.st||0,ds);const c=r.C[p.fk];if(r.arO)AR.aturBasah(bs);AR.aturPenonton(dt,p.t+10,c.p,r.C.slice(1).map(q=>({p:q.p,v:q.v})),1);AR.bendera(p.t+20,p.t<6?'hijau':p.t>p.T-6?'kotak':'','',c.m,W.kondisi.malam);
+export function kerja(dt,t,cam,px){X.hitungMain(dt);if(NT){nontonLangkah(dt,t,cam,px);return}const p=P;if(!p)return;const r=p.r;if(p.main&&!p.gs){p.t+=dt*p.k;if(p.t>=p.T){p.t=p.T;p.main=0;tombol()}}const[jam,bs]=letak(r,p.t),ds=p.main&&!p.gs?dt*p.k:0;for(const c of r.C){MB.gerakRoda(c.G,c.v,c.st||0,ds);LP.atur(c.G.userData.lampu,LP.duga(c,c.v,ds))}const c=r.C[p.fk];if(r.arO)AR.aturBasah(bs);AR.aturPenonton(dt,p.t+10,c.p,r.C.slice(1).map(q=>({p:q.p,v:q.v})),1);AR.bendera(p.t+20,p.t<6?'hijau':p.t>p.T-6?'kotak':'','',c.m,W.kondisi.malam);
  suara(c,r.C.map((q,i)=>i?q:{...q,b:null}),dt,p.main,cam);if(c.nt&&ds&&Math.random()<dt*40){f0.set(0,0,1).applyQuaternion(c.q);X.semprot(c.p.clone().addScaledVector(f0,-2.2).add(V(0,.4,0)),1,'#6fc8ff',{s:.5,y:.3,z:.26,b:.4,umur:.22,a:.8,keras:1})}sorot(dt,r.J,cam,c,jam,t,px);const g=$('ulG');if(g)g.style.setProperty('--p',(p.t/p.T*100).toFixed(1)+'%')}
 function suara(c,L,dt,main,cam){const rp=v=>clamp(.18+.78*((v/11.5)%1)*clamp(v/9,0,1),.1,.95);X.A.mesin(rp(c.v),main&&c.v>1,dt,{cepat:true,senyap:!main});X.A.suasana(c.v*.6,0,'aspal',0,W.kondisi.hujan,{});for(const q of L)if(q.b)X.A.mesinTeman((NT?'':'ul')+q.b.id,null,2,rp(q.v||0),!!main&&q.v>1,q===c?999:cam.position.distanceTo(q.p))}
 const tombol=()=>{const e=$('ulB').querySelector('[data-u=main]');if(e&&P)e.innerHTML=sv(P.main?'henti':P.t>=P.T?'ulang':'main')};

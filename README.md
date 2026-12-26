@@ -16,7 +16,7 @@ Main di: https://fikrihaddad198-sys.github.io/pulau-ngebut/
 - Bawaannya main 30 menit, lalu istirahat 15 menit. Hitungannya satu untuk dua mode, jadi ganti mode tidak menambah waktu.
 - Waktu istirahat mobilnya tidur, dan sisa waktunya kelihatan di layar. Kalau mau dibuka lebih cepat, pencet **Buka** lalu jawab soal hitungannya. Salah 3 kali harus tunggu 2 menit.
 - Balapan yang sedang jalan tidak dipotong. Kuncinya baru muncul sesudah selesai.
-- Batas main, lama istirahat, pindahkan progres, dan hapus progres ada di **Pengaturan**, bagian **Orang tua**. Bagian itu juga harus jawab soal.
+- Batas main, lama istirahat, pindahkan progres, dan hapus progres ada di **Settings**, bagian **Orang tua**. Bagian itu juga harus jawab soal.
 
 ## Jalan Pelangi: belajar sambil nyetir
 
@@ -32,7 +32,7 @@ Khusus mode Anak. Tiap 1 menit main, mobilnya masuk sendiri ke jalan di atas awa
 - **Kalau salah** tidak ada hukuman. Suaranya menyebut apa yang dilewati, lalu ditanya lagi dengan bantuan.
 - **Naik sendiri:** hal baru cuma satu tiap sesi, dan baru masuk kalau yang lama sudah nempel. Dianggap hafal kalau 5 dari 6 jawaban terakhir benar tanpa bantuan.
 - **Tidak bisa dilewati:** pulang ke beranda atau menutup game tidak menghapus gilirannya. Balapan dan misi yang sedang jalan tidak dipotong, kuisnya menunggu sampai selesai.
-- **Rapor:** Pengaturan, bagian **Belajar**. Isinya warna, berhitung, bentuk, ukuran, dan perasaan yang sudah dikenal. Waktunya bisa diganti 1, 2, 3, 5, atau 10 menit, atau dimatikan. Bagian ini dikunci soal hitungan.
+- **Rapor:** Settings, bagian **Belajar**. Isinya warna, berhitung, bentuk, ukuran, dan perasaan yang sudah dikenal. Waktunya bisa diganti 1, 2, 3, 5, atau 10 menit, atau dimatikan. Bagian ini dikunci soal hitungan.
 
 ### Cerita perasaan
 
@@ -58,7 +58,7 @@ Pencet **Balapan** di beranda. Petanya bergambar: 12 balapan, dan tiap tiga bala
 
 - Jalur warna di aspal: hijau ngebut, kuning pelan sedikit, merah pelan.
 - Di atas layar: medali posisi, bendera putaran, dan waktu.
-- Setir dan remnya dibantu, jadi pencet GAS saja sudah bisa sampai finis. Banyaknya bantuan diatur di Pengaturan, bagian Nyetir.
+- Setir dan remnya dibantu, jadi pencet GAS saja sudah bisa sampai finis. Banyaknya bantuan diatur di Settings, bagian Controls.
 - Di lintasan ada kerucut yang boleh ditabrak, papan ngebut di aspal, gerbang pelangi, dan papan panah di tikungan. Di Rumah Pohon balapannya hujan.
 - Nempel di belakang mobil lawan = kebawa anginnya, jadi lebih kencang.
 - Balapan 2 putaran atau lebih punya **pit**: pencet tombol gambar kunci inggris, mobilnya masuk, dilayani, dan keluar sendiri.
@@ -118,37 +118,37 @@ Mobil formula dan gokart juga bisa dibeli di garasi.
 
 ## Mutu gambar
 
-Diatur di Pengaturan, bagian **Gambar**. Bawaannya **Otomatis**: naik turun sendiri menurut kelancaran di HP itu, dari Paling ringan sampai Bagus. **Paling bagus** dan **Ultra** cuma jalan kalau dipilih sendiri. Paling bagus butuh HP kencang, Ultra butuh HP kelas atas atau komputer.
+Diatur di Settings, bagian **Graphics**. Bawaannya **Otomatis**: naik turun sendiri menurut kelancaran di HP itu, dari Very Low sampai High. **Very High** dan **Ultra** cuma jalan kalau dipilih sendiri. Very High butuh HP kencang, Ultra butuh HP kelas atas atau komputer.
 
 | Teknik | Mulai dari mutu |
 |---|---|
 | ACES filmic tone mapping, cat bunglon yang warnanya berubah menurut sudut pandang | semua |
-| Kabut volumetrik, cahaya tepi (fresnel), daun tembus cahaya (subsurface) | Ringan |
-| Angin: pohon, rumput, dan bunga bergoyang, dan rumput rebah di dekat mobil | Ringan |
-| Aurora waktu malam di daerah salju, pelangi sebentar setelah hujan lewat | Ringan |
-| Noise prosedural, normal map dan roughness map tanah dan aspal, genangan hujan, kaustik air, bayangan awan, lantai garasi memantul | Sedang |
-| Bloom dari benda yang menyala, bayangan lembut yang makin jauh makin kabur, normal map gedung | Bagus |
-| Tekstur tanah, rumput, pasir, batu, dan aspal dari foto asli (photoscan), ubin trotoar di kota | Bagus |
-| Cat mobil berserpih logam dengan lapisan pernis (clearcoat flake), butiran air di bodi waktu hujan | Bagus |
-| Silau lensa waktu menghadap matahari (lens flare) | Bagus |
-| Jendela dan kusen gedung benar-benar masuk dan menonjol (parallax occlusion) | Bagus |
-| Bayangan bertingkat (cascaded shadow maps): pohon dan gedung jauh ikut punya bayangan | Bagus |
-| Riak air di sekitar mobil dan cincin tetes hujan (ripple simulation) | Bagus |
-| Bekas ban yang tenggelam di salju dan pasir, lalu pelan-pelan tertutup lagi. Di mutu lain cukup garis tipis | Bagus |
-| Asap dan debu tebal yang kena cahaya matahari (volumetric smoke) | Bagus |
-| Udara panas di belakang knalpot dan di kaki langit gurun (heat haze) | Bagus |
-| Ambient occlusion, sinar matahari menembus kabut (god rays), pantulan di air laut | Paling bagus |
-| Pantulan sekitar yang ikut bergerak di bodi, kaca, dan genangan (dynamic reflections) | Paling bagus |
-| Ruangan di balik jendela gedung (interior mapping): ada sofa, lukisan, tanaman, dan gorden, dan malam hari lampunya menyala | Paling bagus |
-| Blur gerak per benda: jalan dan pohon kabur waktu ngebut, mobil sendiri tetap tajam | Paling bagus |
+| Kabut volumetrik, cahaya tepi (fresnel), daun tembus cahaya (subsurface) | Low |
+| Angin: pohon, rumput, dan bunga bergoyang, dan rumput rebah di dekat mobil | Low |
+| Aurora waktu malam di daerah salju, pelangi sebentar setelah hujan lewat | Low |
+| Noise prosedural, normal map dan roughness map tanah dan aspal, genangan hujan, kaustik air, bayangan awan, lantai garasi memantul | Medium |
+| Bloom dari benda yang menyala, bayangan lembut yang makin jauh makin kabur, normal map gedung | High |
+| Tekstur tanah, rumput, pasir, batu, dan aspal dari foto asli (photoscan), ubin trotoar di kota | High |
+| Cat mobil berserpih logam dengan lapisan pernis (clearcoat flake), butiran air di bodi waktu hujan | High |
+| Silau lensa waktu menghadap matahari (lens flare) | High |
+| Jendela dan kusen gedung benar-benar masuk dan menonjol (parallax occlusion) | High |
+| Bayangan bertingkat (cascaded shadow maps): pohon dan gedung jauh ikut punya bayangan | High |
+| Riak air di sekitar mobil dan cincin tetes hujan (ripple simulation) | High |
+| Bekas ban yang tenggelam di salju dan pasir, lalu pelan-pelan tertutup lagi. Di mutu lain cukup garis tipis | High |
+| Asap dan debu tebal yang kena cahaya matahari (volumetric smoke) | High |
+| Udara panas di belakang knalpot dan di kaki langit gurun (heat haze) | High |
+| Ambient occlusion, sinar matahari menembus kabut (god rays), pantulan di air laut | Very High |
+| Pantulan sekitar yang ikut bergerak di bodi, kaca, dan genangan (dynamic reflections) | Very High |
+| Ruangan di balik jendela gedung (interior mapping): ada sofa, lukisan, tanaman, dan gorden, dan malam hari lampunya menyala | Very High |
+| Blur gerak per benda: jalan dan pohon kabur waktu ngebut, mobil sendiri tetap tajam | Very High |
 | Aspal basah memantulkan gedung dan mobil (screen space reflections) | Ultra |
 | Awan tiga dimensi yang diam-diam dihitung sedikit demi sedikit (volumetric clouds) | Ultra |
 | Cahaya pantul: tembok merah memerahkan trotoar di depannya, etalase menerangi jalan malam hari (global illumination) | Ultra |
 | Latar kabur di mode foto seperti lensa kamera (depth of field), diatur tombol ketiga di mode foto | semua |
 
-Di **Bagus**, **Paling bagus**, dan **Ultra** semua efeknya tetap nyala. Kalau HP tidak kuat, dunianya digambar sedikit lebih kecil, lalu dibesarkan dan ditajamkan lagi. Sasarannya 40 gambar sedetik. Tombol dan tulisan tetap setajam biasa.
+Di **High**, **Very High**, dan **Ultra** semua efeknya tetap nyala. Kalau HP tidak kuat, dunianya digambar sedikit lebih kecil, lalu dibesarkan dan ditajamkan lagi. Sasarannya 40 gambar sedetik. Tombol dan tulisan tetap setajam biasa.
 
-**Tombol on/off tiap efek:** ada 16 di Pengaturan, bagian **Gambar**, di bawah Angka kelancaran, plus **Semua efek** buat mematikan atau menyalakan semuanya sekaligus. Berlaku di dua mode. Efek yang butuh mutu lebih tinggi dari yang dipilih diberi keterangan, misalnya "Mulai mutu Ultra". Kalau gamenya berat, coba matikan **Bayangan** dulu.
+**Tombol on/off tiap efek:** ada 16 di Settings, bagian **Graphics**, di bawah FPS Counter, plus **All Effects** buat mematikan atau menyalakan semuanya sekaligus. Berlaku di dua mode. Efek yang butuh mutu lebih tinggi dari yang dipilih diberi keterangan, misalnya "Mulai mutu Ultra". Kalau gamenya berat, coba matikan **Bayangan** dulu.
 
 Kalau HP menolak salah satu cara ini, gamenya ketahuan sendiri waktu dibuka dan balik ke gambar biasa.
 
@@ -170,7 +170,7 @@ Pencet tombol gambar kamera film di kiri atas untuk ganti pandangan: dari belaka
 - Makin banyak putaran, garis balapnya makin gelap oleh karet ban. Di mode Dewasa jalurnya jadi sedikit lebih nempel.
 - Di trotoar kota dan halaman desa ada orang jalan-jalan. Bajunya beda tiap daerah, dan waktu hujan mereka pakai payung. Pencet klakson, mereka melambai. Mereka tidak pernah ada di jalan dan tidak bisa ketabrak: kalau mobil naik trotoar, mereka minggir sendiri.
 - Waktu pelan kedengaran burung, jangkrik, kodok, dan ombak, tergantung tempat dan jamnya.
-- HP bergetar pelan di jalan kasar dan waktu ban terkunci. Getar, kaca spion, dan suara angin diatur di Pengaturan. Suara angin bawaannya mati.
+- HP bergetar pelan di jalan kasar dan waktu ban terkunci. Getar, kaca spion, dan suara angin diatur di Settings. Suara angin bawaannya mati.
 
 ## Kelas dan merek mobil
 
@@ -189,13 +189,14 @@ Ada 63 kendaraan, dibagi empat kelas menurut top speed standarnya. Di garasi uru
 
 ## Racikan mesin
 
-Di mode Dewasa: **Garasi**, **Setelan**, lalu **Racikan**. Ada lima angka yang bisa diputar: tekanan turbo, kompresi, campuran bensin, waktu api, dan noken as.
+Di mode Dewasa: **Garasi**, **Tuning**, lalu **Custom**. Ada lima angka yang bisa diputar: tekanan turbo, kompresi, campuran bensin, waktu api, dan noken as.
 
 - Tiap mesin punya titik pasnya sendiri, dan lima angka itu saling mempengaruhi. Turbo dinaikkan, kompresinya harus turun, bensinnya harus lebih kaya, dan apinya harus lebih mundur.
 - Sesudah diubah, pencet **Tes dyno**. Grafik tenaganya digambar lagi, nilainya keluar (pabrik 50, pas 100), dan montirnya bilang bagian mana yang paling salah.
 - Common yang pas bisa menyamai Epic standar, dan Rare yang pas bisa menyamai Legend standar. Legend yang pas tetap paling kencang.
 - Racikan yang salah bikin tenaga turun dan mesin gampang panas. Kalau kepanasan mobilnya pelan sebentar, tapi tidak pernah rusak.
 - Racikan yang kaya bensin dan turbonya tinggi lebih boros.
+- Suara mesinnya ikut racikan: turbo tinggi lebih bersiul, bensin kaya meletup waktu gas dilepas, noken as besar langsamnya pincang, dan racikan yang maksa bunyinya ngelitik.
 - Tiga tempat simpan, A, B, dan C, buat tiap mobil. Tombol panah balik mengembalikan ke racikan pabrik.
 - Mobil listrik punya lima angka sendiri: arus, tegangan, suhu baterai, sudut fasa, dan medan motor.
 
@@ -205,11 +206,29 @@ Di mode Anak semua itu diganti satu tombol bergambar **montir** di garasi. Tiap 
 
 Bintang dipakai di garasi untuk mesin (top speed), turbo (akselerasi), transmisi (gigi lebih banyak, opernya lebih cepat), kaki-kaki (handling), bodykit, rem, sayap, tinggi mobil, ban, velg, gambar, lampu, kaca film, klakson, dan knalpot. Tiap knalpot punya bentuk dan suara sendiri. Tiga batang di atas mobil menunjukkan kemampuannya.
 
-Di mode Dewasa ada halaman **Setelan** dengan tiga bagian. Kaki-kaki: sayap, sebaran berat, suspensi, pembagian rem, dan tekanan ban. Mesin: gigi, ECU, dan gardan, lengkap dengan grafik tenaga kuda dan torsinya. Racikan: lihat di atas.
+Di mode Dewasa ada halaman **Tuning**. Semuanya gratis, bisa diganti kapan saja, dan selalu ada untung ruginya:
+
+- **Chassis:** downforce, sebaran berat, suspensi, tinggi mobil, dan anti-roll bar.
+- **Tires:** tekanan ban, camber, dan besar belokan roda depan.
+- **Gears:** final drive, differential, dan panjang tiap gigi satu per satu.
+- **Brakes:** pembagian rem, kuatnya rem, dan galaknya rem tangan.
+- **ECU:** tarikan bawah atau napas atas, lengkap dengan grafik tenaga kuda dan torsinya.
+- **Custom:** racikan mesin, lihat di atas.
 
 Di mode Anak halaman itu diganti **Gaya**: empat gambar, yaitu biasa, nempel, ngepot, dan ngebut. Gratis dan bisa diganti kapan saja.
 
-Cara drift: pencet panah belok, lalu pencet **DRIFT** sekali. Mobil terus drift selama gasnya ditahan, walau panahnya sudah dilepas. Berhenti drift: lepas gas, atau pencet panah lawannya sebentar. Panah lawan ditahan = ekornya dilempar ke sisi lain. Selama DRIFT ditahan, mobil melambat. DRIFT ditahan waktu pelan sambil belok = putar balik.
+Drift punya dua cara, dipilih di Settings, bagian **Controls**, baris **Drift Mode**. Cara mulainya sama: pencet panah belok, lalu pencet **DRIFT** sekali.
+
+- **Manual** (bawaan mode Dewasa): tahan gas, mobil makin miring dan makin masuk ke tikungan. Lepas gas, jalannya melebar. Panah lawan mengecilkan sudutnya, dan kalau ditahan ekornya dilempar ke sisi lain. Tanpa Stability Control, gas yang ditahan terus bikin mobil muter.
+- **Auto** (bawaan mode Anak): mobil mengikuti jalan sendiri selama gasnya ditahan, walau panahnya sudah dilepas. Berhenti drift: lepas gas, atau pencet panah lawannya sebentar.
+
+Selama DRIFT ditahan, mobil melambat. DRIFT ditahan waktu pelan sambil belok = putar balik.
+
+## Teleport dan lampu mobil
+
+Buka peta, pilih tempat, lalu pencet **Teleport** buat langsung sampai, atau **Berangkat** buat jalan ke sana.
+
+Lampu rem dan lampu mundur nyala di semua mobil. Mobil lain di jalan juga nyalain sein sebelum belok.
 
 ## Penggerak: FWD, RWD, AWD
 
@@ -241,12 +260,12 @@ Buka link di atas di semua HP, pencet **Bareng**, lalu pencet 3 gambar yang sama
 
 ## Kalau gambarnya patah-patah
 
-Buka Pengaturan, bagian **Gambar**, lalu cek baris **Mutu gambar**.
+Buka Settings, bagian **Graphics**, lalu cek baris **Graphics Quality**.
 
 - **Otomatis** (bawaan): game mengukur kelancaran di HP itu, lalu menurunkan atau menaikkan mutu gambarnya sendiri. Waktu balapan mutunya cuma bisa turun, tidak naik.
-- **Paling ringan** sampai **Ultra**: mutunya dikunci di pilihan itu. Mulai dari Bagus, ketajamannya menyesuaikan sendiri. Kalau masih patah-patah, pilih yang lebih ringan atau balik ke Otomatis.
-- **Angka kelancaran**: menampilkan jumlah gambar per detik di bawah layar. Baris keduanya menunjukkan bagian gambar mana yang paling berat di HP itu, kalau GPU-nya bisa diukur.
-- **Tes HP**: pilihan ketiga di baris Angka kelancaran. Tutup pengaturannya dan jalan biasa selama 12 detik. Tiap bagian gambar dimatikan bergantian, lalu hasilnya muncul di bawah layar. Dari situ kelihatan apa yang berat di HP itu.
+- **Very Low** sampai **Ultra**: mutunya dikunci di pilihan itu. Mulai dari High, ketajamannya menyesuaikan sendiri. Kalau masih patah-patah, pilih yang lebih ringan atau balik ke Otomatis.
+- **FPS Counter**: menampilkan jumlah gambar per detik di bawah layar. Baris keduanya menunjukkan bagian gambar mana yang paling berat di HP itu, kalau GPU-nya bisa diukur.
+- **Benchmark**: pilihan ketiga di baris FPS Counter. Tutup pengaturannya dan jalan biasa selama 12 detik. Tiap bagian gambar dimatikan bergantian, lalu hasilnya muncul di bawah layar. Dari situ kelihatan apa yang berat di HP itu.
 
 ## Kredit
 

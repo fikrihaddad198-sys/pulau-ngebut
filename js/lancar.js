@@ -1,7 +1,7 @@
 // Menjaga permainan tetap lancar. Kecepatan gambar diukur langsung di HP ini, lalu mutu gambar turun atau naik sendiri.
 // Anak tangga dari paling bagus ke paling ringan. g = mutu gambar, s = ketajaman, k = tepi layar kabur waktu ngebut
 export const TANGGA=[{g:2,s:1,k:1},{g:1,s:1,k:1},{g:1,s:1,k:0},{g:1,s:.86,k:0},{g:1,s:.72,k:0},{g:0,s:1.1,k:0},{g:0,s:.86,k:0},{g:-1,s:1.1,k:0}];
-export const NAMA={'-1':'Paling ringan',0:'Ringan',1:'Sedang',2:'Bagus',3:'Paling bagus',4:'Ultra'};
+export const NAMA={'-1':'Very Low',0:'Low',1:'Medium',2:'High',3:'Very High',4:'Ultra'};
 // Bagus dan Paling bagus yang dipilih sendiri: semua efeknya tetap nyala. Kalau HP tidak kuat, dunianya digambar sedikit lebih kecil lalu dibesarkan dan ditajamkan
 export const SKALA=[1,.88,.78,.7,.62,.55];
 let H=null,n=0,jm=0,js=0,telat=0,jelek=0,t0=0,jeda=2,berat=0,mulus=0,naikT=-1e9,dulu=null,jam=0,hz=60,hzL=[],hzN=0;

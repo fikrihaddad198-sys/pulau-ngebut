@@ -4,6 +4,7 @@
 // Tidak ada hukuman: kalau salah, suara menyebut apa yang dilewati, lalu pertanyaannya diulang dengan bantuan.
 import * as T from 'three';
 import * as MB from './mobil.js';
+import * as LP from './lampu.js';
 import {mergeGeometries} from './../lib/BufferGeometryUtils.js';
 import{IKM}from'./menu.js';
 import{BT,LOMPAT,rangka,svgBentuk}from'./bentuk.js';
@@ -172,7 +173,7 @@ export function kerja(dt,t){const p=P;if(!p)return;X.hitungMain(dt);p.t+=dt;cons
  if(q?.u&&q.j=='kenal'&&!p.sr&&!p.jd){q.ks+=dt;gerb[0].pt=q.ks<.95;gerb[1].pt=q.ks>=.95&&q.ks<2.3}
  CR.sisa(t,p);gerakKertas(dt);
  // mobil
- const h=arah(p.s)-Math.atan2(vq,Math.max(p.v,6))*.85;tt(p.s,p.q,0,m.position);let lp=0,lm=0;{const f=q&&!p.akh?q.j=='bentuk'?p.jw==-p.sd?q.d:q.c:q.f:'',d=f?p.s-q.s:99;if(d>-7.5&&d<7.5){const a=d/15*Math.PI,h=LOMPAT[f];lp=h*Math.cos(a)**2;lm=-h*Math.sin(2*a)*Math.PI/15}}m.position.y+=lp;m.quaternion.setFromEuler(E4.set(-miring(p.s)-Math.atan(lm)*.8,h,0,'YXZ'));const rl=clamp(vq*.022,-.09,.09);if(u.motor)m.rotateZ(rl*3.4);u.badan.position.y=(u.yb||0)+Math.sin(t*31)*.0035;u.badan.rotation.set(p.v<vm-.5?-.012:0,0,u.motor?0:rl);MB.gerakRoda(m,p.v,clamp(-vq*.09,-.7,.7),dt);u.by.visible=true;for(const a of u.lampu.api){a.visible=!!p.akh||p.bs>0;if(a.visible)a.scale.setScalar((.9+R()*.45)*(a.userData.k||1))}for(const a of u.lampu.rem)a.material=p.tny&&!p.jw&&p.v<11?u.H.rem:u.H.tail;if(u.tf)MB.ubahBentuk(u,false,false,dt);if(u.bl)u.bl.rotation.z+=dt*4;
+ const h=arah(p.s)-Math.atan2(vq,Math.max(p.v,6))*.85;tt(p.s,p.q,0,m.position);let lp=0,lm=0;{const f=q&&!p.akh?q.j=='bentuk'?p.jw==-p.sd?q.d:q.c:q.f:'',d=f?p.s-q.s:99;if(d>-7.5&&d<7.5){const a=d/15*Math.PI,h=LOMPAT[f];lp=h*Math.cos(a)**2;lm=-h*Math.sin(2*a)*Math.PI/15}}m.position.y+=lp;m.quaternion.setFromEuler(E4.set(-miring(p.s)-Math.atan(lm)*.8,h,0,'YXZ'));const rl=clamp(vq*.022,-.09,.09);if(u.motor)m.rotateZ(rl*3.4);u.badan.position.y=(u.yb||0)+Math.sin(t*31)*.0035;u.badan.rotation.set(p.v<vm-.5?-.012:0,0,u.motor?0:rl);MB.gerakRoda(m,p.v,clamp(-vq*.09,-.7,.7),dt);u.by.visible=true;for(const a of u.lampu.api){a.visible=!!p.akh||p.bs>0;if(a.visible)a.scale.setScalar((.9+R()*.45)*(a.userData.k||1))}for(const a of u.lampu.rem)a.material=p.tny&&!p.jw&&p.v<11?u.H.rem:u.H.tail;LP.atur(u.lampu,p.tny&&!p.jw&&p.v<11);if(u.tf)MB.ubahBentuk(u,false,false,dt);if(u.bl)u.bl.rotation.z+=dt*4;
  // kamera di belakang mobil
  if(CR.kamera(dt,cam,t)){p.ct=null;p.fv=50}else{const bk=u.D.kotak?1.42:u.D.w>2?1.22:u.D.motor?.8:1;tt(p.s-8.4*bk,p.q*.45,3.5*bk,v1);tt(p.s+13,p.q*.3,1.7,v2);if(!p.ct){p.ct=v1.clone();p.cl=v2.clone()}const e=1-Math.exp(-dt*9);p.ct.lerp(v1,e);p.cl.lerp(v2,e);if(p.ct.distanceTo(v1)>9){p.ct.copy(v1);p.cl.copy(v2)}const as=X.aspek();p.fv+=((p.bs>0||p.akh?58:p.kl?54:50)-p.fv)*(1-Math.exp(-dt*5));if(cam.aspect!=as||Math.abs(cam.fov-p.fv)>.02){cam.aspect=as;cam.fov=p.fv;cam.updateProjectionMatrix()}cam.position.copy(p.ct);cam.up.set(0,1,0);cam.lookAt(p.cl)}tt(p.s+300,0,-34,v3);pel.position.copy(v3);pel.lookAt(cam.position.x,v3.y,cam.position.z);
  X.A.mesin(.1,false,dt,{senyap:1});X.A.suasana(0,0,'aspal',0,0,{senyap:1})}

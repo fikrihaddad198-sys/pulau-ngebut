@@ -3,6 +3,7 @@
 import * as T from 'three';
 import * as W from './dunia.js';
 import * as MB from './mobil.js';
+import * as LP from './lampu.js';
 import * as SK from './sirkuit.js';
 import * as TD from './dewasa_layar.js';
 import * as AR from './arena.js';
@@ -47,7 +48,7 @@ export const SERI=[
  {n:'Semi Pro',w:'#ffc21a',cr:6500,xp:310,ev:[['gurun',0,2,440,SIANG],['blok',0,5,465,MALAM,{p:1}],['gunung',0,1,485,SORE,{l:1}],['salju',1,3,505,SIANG,{r:1}]],kj:['Piala Gurun',[['gurun',1,1,{r:1}],['kincir',1,1],['gunung',1,1]],525]},
  {n:'Pro',w:'#ff5a1f',cr:10000,xp:400,ev:[['pantai',0,1,565,SIANG],['kincir',1,2,590,SORE,{c:2}],['pasar',1,4,620,MALAM,{p:1,r:1}],['tol',0,1,645,SIANG,{l:1}]],kj:['Piala Laut',[['pantai',1,1],['tol',1,1,{l:1}],['kota',0,4,{p:1}]],670]},
  {n:'Legenda',w:'#ff3bd0',cr:15000,xp:520,ev:[['gunung',1,1,715,SIANG,{c:1}],['gurun',1,2,745,MALAM,{r:1}],['hutan',1,3,775,SORE,{p:1,c:2}],['pulau',0,1,805,SIANG,{l:1}]],kj:['Juara Pulau',[['kota',1,3,{r:1}],['pohon',0,2,{c:1}],['pantai',0,1],['pulau',1,1]],840]}];
-export const kunciEv=(s,e)=>s+'_'+e,medali=k=>{const m=dw().ev[k]?.m;return m&&m<4?4-m:0},poinSeri=s=>SERI[s].ev.reduce((a,_,e)=>a+medali(kunciEv(s,e)),0),seriBuka=s=>s==0||poinSeri(s-1)>=6&&seriBuka(s-1),pialaBuka=s=>seriBuka(s)&&poinSeri(s)>=4;
+export const kunciEv=(s,e)=>s+'_'+e,medali=k=>{const m=dw().ev[k]?.m;return m&&m<4?4-m:0},poinSeri=s=>SERI[s].ev.reduce((a,_,e)=>a+medali(kunciEv(s,e)),0),seriBuka=s=>s==0||!!X.x().penuh||poinSeri(s-1)>=6&&seriBuka(s-1),pialaBuka=s=>seriBuka(s)&&(!!X.x().penuh||poinSeri(s)>=4);
 export const jmlEmas=()=>Object.values(dw().ev).filter(e=>e.m==1).length;
 const HP=[1,.7,.5,.35,.25,.2],HX=[1,.8,.65,.5,.4,.35],POIN=[10,7,5,3,2,1];
 // ---------- lawan ----------
@@ -80,7 +81,7 @@ export function aturBantuan(){const s=X.setir,o=on?dw()?.o:null;s.tc=o?o.tc:1;s.
 export const angkat=()=>AT.angkat+(B?.a.mk=='reli'?MD.naik:0),diPit=()=>!!B&&B.pt?.st>1,pitJalan=(dt,t)=>AT.pitPemain(B,dt,t),pesanPit=()=>{if(!B)return;AT.pesan(B);TD.tombolPit?.(B)},pilihBan=i=>{if(B)B.pt.ban=i};
 export function kembali(){if(!B)return;const s=X.setir,q=SK.di(B.J,B.m,clamp(B.of,-2,2));s.taruh(q.x,q.y+.3,q.z,Math.atan2(q.dx,q.dz));if(B.t>0)s.v.set(q.dx*9,0,q.dz*9);B.k=q.i;B.s=SK.lipat(B.J,B.m);B.luarT=B.balikT=0;B.kb=0;X.lompatKam()}
 // ---------- lawan: ikut garis balap, menyalip, dan jaga jarak ----------
-function taruh(l,dt){const J=B.J,q=SK.di(J,l.m,l.of,l.q);l.p.set(q.x,q.y,q.z);const a=Math.atan2(q.dx,q.dz)+clamp(Math.atan2(l.dof||0,Math.max(6,l.v)),-.3,.3);let w=a-l.a;w=Math.atan2(Math.sin(w),Math.cos(w));l.a=dt?l.a+w*Math.min(1,dt*9):a;l.st=lerp(l.st,clamp(-w*3-J.kur[q.i]*9,-1,1),.2);const j=(q.i+1)%J.n,sl=(J.y[j]-J.y[q.i])/J.ds;l.G.position.copy(l.p);l.G.rotation.set(0,l.a+(l.mu||0),0);l.G.rotateX(-Math.atan(sl));l.G.rotateZ(clamp(-J.kur[q.i]*l.v*l.v*.0016,-.06,.06)+(q.bk?Math.atan(q.bk):0));if(dt)MB.gerakRoda(l.G,l.v,l.st,dt)}
+function taruh(l,dt){const J=B.J,q=SK.di(J,l.m,l.of,l.q);l.p.set(q.x,q.y,q.z);const a=Math.atan2(q.dx,q.dz)+clamp(Math.atan2(l.dof||0,Math.max(6,l.v)),-.3,.3);let w=a-l.a;w=Math.atan2(Math.sin(w),Math.cos(w));l.a=dt?l.a+w*Math.min(1,dt*9):a;l.st=lerp(l.st,clamp(-w*3-J.kur[q.i]*9,-1,1),.2);const j=(q.i+1)%J.n,sl=(J.y[j]-J.y[q.i])/J.ds;l.G.position.copy(l.p);l.G.rotation.set(0,l.a+(l.mu||0),0);l.G.rotateX(-Math.atan(sl));l.G.rotateZ(clamp(-J.kur[q.i]*l.v*l.v*.0016,-.06,.06)+(q.bk?Math.atan(q.bk):0));if(dt)MB.gerakRoda(l.G,l.v,l.st,dt);LP.atur(l.G.userData.lampu,LP.duga(l,l.v,dt))}
 const ruang=(J,m,q={})=>{let lo=-99,hi=99;for(const d of[0,12,26]){SK.di(J,m+d,0,q);lo=Math.max(lo,q.lo);hi=Math.min(hi,q.hi)}return[lo,hi]};
 function langkahLawan(l,dt,semua){const J=B.J;if(TT.mutar(B,l,dt,taruh))return;if(l.fin!=null&&B.beres){l.v=lerp(l.v,14,dt*.6)}const q=l.q,kd=B.t<l.siap;let vt=kd?0:AT.lajuLawan(B,l,q)*l.f;
  // jarak dengan pemain: yang di depan agak santai, yang ketinggalan sedikit dibantu
@@ -163,7 +164,7 @@ export const SEKOLAH=[
  {k:'rem',n:'Titik rem',id:'pasar',lap:2,tg:[2,4,6],hit:'rem',d:'Ngerem itu waktu mobil masih lurus, bukan di tengah tikungan. Patokannya papan 100, 50, dan 25 meter.',c:'Mulai ngerem pas garisnya berubah merah, lalu lepas sebelum belok.'},
  {k:'apex',n:'Apex',id:'hutan',lap:1,tg:[2,4,6],hit:'apex',d:'Apex itu titik paling dalam di tikungan. Di lintasan ditandai cat hijau dan tiang kuning.',c:'Lewat sedekat mungkin sama tiang kuningnya.'},
  {k:'trail',n:'Trail braking',id:'blok',lap:2,tg:[1,2,4],hit:'trail',d:'Rem dilepas pelan sambil mulai belok. Beban pindah ke ban depan, jadi moncongnya lebih gampang masuk.',c:'Tahan REM sebentar waktu mulai belok, lepas sebelum tiang kuning.'},
- {k:'gas',n:'Kontrol gas',id:'pasar',lap:2,tg:[1,3,5],hit:'gas',o:{tc:0},d:'Keluar tikungan, gas penuh bikin ban belakang muter. Kontrol traksi di latihan ini dimatiin.',c:'Keluar tikungan, pencet GAS putus-putus dulu, baru ditahan.'},
+ {k:'gas',n:'Kontrol gas',id:'pasar',lap:2,tg:[1,3,5],hit:'gas',o:{tc:0},d:'Keluar tikungan, gas penuh bikin ban belakang muter. Traction Control di latihan ini dimatiin.',c:'Keluar tikungan, pencet GAS putus-putus dulu, baru ditahan.'},
  {k:'balas',n:'Setir balas',id:'salju',lap:1,tg:[1,3,5],hit:'balas',o:{tc:0},basah:1,d:'Waktu ekor mobil lepas, setirnya dibalik ke arah ekornya. Jalannya basah biar gampang lepas.',c:'Pencet DRIFT sambil belok, terus tangkap pakai panah lawannya.'},
  {k:'heel',n:'Heel-and-toe',id:'pohon',balik:1,lap:1,tg:[1,3,5],hit:'heel',o:{gigi:1},d:'Turun gigi sambil ngerem bikin ban belakang nyentak. Obatnya gas disenggol sebentar biar putaran mesinnya nyambung.',c:'Sambil REM, pencet tombol gigi minus, lalu senggol GAS.'},
  {k:'nebeng',n:'Nebeng angin',id:'kincir',lap:1,lawan:1,tg:[3,6,10],sat:'dtk',hit:'nebeng',d:'Di belakang mobil lain anginnya lebih ringan, jadi mobil kita lebih kencang dan nitronya keisi.',c:'Nempel di belakang mobil depan, jangan disalip dulu.'}];
@@ -203,7 +204,7 @@ export function jalan(dt){t+=dt;const s=X.setir,v=Math.hypot(s.v.x,s.v.z),m=md()
 export function tampil(dt){HT-=dt;if(HT>0)return;HT=.08;if(!on){if(B?.a.anak)B.a.anak.tampil(B,waktu1);return}const m=md();rusak();TD.kondisi(m.bn,m.rs,aus(),parah(),B?.pt?B.ban:1);if(!B)return;TD.balap(B,waktu1)}
 // tiap bingkai: pita ikut mobil. Kalau lagi jeda, suara mesin lawan dimatikan
 let snp=false;export function bingkai(dt,mn){if(mn){tampil(dt);if(B)SK.aturPita(B.beres?0:B.garis,B.s,Math.hypot(X.setir.v.x,X.setir.v.z))}if(B&&!mn&&!snp)for(const l of B.L)X.A.mesinTeman(l.id,null,3,.1,false,999);snp=!mn}
-export const setelan=(t,m)=>TD.setelan(t,m),ikonSetelan=TD.ikonSetelan;
+export const setelan=(t,m)=>TD.setelan(t,m),ikonSetelan=TD.ikonSetelan,kunciTab=()=>TD.kunciTab();
 export const layarBuka=t=>TD.buka(t),ada=()=>TD.sudah(),dompet=()=>TD.dompet(),kurang=(h,n)=>TD.kurang(h,n),jeda=()=>TD.jeda(),dariGarasi=()=>TD.dariGarasi(),tawarServis=b=>TD.tawarServis(b);
 export const PGN={D:'FWD',B:'RWD',E:'AWD',M:''};
 export const lencana=(t,m)=>{const n=nilaiMobil(t,m);if(!n)return'';const k=SK.kelas(n);return`<span id="gKls" style="background:${k[2]}">${k[0]} ${n}</span>`};
