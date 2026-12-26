@@ -174,14 +174,14 @@ Pencet tombol gambar kamera film di kiri atas untuk ganti pandangan: dari belaka
 
 ## Kelas dan merek mobil
 
-Ada 57 kendaraan, dibagi empat kelas menurut top speed standarnya. Di garasi urutannya selalu dari kiri ke kanan, pelan ke kencang.
+Ada 63 kendaraan, dibagi empat kelas menurut top speed standarnya. Di garasi urutannya selalu dari kiri ke kanan, pelan ke kencang.
 
 | Kelas | Top speed standar | Jumlah | Contoh |
 |---|---|---|---|
-| Common | 122 sampai 150 km/jam | 22 | Aurore Petit, Kansa Nana, Bison Ranch, truk, taksi |
-| Rare | 150 sampai 161 km/jam | 19 | Steinberg Gipfel, Bison Twister, Hoshi Tsuru, reli, polisi |
-| Epic | 166 sampai 176 km/jam | 9 | Kansa Raijin, Vogel Elster, Steinberg Falke, Tempesta Lama, Hanbit Byeol |
-| Legend | 180 sampai 188 km/jam | 7 | Fulmine Sovrana, Norrland Storm, Nusa Cakra, Aurore Nuit |
+| Common | 122 sampai 150 km/jam | 24 | Aurore Petit, Kansa Nana, Norrland Stuga, Bison Ranch, truk, taksi |
+| Rare | 150 sampai 161 km/jam | 20 | Steinberg Gipfel, Wolfe Heron, Bison Twister, Hoshi Tsuru, reli, polisi |
+| Epic | 166 sampai 176 km/jam | 11 | Bison Boulder, Kansa Raijin, Kansa Kirin, Vogel Elster, Steinberg Falke, Tempesta Lama, Hanbit Byeol |
+| Legend | 180 sampai 188 km/jam | 8 | Fulmine Sovrana, Hoshi Ryusei, Norrland Storm, Nusa Cakra, Aurore Nuit |
 
 - Pencet tombol kotak empat di garasi buat lihat semua mobil sekaligus, lalu geser dengan jari. Pencet mobilnya buat dilihat di garasi.
 - Dua belas mereknya karangan sendiri, bukan merek asli: Aurore, Nusa, Kansa, Hoshi, Hanbit, Norrland, Bison, Vogel, Steinberg, Wolfe, Fulmine, dan Tempesta. Tiap merek punya tanda khas, misalnya Aurore matahari terbit, Fulmine kilat, Steinberg puncak gunung, dan Nusa motif parang.
@@ -229,7 +229,7 @@ Berhentikan mobil waktu jalan bebas, lalu pencet tombol kuning gambar kamera. Ge
 
 - **Mode Anak:** satu tugas bergambar per hari, tombolnya gambar kado di beranda. Hadiahnya 50 bintang, dan kado ketujuh 200 bintang. Hari yang terlewat tidak mengurangi apa-apa.
 - **Mode Dewasa:** tiga tantangan harian dan satu mingguan, ada di tombol **Tantangan**.
-- **Koleksi mobil:** 57 kendaraan dibagi 9 kelompok. Kelompok yang lengkap ada hadiahnya.
+- **Koleksi mobil:** 63 kendaraan dibagi 9 kelompok. Kelompok yang lengkap ada hadiahnya.
 
 ## Kereta dan palang pintu
 
