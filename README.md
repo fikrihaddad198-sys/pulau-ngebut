@@ -174,7 +174,7 @@ Pencet tombol gambar kamera film di kiri atas untuk ganti pandangan: dari belaka
 
 ## Kelas dan merek mobil
 
-Ada 63 kendaraan, dibagi empat kelas menurut top speed standarnya. Di garasi urutannya selalu dari kiri ke kanan, pelan ke kencang.
+Ada 69 kendaraan, dibagi empat kelas menurut top speed standarnya. Di garasi urutannya selalu dari kiri ke kanan, pelan ke kencang.
 
 | Kelas | Top speed standar | Jumlah | Contoh |
 |---|---|---|---|
@@ -186,6 +186,7 @@ Ada 63 kendaraan, dibagi empat kelas menurut top speed standarnya. Di garasi uru
 - Pencet tombol kotak empat di garasi buat lihat semua mobil sekaligus, lalu geser dengan jari. Pencet mobilnya buat dilihat di garasi.
 - Dua belas mereknya karangan sendiri, bukan merek asli: Aurore, Nusa, Kansa, Hoshi, Hanbit, Norrland, Bison, Vogel, Steinberg, Wolfe, Fulmine, dan Tempesta. Tiap merek punya tanda khas, misalnya Aurore matahari terbit, Fulmine kilat, Steinberg puncak gunung, dan Nusa motif parang.
 - Jenisnya hatchback, MPV, sedan, wagon, pikap, SUV, coupe, muscle, atap buka, mobil listrik, dan supercar. Semua bisa dipasangi bodykit, sayap, dan upgrade lain.
+- **Kustomisasi di mode Dewasa:** bumper depan, bumper belakang, samping, dan spoiler dipilih terpisah (enam gaya per bagian), bisa dicampur dengan paket bodykit. Ada 10 velg, 11 cat velg, dan 11 warna kaliper rem. Mobil di garasi berputar ke bagian yang lagi dipilih.
 
 ## Racikan mesin
 
@@ -248,7 +249,7 @@ Berhentikan mobil waktu jalan bebas, lalu pencet tombol kuning gambar kamera. Ge
 
 - **Mode Anak:** satu tugas bergambar per hari, tombolnya gambar kado di beranda. Hadiahnya 50 bintang, dan kado ketujuh 200 bintang. Hari yang terlewat tidak mengurangi apa-apa.
 - **Mode Dewasa:** tiga tantangan harian dan satu mingguan, ada di tombol **Tantangan**.
-- **Koleksi mobil:** 63 kendaraan dibagi 9 kelompok. Kelompok yang lengkap ada hadiahnya.
+- **Koleksi mobil:** 69 kendaraan dibagi 9 kelompok. Kelompok yang lengkap ada hadiahnya.
 
 ## Kereta dan palang pintu
 
