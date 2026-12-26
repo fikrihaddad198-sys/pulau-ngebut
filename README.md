@@ -73,7 +73,7 @@ Pencet **Balapan** di beranda. Petanya bergambar: 12 balapan, dan tiap tiga bala
 Pilih **Mode Dewasa** di layar pertama, lalu pencet **BALAPAN**. Isinya delapan: Karier, Kejuaraan, Liga, Balapan bebas, Kejar waktu, Mode lain, Sekolah balap, dan Rekor waktu.
 
 - **Garis balap** di aspal: hijau gas, kuning pelan sedikit, merah rem. Bisa dibuat penuh, di tikungan saja, atau mati. Garisnya dihitung dari lengkungan jalan, kecepatan idealnya dari kemampuan mobil yang dipakai.
-- **13 sirkuit**, 1,2 sampai 8,9 km, masing-masing bisa dua arah. Yang paling baru **Sirkuit Karang**, sirkuit khusus balapan di atas laut: tikungan mangkuk yang miring, turunan corkscrew, dan area kerikil yang bikin mobil pelan kalau melebar.
+- **14 sirkuit**, 1,2 sampai 8,9 km, masing-masing bisa dua arah. Yang paling baru **Sirkuit Karang**, sirkuit khusus balapan di atas laut: tikungan mangkuk yang miring, turunan corkscrew, dan area kerikil yang bikin mobil pelan kalau melebar.
 - **Karier** 5 seri, 20 balapan. Emas 3 poin, perak 2, perunggu 1. Butuh 6 poin untuk membuka seri berikutnya.
 - **Kejuaraan** 5 piala, tiap piala 3 atau 4 balapan dengan poin 10, 7, 5, 3, 2, 1.
 - **Cuaca:** cerah, hujan, atau hujan turun di tengah balapan. Aspal basah bikin rem lebih jauh, dan genangan bikin mobil melayang sebentar.
@@ -151,6 +151,12 @@ Di **High**, **Very High**, dan **Ultra** semua efeknya tetap nyala. Kalau HP ti
 **Tombol on/off tiap efek:** ada 16 di Settings, bagian **Graphics**, di bawah FPS Counter, plus **All Effects** buat mematikan atau menyalakan semuanya sekaligus. Berlaku di dua mode. Efek yang butuh mutu lebih tinggi dari yang dipilih diberi keterangan, misalnya "Mulai mutu Ultra". Kalau gamenya berat, coba matikan **Bayangan** dulu.
 
 Kalau HP menolak salah satu cara ini, gamenya ketahuan sendiri waktu dibuka dan balik ke gambar biasa.
+
+## Jalan kota dan Gunung Liuk
+
+- Jalan utama kota empat jalur dan tikungannya melengkung. Ada flyover, dan ada jalan yang lewat underpass.
+- **Gunung Liuk** di timur laut pulau: jalan berkelok naik dan turun buat drift, dua terowongan, dan lapangan bundar di puncak. Bisa didatangi lewat **Teleport**.
+- Gunung Liuk juga jadi sirkuit sendiri dan rute di mode Drift.
 
 ## Penunjuk jalan
 
@@ -253,7 +259,7 @@ Berhentikan mobil waktu jalan bebas, lalu pencet tombol kuning gambar kamera. Ge
 
 ## Kereta dan palang pintu
 
-Tiga kereta keliling pulau: kereta penumpang, kereta kebun binatang, dan kereta barang. Di 11 perlintasan ada lampu, bel, dan palang. Mobil ngerem sendiri di depan palang yang tutup. Yang mau nunggu dapat 10 bintang. Kereta selalu berhenti kalau ada mobil di rel.
+Tiga kereta keliling pulau: kereta penumpang, kereta kebun binatang, dan kereta barang. Di 12 perlintasan ada lampu, bel, dan palang. Mobil ngerem sendiri di depan palang yang tutup. Yang mau nunggu dapat 10 bintang. Kereta selalu berhenti kalau ada mobil di rel.
 
 ## Main bareng
 

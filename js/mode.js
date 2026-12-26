@@ -21,7 +21,7 @@ export const IK={
 // sat: drag (menang lawan), poin (makin banyak makin bagus), dtk (makin cepat makin bagus), pos (urutan finis)
 export const MODE=[
  {k:'drag',n:'Drag',w:'#ff4d1f',sat:'drag',d:'Lurus satu lawan satu. Setirnya jalan sendiri. Gas pas lampu hijau, lalu oper gigi pas jarumnya masuk merah.',c:'Pencet + sebelum jarumnya mentok. Pas waktunya, mobilnya dapat dorongan.',rute:[{n:'400 meter',id:'tol',s:1100,j:402},{n:'800 meter',id:'tol',s:1100,j:804},{n:'1.200 meter',id:'tol',s:1100,j:1206}]},
- {k:'drift',n:'Drift',w:'#0fa3b8',sat:'poin',d:'Kumpulin poin dari ngepot. Makin miring, kencang, dan lama, poinnya makin gede. Sambung terus buat kali 5.',c:'Nabrak pagar bikin poin yang lagi dikumpulin hangus.',rute:[{id:'blok',lap:2},{id:'pasar',lap:1},{id:'salju',lap:1,f:2}]},
+ {k:'drift',n:'Drift',w:'#0fa3b8',sat:'poin',d:'Kumpulin poin dari ngepot. Makin miring, kencang, dan lama, poinnya makin gede. Sambung terus buat kali 5.',c:'Nabrak pagar bikin poin yang lagi dikumpulin hangus.',rute:[{id:'blok',lap:2},{id:'liuk',s:3480,j:2000},{id:'salju',lap:1,f:2}]},
  {k:'reli',n:'Reli',w:'#b8713a',sat:'dtk',d:'Jalan tanah, sendirian lawan waktu. Ada yang bacain tikungan di depan: kiri atau kanan.',c:'Tanahnya licin. Ngerem lebih awal, dan ban semi off-road lebih nempel.',rute:[{id:'hutan',s:0,j:3000},{id:'pohon',s:150,j:2400},{id:'gunung',s:900,j:3200}]},
  {k:'nanjak',n:'Nanjak gunung',w:'#5a7fb0',sat:'dtk',d:'Satu kali jalan dari bawah sampai atas, secepat mungkin. Jalannya sempit dan berkelok.',c:'Di tanjakan tenaga lebih penting dari top speed. Coba ECU putaran bawah.',rute:[{id:'pohon',bl:1,s:869,j:1500},{id:'salju',bl:1,s:2486,j:1500},{id:'pulau',s:2575,j:1500}]},
  {k:'tahan',n:'Ketahanan',w:'#8b5be0',sat:'pos',d:'Balapan panjang dari siang sampai malam. Satu tangki nggak cukup, jadi masuk pit buat isi bensin dan ganti ban.',c:'Atur mode mesin. Hemat waktu di belakang mobil lain, Ngebut waktu mau nyalip.',rute:[{id:'kota',lap:8,la:3},{id:'gunung',lap:3,la:1},{id:'pulau',lap:2,la:1}]},
@@ -37,7 +37,7 @@ export function acara(i,r=0,an=null){const M=MODE[i],R=M.rute[r],k=M.k,p=PINJAM[
  if(k=='drag'){a.lawan=1;a.md.garis0=1}
  else if(k=='reli'){a.gk=.77;a.md.tg=[1.34,1.18,1.08]}
  else if(k=='nanjak')a.md.tg=[1.38,1.22,1.12];
- else if(k=='drift'){const km=J.L*(R.lap||1)/1000;a.md.tg=[250,600,1200].map(v=>Math.round(v*km*(an?.35:R.f||1)/50)*50);a.md.garis0=1}
+ else if(k=='drift'){const km=(R.j||J.L*(R.lap||1))/1000;a.md.tg=[250,600,1200].map(v=>Math.round(v*km*(an?.35:R.f||1)/50)*50);a.md.garis0=1}
  else if(k=='tahan'){a.lawan=an?3:5;a.lap=an?R.la:R.lap;/* versi Anak paling lama sekitar 4 menit */a.p=an?0:1;a.c=!an&&Math.random()<.45?2:0;a.tangki=.62;a.aus=1.15;a.tanpaDenda=0;a.jam=.36;a.md.jam=[.36,1.0]}
  else{a.lawan=an?3:5;a.tipe=p.t;a.lap=an?Math.max(1,Math.round(R.lap*.67)):R.lap;a.tanpaDenda=k=='gokart'?1:0;a.kA=kem;a.tanpaIns=a.tanpaPit=k=='gokart'}
  /* lawan mode Anak: mobil lucu-lucu, atau semua sama kalau mobilnya dipinjamkan */if(an){const T=[['dino',3],['hiu',5],['roket',7],['cabrio',2],['otot',0],['mini',8],['monster',1]].filter(t=>t[0]!=x.mobil),o=Math.floor(Math.random()*T.length);a.L=Array.from({length:a.lawan},(_,i)=>{const t=T[(o+i*2)%T.length];return{i,nm:'',w:p?(i*3+4)%12:t[1],tipe:p?p.t:t[0],kuat:a.lawan>1?i/(a.lawan-1):.5}})}

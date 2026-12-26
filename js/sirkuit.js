@@ -3,14 +3,14 @@
 import * as T from 'three';
 import * as W from './dunia.js';
 const clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp;let D=null;const TK=new Map;
-export async function muat(){return D||=await(await fetch('data/sirkuit.json?v=1f54261d')).json()}
+export async function muat(){return D||=await(await fetch('data/sirkuit.json?v=36b439ff')).json()}
 export const ada=()=>!!D,daftar=()=>D;
 // ---------- lintasan ----------
 // ck = pakai chicane: garis balapnya ikut berkelok lewat celah tembok, jadi lawan, pita penunjuk, dan kecepatan idealnya ikut menyesuaikan
 export function buka(id,balik=false,ck=false){const kn=id+(balik?'<':'')+(ck?'#':'');if(TK.has(kn))return TK.get(kn);const d=D[id],n=d.lo.length,A=()=>new Float32Array(n),J={id,balik,nama:d.nama,n,x:A(),y:A(),z:A(),lo:A(),hi:A(),kur:A(),S:new Float32Array(n+1),tol:new Uint8Array(n),ck:[]};let X=0,Z=0;
  for(let i=0;i<n;i++){X+=d.p[i*2];Z+=d.p[i*2+1];const k=balik?(n-i)%n:i;J.x[k]=X/100;J.z[k]=Z/100;J.lo[k]=balik?-d.hi[i]/10:d.lo[i]/10;J.hi[k]=balik?-d.lo[i]/10:d.hi[i]/10;/* sirkuit khusus: tinggi dan kemiringannya sudah ada di data */if(d.y){J.bk||=A();J.y[k]=d.y[i]/100+.05;J.bk[k]=(balik?-1:1)*d.b[i]/1000}}
  if(ck)pasangChicane(J);
- for(let i=0;i<n;i++){if(!d.y){const q=W.jalanDekat(J.x[i],J.z[i],{maks:20});J.y[i]=(q?q.y:W.tanah(J.x[i],J.z[i]))+.05;J.tol[i]=q&&W.roads[q.r].tol==2?1:0}const k=(i+1)%n;J.S[i+1]=J.S[i]+Math.hypot(J.x[k]-J.x[i],J.z[k]-J.z[i])}
+ for(let i=0;i<n;i++){if(!d.y){const h=d.h?d.h[balik?(n-i)%n:i]:null,q=W.jalanDekat(J.x[i],J.z[i],h==null?{maks:20}:{maks:20,y:h+.4});/* h = tinggi lintasan, supaya di jembatan dan underpass tidak tertukar */J.y[i]=(q?q.y:W.tanah(J.x[i],J.z[i]))+.05;J.tol[i]=q&&W.roads[q.r].tol==2?1:0}const k=(i+1)%n;J.S[i+1]=J.S[i]+Math.hypot(J.x[k]-J.x[i],J.z[k]-J.z[i])}
  J.L=J.S[n];J.ds=J.L/n;
  // lengkungan (1 / jari-jari), + = belok kanan
  const K=A();for(let i=0;i<n;i++){const a=(i+n-2)%n,b=(i+2)%n,x1=J.x[i]-J.x[a],z1=J.z[i]-J.z[a],x2=J.x[b]-J.x[i],z2=J.z[b]-J.z[i],l1=Math.hypot(x1,z1),l2=Math.hypot(x2,z2),l3=Math.hypot(x1+x2,z1+z2);K[i]=2*(z1*x2-x1*z2)/(l1*l2*l3||1)}
