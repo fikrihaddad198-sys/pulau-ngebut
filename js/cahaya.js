@@ -7,9 +7,11 @@ const clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp,ss=T.MathUtils.smoothstep;
 // angka yang dipakai bersama semua bahan. Isinya Float32Array supaya tidak ikut digandakan tiap bahan
 // 0 arah matahari + waktu | 1 bayangan awan: geser x z, kuat, skala | 2 warna cahaya tepi + kuat ke arah matahari | 3 kabut: tinggi dasar, 1/tebal, pekat, gumpalan
 // 4 warna kabut kena matahari + kuat | 5 kaustik, basah, malam, tembus cahaya | 6 lembut bayangan, normal tanah, cadangan, rincian tanah nyala/mati | 7 nyala, tanda nyala di alfa
-// 8 9 10 bayangan jauh: baris matriks dunia ke petanya | 11 bayangan jauh nyala, lebar tekselnya, pantulan bergerak nyala | 12 riak air: pojok jendela, 1/lebar, nyala | 13 perpaduan dua kubus pantulan | 14 mobil x z, tinggi tanahnya, kuat angin | 15 jendela bekas ban: pojok, 1/lebar, nyala | 16 17 cadangan
+// 8 9 10 bayangan jauh: baris matriks dunia ke petanya | 11 bayangan jauh nyala, lebar tekselnya, pantulan bergerak nyala | 12 riak air: pojok jendela, 1/lebar, nyala | 13 perpaduan dua kubus pantulan | 14 mobil x z, tinggi tanahnya, kuat angin | 15 jendela bekas ban: pojok, 1/lebar, nyala | 16 jendela 3D dimatikan, cadangan | 17 cadangan
 export const PU=new Float32Array(72);PU.set([0,1,0,0, 0,0,0,.0012, 0,0,0,0, 0,.05,0,0, 1,.9,.7,0, 0,0,0,0, 1,1,0,1, 1,0,0,0]);
 let EF=0,mati=false;try{mati=localStorage.getItem('pn-cahaya')=='0'}catch(e){}
+// efek yang dimatikan sendiri oleh pemain di Pengaturan > Gambar. Kuncinya sama dengan EFEK di main.js, isinya true kalau mati
+export const MATI={};
 export const tingkat=()=>EF,dimatikan=()=>mati;
 // ---------- noise prosedural: satu gambar 256x256 yang bisa disambung. R awan, G garis kaustik, B A arah miring permukaan ----------
 function buatNoise(){const N=256,sd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(91),kisi=f=>{const g=Float32Array.from({length:f*f},sd);return(x,y)=>{x*=f;y*=f;const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*u*(u*(u*6-15)+10),b=v*v*v*(v*(v*6-15)+10),h=(p,q)=>g[((q%f+f)%f)*f+((p%f+f)%f)];return(h(i,j)*(1-a)+h(i+1,j)*a)*(1-b)+(h(i,j+1)*(1-a)+h(i+1,j+1)*a)*b}},fbm=F=>{const L=F.map(kisi);return(x,y)=>{let v=0,a=.5,s=0;for(const f of L){v+=a*f(x,y);s+=a;a*=.52}return v/s}},A=fbm([4,8,16,32,64]),B=fbm([8,16,32,64,128]);
@@ -241,7 +243,7 @@ const RUANG=`
 /* ruangan di balik jendela (interior mapping): tiap jendela punya kamar sendiri. Garis pandang diteruskan masuk sampai kena dinding, lantai, atau langit-langit, jadi isinya bergeser waktu mobil lewat */
 float pnRg=0.;vec3 pnRc=vec3(1.);
 #if PN_EF>3&&defined(USE_NORMALMAP)&&defined(PN_RUANG)
-{float jr=length(vViewPosition),kr=1.-smoothstep(62.,100.,jr);if(kr>.01&&textureGrad(normalMap,pnPu,pnDx,pnDy).a<.36){vec3 P=-vViewPosition,E=P/jr,a=dFdx(P),b=dFdy(P),N=normalize(cross(a,b)),a2=cross(b,N),b2=cross(N,a);float dt=dot(a,a2);if(abs(dt)>1e-12&&-dot(E,N)>.05){vec3 gu=(a2*pnDx.x+b2*pnDy.x)/dt,gv=(a2*pnDx.y+b2*pnDy.y)/dt;float lu=length(gu),lv=length(gv);vec2 nc=vec2(PN_RUANG),q=pnPu*nc,id=floor(q),W=1./(nc*vec2(lu,lv));vec2 l=(q-id)*W;vec3 rd=vec3(dot(E,gu)/lu,dot(E,gv)/lv,-dot(E,N));float D=min(4.2,W.x*1.25);
+{float jr=length(vViewPosition),kr=(1.-smoothstep(62.,100.,jr))*(1.-pnU[16].x);if(kr>.01&&textureGrad(normalMap,pnPu,pnDx,pnDy).a<.36){vec3 P=-vViewPosition,E=P/jr,a=dFdx(P),b=dFdy(P),N=normalize(cross(a,b)),a2=cross(b,N),b2=cross(N,a);float dt=dot(a,a2);if(abs(dt)>1e-12&&-dot(E,N)>.05){vec3 gu=(a2*pnDx.x+b2*pnDy.x)/dt,gv=(a2*pnDx.y+b2*pnDy.y)/dt;float lu=length(gu),lv=length(gv);vec2 nc=vec2(PN_RUANG),q=pnPu*nc,id=floor(q),W=1./(nc*vec2(lu,lv));vec2 l=(q-id)*W;vec3 rd=vec3(dot(E,gu)/lu,dot(E,gv)/lv,-dot(E,N));float D=min(4.2,W.x*1.25);
 vec2 t2=mix(l,W-l,step(0.,rd.xy))/max(abs(rd.xy),vec2(1e-4));float tz=D/rd.z,t=min(tz,min(t2.x,t2.y));vec3 h=vec3(l,0.)+rd*t,r=fract(sin(vec3(dot(id,vec2(127.1,311.7)),dot(id,vec2(269.5,183.3)),dot(id,vec2(71.7,419.2))))*43758.5453);
 vec3 dd=mix(vec3(.93,.86,.74),.62+.38*cos(6.2832*(r.x+vec3(0.,.33,.67))),.55),c=dd*.84;vec2 n=h.xy/W;
 if(t==tz){c=dd;/* lukisan dan lemari di dinding belakang */vec2 e=abs(n-vec2(.5+(r.y-.5)*.36,.64));if(e.x<.15&&e.y<.13)c=e.x<.125&&e.y<.105?mix(vec3(.25,.55,.80),vec3(.95,.75,.35),step(.5,r.z)*smoothstep(.55,.72,n.y)+.2*r.x):vec3(.30,.20,.13);if(n.y<.40&&abs(n.x-.22-.56*r.z)<.20)c=mix(vec3(.45,.28,.16),vec3(.75,.30,.28),step(.5,r.y))*(.86+.14*step(.5,fract(n.y*7.)));}
@@ -281,7 +283,7 @@ diffuseColor.rgb*=max(0.,1.+f.r*1.30*j);normal=normalize(normal+(viewMatrix[0].x
 #endif`)}),// tembok gedung timbul (parallax occlusion mapping): garis pandang ditelusuri masuk ke tembok sampai kena, jadi jendelanya benar-benar masuk dan kusennya menonjol
 timbul=(m,d,ru)=>{def(m,{PN_TIMBUL:d.toFixed(2),...(ru?{PN_RUANG:ru[0],PN_GORDEN:ru[1]}:{})});const f=m.onBeforeCompile;m.onBeforeCompile=function(s,r){f.call(m,s,r);s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`
 #if PN_EF>2&&defined(USE_NORMALMAP)
-vec2 pnPu=vMapUv,pnDx=dFdx(vMapUv),pnDy=dFdy(vMapUv);{float jr=length(vViewPosition),kd=PN_TIMBUL*(1.-smoothstep(38.,64.,jr));if(kd>.01){vec3 P=-vViewPosition,E=P/jr,a=dFdx(P),b=dFdy(P),N=normalize(cross(a,b)),a2=cross(b,N),b2=cross(N,a);float dt=dot(a,a2);if(abs(dt)>1e-12){vec3 gu=(a2*pnDx.x+b2*pnDy.x)/dt,gv=(a2*pnDx.y+b2*pnDy.y)/dt;vec2 K=vec2(dot(gu,E),dot(gv,E))/max(.34,-dot(E,N))*kd;
+vec2 pnPu=vMapUv,pnDx=dFdx(vMapUv),pnDy=dFdy(vMapUv);{float jr=length(vViewPosition),kd=PN_TIMBUL*(1.-smoothstep(38.,64.,jr))*(1.-pnU[16].x);if(kd>.01){vec3 P=-vViewPosition,E=P/jr,a=dFdx(P),b=dFdy(P),N=normalize(cross(a,b)),a2=cross(b,N),b2=cross(N,a);float dt=dot(a,a2);if(abs(dt)>1e-12){vec3 gu=(a2*pnDx.x+b2*pnDy.x)/dt,gv=(a2*pnDx.y+b2*pnDy.y)/dt;vec2 K=vec2(dot(gu,E),dot(gv,E))/max(.34,-dot(E,N))*kd;
 float l1=length(pnDx),l2=length(pnDy),ld=log2(max(min(l1,l2),max(l1,l2)*.3)*512.+1e-6);float L=.93,st=.075,ht=0.;vec2 u=pnPu;for(int i=0;i<10;i++){L-=st;u=vMapUv+K*(.60-L);ht=textureLod(normalMap,u,ld).a;if(ht>=L)break;}
 float lo=L,hi=L+st;for(int i=0;i<3;i++){float md=(lo+hi)*.5;if(textureLod(normalMap,vMapUv+K*(.60-md),ld).a>=md)lo=md;else hi=md;}pnPu=vMapUv+K*(.60-lo);
 #if NUM_DIR_LIGHTS>0

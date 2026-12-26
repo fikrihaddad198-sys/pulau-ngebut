@@ -16,7 +16,7 @@ const um={side:T.DoubleSide,depthTest:false,depthWrite:false,toneMapped:false,fo
 jejak.frustumCulled=penuh.frustumCulled=false;sc.add(jejak,penuh);
 const WR={salju:['#a9bbd6',.62],pasir:['#a97b41',.42],rumput:['#2f6a22',.34]},JN=260,m4=new T.Matrix4,qt=new T.Quaternion,mb=new T.Matrix4,v1=new T.Vector3,v2=new T.Vector3,kr=new T.Color;
 export function siap(r,s){R=r;S=s;const m=new T.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6});tm=new T.InstancedMesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),m,JN);tm.setColorAt(0,kr.set('#fff'));tm.count=0;tm.frustumCulled=false;tm.renderOrder=6;S.add(tm)}
-export const dalam=()=>CH.tingkat()>2;
+export const dalam=()=>CH.tingkat()>2&&!CH.MATI.ban;
 function hapus(x,y,w,h){rt.scissorTest=true;rt.scissor.set(x,y,w,h);R.setRenderTarget(rt);R.clear(true,false,false);rt.scissorTest=false}
 const md=(a,n)=>((a%n)+n)%n;
 // lajur dari kolom a sampai b (dalam petak) dihapus. Kalau melewati tepi gambar, jadi dua potong

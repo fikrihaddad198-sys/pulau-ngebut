@@ -148,7 +148,13 @@ Diatur di Pengaturan, bagian **Gambar**. Bawaannya **Otomatis**: naik turun send
 
 Di **Bagus**, **Paling bagus**, dan **Ultra** semua efeknya tetap nyala. Kalau HP tidak kuat, dunianya digambar sedikit lebih kecil, lalu dibesarkan dan ditajamkan lagi. Sasarannya 40 gambar sedetik. Tombol dan tulisan tetap setajam biasa.
 
+**Tombol on/off tiap efek:** ada 16 di Pengaturan, bagian **Gambar**, di bawah Angka kelancaran, plus **Semua efek** buat mematikan atau menyalakan semuanya sekaligus. Berlaku di dua mode. Efek yang butuh mutu lebih tinggi dari yang dipilih diberi keterangan, misalnya "Mulai mutu Ultra". Kalau gamenya berat, coba matikan **Bayangan** dulu.
+
 Kalau HP menolak salah satu cara ini, gamenya ketahuan sendiri waktu dibuka dan balik ke gambar biasa.
+
+## Penunjuk jalan
+
+Waktu ada tujuan, rutenya digambar sebagai garis hijau di permukaan jalan, bentuknya sama dengan garis balap. Garisnya tidak menutupi jalan.
 
 ## Kamera
 

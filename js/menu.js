@@ -18,7 +18,7 @@ export const IKM={
 export function siap(k,d){X=k;D=d;$('awal').querySelector('[data-mn=ganti]').innerHTML=IKM.kembali;$('awal').querySelector('[data-mn=atur]').innerHTML=IKM.atur;$('bBuka').innerHTML=IKM.kunci+'Buka';
  $('pilih').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;X.A.mulai();X.A.S.klik();const v=b.dataset.pl;if(v=='atur')atur('pilih');else D.pilihMode(v=='dewasa')});
  $('awal').addEventListener('click',e=>{const b=e.target.closest('[data-mn]');if(!b)return;X.A.mulai();X.A.S.klik();AK[b.dataset.mn]?.()});
- $('ayah').addEventListener('click',e=>{const t=e.target.closest('[data-tb]'),s=e.target.closest('[data-sg]'),a=e.target.closest('[data-ak]');if(t){X.A.S.klik();tab=t.dataset.tb;gambarAtur()}else if(s){X.A.S.klik();const[i,j]=s.dataset.sg.split(':');const r=BR[+i];r.f(r.o[+j][1]);D.simpan();gambarAtur()}else if(a)aksi(a.dataset.ak,a)});
+ $('ayah').addEventListener('click',e=>{const t=e.target.closest('[data-tb]'),s=e.target.closest('[data-sg]'),a=e.target.closest('[data-ak]');if(t){X.A.S.klik();tab=t.dataset.tb;gambarAtur()}else if(s){X.A.S.klik();const[i,j]=s.dataset.sg.split(':');const r=BR[+i];const y=$('ayah').querySelector('.atI').scrollTop;r.f(r.o[+j][1]);D.simpan();gambarAtur();$('ayah').querySelector('.atI').scrollTop=y}else if(a)aksi(a.dataset.ak,a)});
  $('bBuka').addEventListener('click',()=>{X.A.mulai();X.A.S.klik();D.soal(()=>{$('tB').classList.add('on')})});
  $('tB').addEventListener('click',e=>{const b=e.target.closest('[data-tb2]');if(!b)return;X.A.S.klik();$('tB').classList.remove('on');D.bangunkan();if(b.dataset.tb2=='atur'){bebas=true;atur('awal','ortu')}else X.keAwal()})}
 // ---------- layar pertama ----------

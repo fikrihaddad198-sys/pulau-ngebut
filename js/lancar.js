@@ -25,7 +25,7 @@ export function catat(ms,kerja){jam+=ms;if(ms>400){ulang(1);return}n++;jm+=ms;js
 // sasarannya 40 gambar sedetik. Turunnya cepat, naiknya pelan, dan tidak naik di tengah balapan
 let sB=0,sN=-1e9,sM=0,sD=null;export const lupa=()=>{sB=0;sM=0;sD=null;sN=-1e9};
 function tajam(Z,m){const i=Math.min(SKALA.length-1,Z.sk|0),T=25,ganti=j=>{sD={i,m};Z.sk=j;sM=0;H.skala();ulang(1)};
- if(m>T*1.08){sM=0;if(jam-sN<12e3)sB=i+1;/* sudah dikecilkan tapi tidak menolong: yang berat prosesornya, jadi ketajamannya dikembalikan */if(sD&&sD.i<i&&m>sD.m*.95){const j=sD.i;sB=99;ganti(j);sD=null;return}if(sB>90||i>=SKALA.length-1)return;let j=i+1;while(j<Math.min(SKALA.length-1,i+3)&&m*(.3+.7*(SKALA[j]/SKALA[i])**2)>T)j++;ganti(j)}
+ if(m>T*1.08){sM=0;if(jam-sN<12e3)sB=i+1;/* sudah dikecilkan tapi tidak menolong, dan prosesornya memang sibuk: ketajamannya dikembalikan. Kalau prosesornya santai, berarti GPU-nya yang berat atau baru masuk tempat yang lebih ramai (kota), jadi tetap dikecilkan */if(sD&&sD.i<i&&m>sD.m*.95&&info.js>m*.6){const j=sD.i;sB=99;ganti(j);sD=null;return}if(sB>90||i>=SKALA.length-1)return;let j=i+1;while(j<Math.min(SKALA.length-1,i+3)&&m*(.3+.7*(SKALA[j]/SKALA[i])**2)>T)j++;ganti(j)}
  else if(m<T*.74&&i>0&&i>sB){sM+=1.5;if(sM>9&&H.tenang()){sN=jam;ganti(i-1);sD=null}}else sM=0}
 function turun(m,parah){const Z=set(),i=anak();if(i>=TANGGA.length-1){berat=0;return}
  // baru saja naik lalu jadi berat: tangga itu terlalu tinggi buat HP ini, jangan dicoba lagi
