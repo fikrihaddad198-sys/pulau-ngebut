@@ -43,7 +43,7 @@ function mobil(o){const{D,md,H,pc,rd,tipe,atap}=o,kt=md.kit&&!D.sayap&&!D.laut?m
  // kisi-kisi di kaca belakang (atau di moncong)
  if(l==2||l==3){if(dp)for(let i=0;i<4;i++){const p=f(0,.83-i*.028,1.72+i*.12);K.kotak(i%2?AKSEN(U,l):U.ht,.62*kw,.03,.07,[p[0],p[1]+.02,p[2]],{rx:.42})}else for(let i=0;i<5;i++){const z=-.66-i*.2,y=1.135-Math.max(0,-z-.5)*.115,p=f(0,y,z);K.kotak(i%2?AKSEN(U,l):U.ht,(1.16-i*.03)*kw,.045,.12,[0,p[1]+.045,p[2]],{rx:-.28})}}
  // corong udara di atap
- if(l==3){const p=dp?f(0,.86,1.62):f(0,1.15,-.12);K.kotak(pc,.56*kw,.2,.78,[0,p[1]+.08,p[2]],{q:.07});K.kotak(U.ht,.44*kw,.12,.03,[0,p[1]+.1,p[2]+.385],{q:.01});K.kotak(U.mr,.58*kw,.03,.05,[0,p[1]+.185,p[2]+.36],{q:.01})}
+ if(l==3){const p=dp||D.taksi||D.pol/* atapnya dipakai papan taksi atau lampu sirene */?f(0,.86,1.62):f(0,1.15,-.12);K.kotak(pc,.56*kw,.2,.78,[0,p[1]+.08,p[2]],{q:.07});K.kotak(U.ht,.44*kw,.12,.03,[0,p[1]+.1,p[2]+.385],{q:.01});K.kotak(U.mr,.58*kw,.03,.05,[0,p[1]+.185,p[2]+.36],{q:.01})}
  // mesin menyembul
  if(l>=4){const p=dp?f(0,.9,1.28):f(0,1.07,-1.12);mesinV8(K,U,0,p[1]+(dp?.04:.0),p[2],(l>=5?.98:.92)*kw,l)}
  // sayap bawah belakang, bibir depan, pelebar roda, dan rok samping
