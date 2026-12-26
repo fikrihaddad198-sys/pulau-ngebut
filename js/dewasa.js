@@ -4,6 +4,7 @@ import * as T from 'three';
 import * as W from './dunia.js';
 import * as MB from './mobil.js';
 import * as LP from './lampu.js';
+import * as CB from './cipratan.js';
 import * as SK from './sirkuit.js';
 import * as TD from './dewasa_layar.js';
 import * as AR from './arena.js';
@@ -118,14 +119,14 @@ export function langkah(dt){const b=B,s=X.setir,J=b.J,t0=b.t,an=b.a.anak;b.t+=dt
  if(b.a.md)MD.langkah(b,dt,v);AR.aturPenonton(dt,b.t+10,s.p,b.L,b.beres?1.25:b.t<4?1:0);if(!an){TT.langkah(b,dt,v);AM.langkah(b,dt,taruh)}
  // bendera: hijau waktu start, putih di lap terakhir, kotak-kotak di finis, kuning dan biru di pos terdekat
  AR.bendera(b.t+20,b.beres||!b.wk&&b.lapN==b.laps-1&&b.m>(b.laps-.4)*J.L?'kotak':b.t>-.4&&b.t<5?'hijau':!b.wk&&b.laps>1&&(b.lapN==b.laps-1&&b.m<(b.laps-1)*J.L+160||b.lapN==b.laps-2&&b.m>(b.laps-1.25)*J.L)?'putih':'',b.tt?.fl||'',b.s,W.kondisi.malam);
- // cipratan air dari ban lawan di depan
- if(b.basah>.3)for(const l of b.L)if(l.v>9&&l.G.visible&&Math.random()<dt*l.v*.55){const d=Math.hypot(l.p.x-s.p.x,l.p.z-s.p.z);if(d<70)X.semprot(l.p.clone().add(V(-Math.sin(l.a)*2.1,.3,-Math.cos(l.a)*2.1)),1,'#dfe9f2',{s:1.2+l.v*.022,y:1.4,g:-1.2,z:.8+l.v*.013,b:3,umur:.55,a:.15+l.v*.0018,v:V(Math.sin(l.a)*l.v*.4,0,Math.cos(l.a)*l.v*.4)})}
+ // cipratan air dari ban lawan
+ if(b.basah>.3)for(const l of b.L)if(l.G.visible)CB.ban(l,l.p,l.a,l.v,dt,X.cam.position,{n:X.x().set.gambar<0?130:260});
  rintangan(b,dt,v);if(b.sekolah&&!b.beres){const n=nilaiSk(b);if(b.sekolah.sat!='%'&&n>=b.sekolah.tg[2])b.beres=1.6}
  UL.langkah(b,dt);if(b.beres){b.beres-=dt;if(b.beres<=0)hasil()}}
 // nonton: tidak ada pemain di lintasan. Yang ketinggalan sedikit kebantu angin, jadi balapannya tetap rapat
 export function langkahNonton(dt){const b=B;if(!b)return;b.t+=dt;W.kondisi.jam=b.jam;const h=b.t<-2.55?'':b.t<-1.85?'3':b.t<-1.15?'2':b.t<-.45?'1':b.t<.7?'GAS!':'';if(b.h!==h){b.h=h;if(h)X.A.S.hitung(h!='GAS!')}const J=b.J,mx=Math.max(...b.L.map(l=>l.m)),dp=b.L.find(l=>l.m==mx),semua=[...b.L,...b.lintas];b.m=mx;b.s=SK.lipat(J,mx);AT.cuaca(b,dt);if(b.t>-.4){for(const l of b.L){b.m=l.m;l.nt=1+clamp((mx-l.m)/420,0,.05);langkahLawan(l,dt,semua)}b.m=mx;AT.langkahLintas(b,dt,taruh,semua)}else for(const l of b.L)taruh(l,0);
  b.lapN=clamp(Math.floor(mx/J.L),0,b.laps-1);AR.aturPenonton(dt,b.t+10,dp.p,b.L,b.t<4?1:.3);AR.bendera(b.t+20,mx>SK.ujung(b)-J.L*.4&&b.lapN==b.laps-1?'kotak':b.t>-.4&&b.t<5?'hijau':b.laps>1&&b.lapN==b.laps-1&&mx<(b.laps-1)*J.L+160?'putih':'','',b.s,W.kondisi.malam);{let m=0;for(const l of b.L)m+=Math.max(0,l.m);b.karet=clamp(.18+.82*m/(J.L*Math.max(5,b.L.length*2.6)),0,1);SK.aturKaret(b.karet*(1-.75*(b.basah||0)),b.s)}
- if(b.basah>.3)for(const l of b.L)if(l.v>9&&Math.random()<dt*l.v*.5)X.semprot(l.p.clone().add(V(-Math.sin(l.a)*2.1,.3,-Math.cos(l.a)*2.1)),1,'#dfe9f2',{s:1.2+l.v*.022,y:1.4,g:-1.2,z:.8+l.v*.013,b:3,umur:.55,a:.15+l.v*.0018,v:V(Math.sin(l.a)*l.v*.4,0,Math.cos(l.a)*l.v*.4)});
+ if(b.basah>.3)for(const l of b.L)if(l.G.visible)CB.ban(l,l.p,l.a,l.v,dt,X.cam.position,{n:X.x().set.gambar<0?130:260});
  const F=b.L.filter(l=>l.fin!=null);if(F.length&&!b.f1){b.f1=b.t;X.A.S.menang();X.petasan(F[0].p,6)}if(F.length==b.L.length||b.f1&&b.t>b.f1+11){for(const l of b.L)if(l.fin==null)l.fin=b.t+(SK.ujung(b)-l.m)/Math.max(12,l.v);const P=b.L.map(l=>({i:l.i,w:l.w,nm:l.nm,tipe:l.tipe,G:l.G,t:l.fin})).sort((p,q)=>p.t-q.t),a=b.a;selesaiBeres();if(a.anak)a.anak.hasilNonton(P);else TD.hasilNonton(P,a)}}
 // gerbang start dan finis, dipakai lagi di tayangan ulang
 export function gerbang(J,ya){X.gapura().visible=!!ya;if(gp2)gp2.visible=!!ya&&!!J?.ujung}

@@ -11,14 +11,16 @@ export function pasangPagar(S){const mat=W.M.pagar=new T.MeshLambertMaterial({ve
   for(const sd of[1,-1]){const mau=new Uint8Array(n),tj=new Uint8Array(n);
    for(let i=0;i<n;i++){const q=Q[i]*sd;if(r.tol)mau[i]=1;else if(q<-1/125){for(let j=Math.max(0,i-4);j<=Math.min(n-1,i+4);j++){mau[j]=1;if(q<-1/70)tj[j]=1}}}
    if(!r.tol)for(let i=0;i<n;i++)if(!mau[i]&&Math.abs(Q[i])<1/125&&(L[i]+(sd>0?0:46))%92<48)mau[i]=1;
+   // Gunung Liuk: di sisi yang tanahnya turun, pagarnya sambung terus, jadi mobil yang melebar tidak jatuh ke bawah
+   const jr=new Uint8Array(n);if(!r.tol&&!r.pz&&W.daerah(X(n>>1),Z(n>>1))==7)for(let i=0;i<n;i++)for(const o of[3,7,12]){const w=W.lebar(ri,i)+o;if(W.tanah(X(i)+Math.cos(H[i])*sd*w,Z(i)-Math.sin(H[i])*sd*w)<Y(i)-1.2){for(let j=Math.max(0,i-2);j<=Math.min(n-1,i+2);j++)jr[j]=mau[j]=1;break}}
    for(let i=0;i<n;i++){if(!mau[i])continue;const w=W.lebar(ri,i)+.9,x=X(i)+Math.cos(H[i])*sd*w,z=Z(i)-Math.sin(H[i])*sd*w;let k=i<8||i>n-9||r.js&&(r.js[i]||r.js[i-1])||r.tw?.some(q=>i>=q[0]-3&&i<=q[1]+3);
     if(!k)for(const s of W.simpang){const d=Math.hypot(s.x-x,s.z-z),b=W.roads[s.b[0]].tol==2;if(d<(b?W.lebar(...s.a)+16:34)){if(r.tol==2&&b){const o=W.roads[s.a[0]].p,m=s.a[1]?s.a[1]-4:4,ox=o[m*3]-s.x,oz=o[m*3+2]-s.z;if(ox*Math.cos(H[i])*sd-oz*Math.sin(H[i])*sd<0)continue}k=1;break}}
     if(!k)for(const m of mulut)if(Math.hypot(m[0]-x,m[1]-z)<42){k=1;break}
-    if(!k&&(Math.hypot(pin[0]-x,pin[1]-z)<60||RL.dekat(x,z,12)))k=1;
+    if(!k&&(Math.hypot(pin[0]-x,pin[1]-z)<60||RL.dekat(x,z,12)&&!jr[i]))k=1;
     if(!k)for(const l of W.LM)if(Math.hypot(l.x-x,l.z-z)<l.r+24){k=1;break}
     if(!k)for(const q of D.pom){const ax=X(i)-q[0],az=Z(i)-q[2];if(Math.abs(ax*q[4]-az*q[3])<37&&Math.abs(ax*q[3]+az*q[4])<14&&Math.cos(H[i])*sd*q[3]-Math.sin(H[i])*sd*q[4]>0){k=1;break}}
     if(!k){const j=W.jalanDekat(x,z,{maks:26});if(j&&(j.r!=ri&&j.d<j.w+2.5||j.r==ri&&Math.abs(j.k-i)>12&&j.d<j.w+2))k=1}
-    if(!k&&!r.tol){const y=W.tanah(x,z);if(y<Y(i)-1.6||y>Y(i)+1)k=1;else W.tabrak(x,y+.8,z,.35,(a,b,c,o)=>{if(!o.pg)k=1})}
+    if(!k&&!r.tol){const y=W.tanah(x,z);if(y<Y(i)-1.6&&!jr[i]||y>Y(i)+1)k=1;else W.tabrak(x,y+.8,z,.35,(a,b,c,o)=>{if(!o.pg)k=1})}
     if(k)mau[i]=0}
    // rapikan: lubang satu dua titik ditutup, potongan pendek dibuang
    for(let i=2;i<n-2;i++)if(!mau[i]&&mau[i-1]&&(mau[i+1]||mau[i+2])&&tj[i-1])mau[i]=1;for(let i=0;i<n;){if(!mau[i]){i++;continue}let j=i;while(j<n&&mau[j])j++;if(j-i<5)mau.fill(0,i,j);else ruas.push({r:ri,sd,a:i,b:j-1});i=j}

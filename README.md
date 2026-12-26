@@ -226,7 +226,7 @@ Di mode Anak halaman itu diganti **Gaya**: empat gambar, yaitu biasa, nempel, ng
 
 Drift punya dua cara, dipilih di Settings, bagian **Controls**, baris **Drift Mode**. Cara mulainya sama: pencet panah belok, lalu pencet **DRIFT** sekali.
 
-- **Manual** (bawaan mode Dewasa): tahan gas, mobil makin miring dan makin masuk ke tikungan. Lepas gas, jalannya melebar. Panah lawan mengecilkan sudutnya, dan kalau ditahan ekornya dilempar ke sisi lain. Tanpa Stability Control, gas yang ditahan terus bikin mobil muter.
+- **Manual** (bawaan mode Dewasa): miringnya masuk bertahap. Gas saja = mobil ikut lengkungan jalan. Gas plus panah searah = makin masuk ke tikungan. Lepas gas = melebar. Panah lawan sebentar mengecilkan sudutnya, dan kalau ditahan hampir sedetik ekornya dilempar ke sisi lain. Tanpa Stability Control, gas yang ditahan terus bikin mobil muter.
 - **Auto** (bawaan mode Anak): mobil mengikuti jalan sendiri selama gasnya ditahan, walau panahnya sudah dilepas. Berhenti drift: lepas gas, atau pencet panah lawannya sebentar.
 
 Selama DRIFT ditahan, mobil melambat. DRIFT ditahan waktu pelan sambil belok = putar balik.
@@ -235,7 +235,7 @@ Selama DRIFT ditahan, mobil melambat. DRIFT ditahan waktu pelan sambil belok = p
 
 Buka peta, pilih tempat, lalu pencet **Teleport** buat langsung sampai, atau **Berangkat** buat jalan ke sana.
 
-Lampu rem dan lampu mundur nyala di semua mobil. Mobil lain di jalan juga nyalain sein sebelum belok.
+Lampu rem dan lampu mundur nyala di semua mobil. Mobil lain di jalan juga nyalain sein sebelum belok. Waktu malam, lampu depan mobil lain menyorot aspal dan lampu belakangnya nyala redup, lalu terang waktu ngerem.
 
 ## Penggerak: FWD, RWD, AWD
 
