@@ -227,7 +227,7 @@ Di mode Anak halaman itu diganti **Gaya**: empat gambar, yaitu biasa, nempel, ng
 
 Drift punya dua cara, dipilih di Settings, bagian **Controls**, baris **Drift Mode**. Cara mulainya sama: pencet panah belok, lalu pencet **DRIFT** sekali.
 
-- **Manual** (bawaan mode Dewasa): miringnya masuk bertahap. Arahnya murni dari panah dan gas, tidak ada bantuan yang ngikutin jalan. Gas saja = meluncur melebar. Gas plus panah searah = makin masuk ke tikungan. Lepas gas = melebar. Panah lawan sebentar mengecilkan sudutnya, dan kalau ditahan, ekornya pindah ke sisi lain dalam satu gerakan. Tanpa Stability Control, gas yang ditahan terus bikin mobil muter.
+- **Manual** (bawaan mode Dewasa): miringnya muncul dari gaya ban, bukan sudut yang ditentukan. Digas, ban belakang muter dan ekornya keluar. Gas dilepas, ban menggigit, mobil melebar lalu lurus sendiri. Gas plus panah searah = makin masuk ke tikungan. Gas saja = meluncur melebar. Ditepuk-tepuk panahnya = lebar jalurnya bisa diatur. Panah lawan ditahan = ekornya pindah ke sisi lain dalam satu gerakan. Tidak ada bantuan yang ngikutin jalan. Tanpa Stability Control sudutnya jauh lebih besar dan lebih gampang kebablasan.
 - **Auto** (bawaan mode Anak): mobil mengikuti jalan sendiri selama gasnya ditahan, walau panahnya sudah dilepas. Berhenti drift: lepas gas, atau pencet panah lawannya sebentar.
 
 Selama DRIFT ditahan, mobil melambat. DRIFT ditahan waktu pelan sambil belok = putar balik.
