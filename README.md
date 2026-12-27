@@ -133,6 +133,7 @@ Diatur di Settings, bagian **Graphics**. Bawaannya **Otomatis**: naik turun send
 | Silau lensa waktu menghadap matahari (lens flare) | High |
 | Jendela dan kusen gedung benar-benar masuk dan menonjol (parallax occlusion) | High |
 | Bayangan bertingkat (cascaded shadow maps): pohon dan gedung jauh ikut punya bayangan | High |
+| Warna malam ala film (color grading): bagian gelap kebiruan, lampu dan neon tetap menonjol. Bisa dimatikan di Pengaturan > Gambar | High |
 | Riak air di sekitar mobil dan cincin tetes hujan (ripple simulation) | High |
 | Bekas ban yang tenggelam di salju dan pasir, lalu pelan-pelan tertutup lagi. Di mutu lain cukup garis tipis | High |
 | Asap dan debu tebal yang kena cahaya matahari (volumetric smoke) | High |
@@ -226,7 +227,7 @@ Di mode Anak halaman itu diganti **Gaya**: empat gambar, yaitu biasa, nempel, ng
 
 Drift punya dua cara, dipilih di Settings, bagian **Controls**, baris **Drift Mode**. Cara mulainya sama: pencet panah belok, lalu pencet **DRIFT** sekali.
 
-- **Manual** (bawaan mode Dewasa): miringnya masuk bertahap. Gas saja = mobil ikut lengkungan jalan. Gas plus panah searah = makin masuk ke tikungan. Lepas gas = melebar. Panah lawan sebentar mengecilkan sudutnya, dan kalau ditahan hampir sedetik ekornya dilempar ke sisi lain. Tanpa Stability Control, gas yang ditahan terus bikin mobil muter.
+- **Manual** (bawaan mode Dewasa): miringnya masuk bertahap. Gas saja = mobil ikut lengkungan jalan. Gas plus panah searah = makin masuk ke tikungan. Lepas gas = melebar. Panah lawan sebentar mengecilkan sudutnya, dan kalau ditahan, ekornya pindah ke sisi lain dalam satu gerakan. Tanpa Stability Control, gas yang ditahan terus bikin mobil muter.
 - **Auto** (bawaan mode Anak): mobil mengikuti jalan sendiri selama gasnya ditahan, walau panahnya sudah dilepas. Berhenti drift: lepas gas, atau pencet panah lawannya sebentar.
 
 Selama DRIFT ditahan, mobil melambat. DRIFT ditahan waktu pelan sambil belok = putar balik.
